@@ -6,15 +6,16 @@ description: Turn settled intent, decisions, and user stories into spec.md, with
 
 # Spec
 
-Writes the single description of what will be built and how anyone will know it's done, so design and plan work
-from one source instead of the chat. It synthesizes what's settled; it doesn't interview again.
+Writes the one description of what will be built and how anyone will know it's done, so design and plan work from it
+instead of the chat. It brings together what's settled; it doesn't interview again.
 
 ## Inputs
 
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
-- `grill.md` (intent and decisions) and `stories.md` (user stories) from the run, plus anything settled in the conversation.
-- The repo: its `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, docs, tests, and the code the change touches.
-- The repo's glossary when present (its terms are the spec's terms).
+- The run: start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
+- `grill.md` and `stories.md` from the run, plus anything settled in the conversation. With one missing, use what there
+  is. Stories `skipped` with a `step` note aren't missing: cite grill's requirements instead.
+- The repo: its agent instructions, docs, glossary (its terms are the spec's terms), tests, and the code the change
+  touches.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
 - Personal override: if `~/.config/fab/skills/spec.md` exists, read it and apply it on top of this skill.
 
@@ -22,53 +23,43 @@ from one source instead of the chat. It synthesizes what's settled; it doesn't i
 
 Follow [Writing during a step](../../docs/runs.md#writing-during-a-step).
 
-1. **Load what's settled.** Every decision in `grill.md` and every story in `stories.md` (unless its step was skipped)
-   is carried as written; don't reopen one. Read grill's Handed off and Open sections too: settle choices handed to
-   `spec` (within step 2's limits), and keep choices handed to later steps with their owner. Implementation decisions
-   record what's settled; they don't do design's or plan's work. Ask only when settled requirements conflict with each
-   other or with a binding repo constraint. Current behavior that the change replaces is not a conflict.
-2. **Fill gaps only if they block.** If either file is missing, use whichever exists, plus the conversation and the
-   repo. Ask at most three questions in total, only about gaps that would change a success criterion, using [grill's
-   Asking rules](../grill/SKILL.md#asking). If more remain, offer to run fab:grill or fab:stories first. A stories row
-   `skipped` with a `step` note (no observable change, or a recipe that skips it) is not missing: cite grill's
-   requirements instead. Never assume an answer that changes a success criterion; record any other assumption under
-   Assumptions.
-3. **Write success criteria** and map each to what it proves: story IDs (`S1, S3`) when `stories.md` exists and
-   its step wasn't skipped (`step:` note), otherwise the settled requirement in plain words. Stories under Removed aren't
-   requirements. Never invent stories or IDs. Misuse stories become criteria like any other.
-4. **Pick test seams.** For each criterion, propose the cheapest existing public boundary whose test would
-   really catch it breaking (a public function, an HTTP API, a CLI's output); choose per criterion before merging shared
-   seams. Save end-to-end tests for the main user flows and what only the full app can show. If a criterion
-   needs a new harness or public interface, ask before writing it in, since that adds work. A harness is new when
-   no test in the project drives that boundary yet (for example, the first test that runs the built CLI).
-5. **Name what the work relies on.** Each library, framework, or external service API an implementation decision depends
-   on is listed with its version (from the lockfile or manifest, or "version unknown") and a link to that version's
-   docs, or marked "unverified" for build to check.
+1. **Carry over what's settled,** without reopening it. Settle what grill handed to `spec`; what it handed to a later
+   step stays with that step.
+2. **Ask only what blocks:** a gap that would change a success criterion, or settled requirements that conflict with
+   each other or with a limit the repo sets (behavior the change replaces isn't a conflict). At most three questions,
+   asked as [grill does](../grill/SKILL.md#asking); if more remain, offer to run fab:grill or fab:stories first. Record
+   any smaller assumption.
+3. **Write success criteria.** Each is one observable result in a sentence or two, citing the stories it proves (`S1,
+   S3`), or the settled requirement when there are none. Split one that needs a paragraph. Misuse stories become
+   criteria like any other.
+4. **Pick where each criterion is tested:** the cheapest existing public boundary whose test would really catch it
+   breaking (a function, an HTTP API, a CLI's output). Save end-to-end tests for the main user flows and what only the
+   full app can show. Ask before adding a new public interface or a new harness (no test drives that boundary yet),
+   since either adds work.
+5. **Name what the work relies on:** each library, framework, or external API a decision depends on, with its version
+   and a link to that version's docs, or "unverified" for build to check.
 
 **GATE:** present `spec.md`, wait for approval. Offer it as a choice (approve, or name what to change), the way
 grill asks.
 
 ## Output
 
-`.fab/<run>/spec.md`:
+`.fab/<run>/spec.md`, where each fact appears once:
 
-- **Problem:** what's wrong or missing today, from the user's side.
-- **Solution:** what changes for them, in a short paragraph.
-- **Success criteria:** numbered, each observable by a test or a command, each citing its story IDs or requirement.
+- **Problem** and **Solution,** from the user's side, a few lines each.
+- **Success criteria:** numbered.
 - **Scope** and **Out of scope.** Out of scope is never empty.
-- **Implementation decisions:** modules, interfaces, data shapes, contracts, behaviors. No file paths or code;
-  those go stale. The exception is a short snippet that states a decision more precisely than prose can (a type
-  shape, a schema). The APIs relied on, as step 5 lists them.
-- **Testing decisions:** a table of criterion → seam → existing or new, plus prior art to copy.
-- **Boundaries:** always, ask first, never, for whoever builds it.
-- **Assumptions:** what you assumed instead of asking. Empty when everything came from upstream.
-- **Open questions:** anything unresolved. One that changes a success criterion blocks approval.
-- New project with no `AGENTS.md`: also **Commands** (build, test, lint, run), **Structure**, and **Code style**.
+- **Implementation decisions:** the modules, interfaces, data shapes, and contracts that are settled, and why; not what
+  the criteria already say. No file paths or code, which go stale, except a type or schema that says it better than
+  prose. What step 5 found goes here.
+- **Testing decisions:** a table of criterion → seam → existing or new, plus existing tests to copy.
+- **Boundaries:** what whoever builds it always does, asks about first, and never does.
+- **Assumptions** and **Open questions,** if any.
+- New project with no agent instructions: also **Commands** (build, test, lint, run), **Structure**, and **Code style**.
 
 ## Done when
 
-- `spec.md` has every required section, and each success criterion is testable and cites a story ID or requirement.
-- Every story in `stories.md` (except Removed), when it exists, is covered by at least one criterion.
+- Every story in `stories.md` (except Removed) is covered by a criterion, and every criterion can be tested.
 - No open question changes a success criterion.
-- The ledger shows `started`, then `draft`, then `approved` with the mtime (or `skipped` with a `gate` note when a
-  recipe skips approval), for `spec.md`.
+- The ledger shows `approved` with the mtime for `spec.md` (or `skipped` with a `gate` note when a recipe skips
+  approval).
