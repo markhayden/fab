@@ -6,29 +6,24 @@ description: Explain something in plain words with a concrete example, or go dee
 
 # Likeimfive
 
-Answers "what does that mean?" and "what would each choice cost me?" without derailing the step that raised it. It
-writes nothing to the run; the step that asked keeps its question.
+Answers "what does that mean?" and "what would each choice cost me?" without derailing the step that raised it.
 
 ## Inputs
 
-- What to explain: the question another step is waiting on (in a fresh session, rework it from that step's
-  saved record, or ask which question), a term, a piece of code, a decision, or whatever the user
-  points at. With nothing named, the last thing you said; with nothing to go on, ask what to explain.
-- Depth, from the user's words: **simpler** ("simpler", "like I'm five", "wait, what?") or **deeper** ("deeper", "go
-  deeper", "benefits and drawbacks", "pros and cons", or the **Explain these options** choice). Unclear: simpler, then
-  offer deeper.
-- The repo's glossary (`GLOSSARY.md`, or the area's under a `GLOSSARY-MAP.md`) when present, for terms.
+- What to explain: the question another step is waiting on (in a fresh session, rework it from that step's record, or
+  ask which question), or whatever the user points at. With nothing named, the last thing you said.
+- Depth, from the user's words: **simpler** ("simpler", "like I'm five", "wait, what?") or **deeper** ("deeper", "pros
+  and cons", or the **Explain these options** choice). If unclear, go simpler and offer deeper.
+- The repo's glossary, when present, for terms.
 - Preferences: `~/.config/fab/preferences.md`.
 - Personal override: if `~/.config/fab/skills/likeimfive.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-1. **Look it up first.** Anything the code, docs, or environment can show, check, so the explanation uses the
-   repo's real names and behavior instead of a general one.
-2. **Simpler:** plain words, no jargon; a term you can't avoid gets a one-line meaning. One concrete example from the
-   user's own work beats an analogy; use an analogy only when the example isn't enough. End with what it means for
-   them in practice. Eight lines at most.
-3. **Deeper:** for a choice, each real option (not the explain option itself) as:
+1. **Look it up first,** so the explanation uses the repo's real names and behavior.
+2. **Simpler:** plain words in eight lines or fewer, with one concrete example from the user's own work, ending with
+   what it means for them in practice. Use an analogy only when the example isn't enough.
+3. **Deeper, on a choice:** each real option as
 
    ```
    **1. <label>**
@@ -37,12 +32,12 @@ writes nothing to the run; the step that asked keeps its question.
    - Pick it when: <the situation it fits>
    ```
 
-   Then whether it's easy to change later, your recommendation, and what would change it; when the asking step offers no
-   recommendation (pitch's verdict), give none. The recommended option's drawbacks are never empty. For something that
-   isn't a choice (a term, some code): how it works, what it trades off, and where it breaks.
-4. **Hand back.** When what you explained was another step's waiting question, ask it again exactly as before, same
-   number and same options, since an explanation settles nothing. If explaining showed the question is wrong or missing
-   an option, say so; the asking step revises it under the same number.
+   Then whether it's easy to change later, your recommendation, and what would change it. Every option has a drawback,
+   the recommended one included. If the asking step gives no recommendation, neither do you.
+
+   **On anything else:** how it works, what it trades off, and where it breaks.
+4. **Hand back.** An explanation settles nothing, so ask a waiting question again with the same number and options. If
+   explaining it showed the question is wrong or missing an option, say so and fix it under the same number.
 
 ## Output
 
@@ -50,7 +45,5 @@ The explanation, in the conversation. No file and no ledger row.
 
 ## Done when
 
-- Simpler: eight lines or fewer, with a concrete example and no unexplained jargon.
-- Deeper on a choice: every option has benefits, drawbacks, and pick-it-when, and the recommended one has a drawback.
-- Deeper on anything else: how it works, what it trades off, and where it breaks.
-- When what you explained was a waiting question: it was asked again with its number, still unanswered.
+- The user has an example (simpler), or the costs of every option (deeper).
+- A waiting question was asked again, still unanswered.
