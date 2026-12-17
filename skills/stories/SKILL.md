@@ -11,15 +11,15 @@ its gaps show.
 
 ## Inputs
 
-- The run: start or join one first, as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run: start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
 - `grill.md`, anything settled in the conversation, and the repo, for who uses the thing today. If the intent is
   unsettled, offer fab:grill first.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked, except the sample in step 3.
-- Personal override: if `~/.config/fab/skills/stories.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/stories.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step), and ask as [grill
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step), and ask as [grill
 does](../grill/SKILL.md#asking).
 
 1. **Find who notices:** everyone who will do or see something different, including operators, maintainers, CI, and other

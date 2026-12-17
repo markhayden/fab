@@ -11,17 +11,17 @@ on a canvas instead of invented during build. It runs only when there's somethin
 
 ## Inputs
 
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
 - `spec.md` from the run, plus `stories.md` when present and its step wasn't skipped (`step:` note). Cite active story IDs (`S1`), never
   Removed ones; without stories, cite the spec's numbered criteria.
 - A connected design tool (such as Paper), or design files the user provides (mockups, screenshots, exports).
 - The project's existing design system: tokens, components, and screens in the repo or the design file.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/design.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/design.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step).
 
 1. **Check there's something to design.** Skip when either is true, append a `skipped` row, and say so in one line:
    - Nothing in the spec is visual (a CLI flag, an API, a refactor): note `step: nothing visual to design`.

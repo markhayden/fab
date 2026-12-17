@@ -20,18 +20,18 @@ Designing a feature's screens is fab:design's job; refactoring is fab:simplify's
 - The kit: components and tokens in the code, the repo's style guide (Storybook stories or similar), and a guide in
   a connected design tool (such as Paper).
 - The run (`.fab/<YYYY-MM-DD>-<slug>/`): when another step or a recipe calls this, the caller's run (see [Writing during
-  a step](../../docs/conventions.md#writing-during-a-step)); called (directly or not) by a review with no run, the
+  a step](../../docs/runs.md#writing-during-a-step)); called (directly or not) by a review with no run, the
   record (and anything handed to simplify) goes in chat, working on the review's target. Otherwise start or join one as
-  in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run), or, for componentize or sync on a
-  finished run, choose it as in [Looking back at a run](../../docs/conventions.md#looking-back-at-a-run).
+  in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run), or, for componentize or sync on a
+  finished run, choose it as in [Looking back at a run](../../docs/repo-work.md#looking-back-at-a-run).
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked (picks excepted).
-- Personal override: if `~/.config/fab/skills/ui-kit.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/ui-kit.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
-[Committing during a step](../../docs/conventions.md#committing-during-a-step), and
-[Picks](../../docs/conventions.md#picks): save `ui-kit-<job>.md` (in chat with no run) after every
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
+[Committing during a step](../../docs/repo-work.md#committing-during-a-step), and
+[Picks](../../docs/repo-work.md#picks): save `ui-kit-<job>.md` (in chat with no run) after every
 exchange. Before each design-tool write, note it as in progress; on resume, check the tool for it before writing
 again. This skill never changes product code: where the guide is the source of truth and the code disagrees, report
 it and offer fab:debug.

@@ -12,20 +12,20 @@ sharper idea and why it's worth building, or why it isn't.
 ## Inputs
 
 - The idea, from the user's message or the conversation.
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
   Pitch sits before the chain: it never adds `skipped` rows for chain steps, its rows never decide which chain
-  step is next, and grill doesn't need it. Resuming an unfinished pitch: see the Resume rule in conventions. An
-  approved pitch whose mtime changed goes back to its gate.
+  step is next, and grill doesn't need it. Resuming an unfinished pitch: see
+  [Resume](../../docs/runs.md#runs-and-handoff-artifacts). An approved pitch whose mtime changed goes back to its gate.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/pitch.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/pitch.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step): save `pitch.md` after every exchange.
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step): save `pitch.md` after every exchange.
 
 1. **Get the facts first.** A number you can't confirm is labeled a guess and says what it's based on; one with no
    basis at all stays out. Research from outside the repo goes in a research file (see
-   [Runs and handoff artifacts](../../docs/conventions.md#runs-and-handoff-artifacts)).
+   [Runs and handoff artifacts](../../docs/runs.md#runs-and-handoff-artifacts)).
 2. **Pitch the strongest true version,** on one screen:
    - **Problem:** what's wrong today, in one or two lines.
    - **For:** who exactly.

@@ -4,7 +4,9 @@ fab is a plugin of dev skills and recipes for Claude Code, Codex, and Antigravit
 
 ## Read first
 
-- `docs/conventions.md`: the rules every skill and recipe follows. `tools/check` enforces the ones marked
+- `docs/runs.md`, `docs/repo-work.md`, `docs/recipes.md`: the rules skills follow as they run. A rule two skills share
+  lives in one of these.
+- `docs/conventions.md`: the rules for writing skills and recipes. `tools/check` enforces the ones marked
   **(checked)**; if the two disagree, fix the checker to match the doc.
 
 ## Setup (once per clone)

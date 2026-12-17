@@ -15,25 +15,25 @@ fab:review flags these problems; this skill fixes them.
 - The target: a **diff** (a fixed point to `HEAD`, such as build's starting SHA) or an **area** (a path, a module, or
   the repo). For an area with no direction given, weight the files recent commits keep touching.
 - The run (`.fab/<YYYY-MM-DD>-<slug>/`): when another step or a recipe calls this, the caller's run (see [Writing during
-  a step](../../docs/conventions.md#writing-during-a-step)); called (directly or not) by a review with no run, skip the
+  a step](../../docs/runs.md#writing-during-a-step)); called (directly or not) by a review with no run, skip the
   file and the ledger and hold both gates in chat. Otherwise start or join one as in [Starting or joining a
-  run](../../docs/conventions.md#starting-or-joining-a-run).
+  run](../../docs/runs.md#starting-or-joining-a-run).
 - fab:review records for the target (`review-*.md`): Standards findings that were rebutted as out of scope are
   candidates.
 - The repo's standards (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, standards and style docs), its checks, and any glossary or decision
   records covering the code. A pattern the standards endorse isn't a candidate; one a decision record settled is
   raised only if the friction is real, and marked as reopening it. Use the glossary's terms in the record.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked (picks excepted).
-- Personal override: if `~/.config/fab/skills/simplify.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/simplify.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
-[Committing during a step](../../docs/conventions.md#committing-during-a-step), and
-[Picks](../../docs/conventions.md#picks): save `simplify-<target>.md` after every exchange.
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
+[Committing during a step](../../docs/repo-work.md#committing-during-a-step), and
+[Picks](../../docs/repo-work.md#picks): save `simplify-<target>.md` after every exchange.
 
 1. **Start from green.** Record the starting SHA and run everything ([Running
-   checks](../../docs/conventions.md#running-checks)); any failure stops here. Before the first change, the tree must
+   checks](../../docs/repo-work.md#running-checks)); any failure stops here. Before the first change, the tree must
    be clean (ask otherwise).
 2. **Find candidates.** Before touching code, know what it does, who calls it, which tests pin it, and why it was
    written that way (its history). Look for the smells in fab:review's Standards brief

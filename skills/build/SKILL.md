@@ -11,18 +11,18 @@ you can roll back to and trust.
 
 ## Inputs
 
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
 - `plan.md` and `spec.md` from the run, and `design.md` when present. A skipped approval gate counts; a skipped
   step (`step:` note) doesn't. If an approved artifact's mtime no longer matches its approval row, re-present it
   first.
 - `build.md`, if build already started: it says which tasks are done.
 - The repo's `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`: commands, commit rules, hooks. They always apply.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/build.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/build.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step); update `build.md` after every task.
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step); update `build.md` after every task.
 
 1. **Start or resume.** Switch to the plan's branch, creating it if needed, and record the starting SHA.
    Uncommitted changes that aren't this run's: ask before touching anything. Resuming: if the last `build` ledger
@@ -45,10 +45,10 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step);
    - Before anything irreversible or outward-facing (a data migration, a deletion outside the repo, a call to a
      live service), confirm the spec's Boundaries or the user already allow it; otherwise stop and ask. A later
      checkpoint is not permission.
-   - Run the task's Verify command ([Running checks](../../docs/conventions.md#running-checks)), leaving user-run
+   - Run the task's Verify command ([Running checks](../../docs/repo-work.md#running-checks)), leaving user-run
      checks to the checkpoint. Visual work takes exact values from the design tool when it's connected; with no
      `design.md`, look at it about 375 px and 1280 px wide, following [Using a
-     browser](../../docs/conventions.md#using-a-browser), and record what you saw (or why it couldn't be checked: no
+     browser](../../docs/repo-work.md#using-a-browser), and record what you saw (or why it couldn't be checked: no
      browser tool, the app won't run here, or no isolated profile).
    - Commit with the plan's message (adjusted if the work shifted), through the repo's hooks, never bypassing
      them. Record the SHA.

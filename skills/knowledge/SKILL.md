@@ -14,24 +14,24 @@ fab:docs's job.
 
 - The target, one of:
   - a **run**, chosen and bounded as in
-    [Looking back at a run](../../docs/conventions.md#looking-back-at-a-run); its decisions come from `grill.md`,
+    [Looking back at a run](../../docs/repo-work.md#looking-back-at-a-run); its decisions come from `grill.md`,
     `spec.md`, `design.md`, `plan.md`, `build.md` deviations, and any `debug-*.md` root causes. With no changes
     listed, ask whether to name commits or check the decisions only;
   - an **audit**: a folder or the whole repo;
   - a **decision** the user names ("write an ADR for …"), or a **term** ("add X to the glossary").
 - The run for any other target: the caller's run when another step or a recipe calls this (see [Writing during a
-  step](../../docs/conventions.md#writing-during-a-step)); called (directly or not) by a review with no run, skip the
+  step](../../docs/runs.md#writing-during-a-step)); called (directly or not) by a review with no run, skip the
   file and the ledger and hold both gates in chat. Otherwise start or join one.
 - The repo's internal docs: its agent instructions file (`AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`), knowledge or notes folders,
   ADRs, the glossary, and committed specs, plans, and architecture notes.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked (picks excepted).
-- Personal override: if `~/.config/fab/skills/knowledge.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/knowledge.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
-[Committing during a step](../../docs/conventions.md#committing-during-a-step), and
-[Picks](../../docs/conventions.md#picks): save `knowledge-<target>.md` after every exchange.
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
+[Committing during a step](../../docs/repo-work.md#committing-during-a-step), and
+[Picks](../../docs/repo-work.md#picks): save `knowledge-<target>.md` after every exchange.
 
 Read [references/records.md](references/records.md) before writing an ADR, a status line, or a glossary entry.
 

@@ -107,7 +107,9 @@ ends the run with no output.
 ## Docs
 
 - [Principles](docs/principles.md): why fab is built the way it is.
-- [Conventions](docs/conventions.md): the rules every skill follows.
+- [Conventions](docs/conventions.md): the rules for writing a skill.
+- [Runs](docs/runs.md), [repo work](docs/repo-work.md), and [recipes](docs/recipes.md): the rules skills follow as they
+  run.
 - [Development](docs/development.md): working on fab itself.
 - [Skill audit](docs/skill-audit.md): where each skill came from, and what's next.
 

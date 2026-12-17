@@ -15,8 +15,8 @@ gate, shipping, and the retro offer. Begin your first reply with `[bigdev]` and 
 
 ## Steps
 
-Start or join the run as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run), and run it
-as [Running a recipe](../../docs/conventions.md#running-a-recipe) says. Row 1 is settled when the run has no pitch or
+Start or join the run as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run), and run it
+as [Running a recipe](../../docs/recipes.md#running-a-recipe) says. Row 1 is settled when the run has no pitch or
 its pitch was sold. Run each skill as written; the table says only what bigdev adds.
 
 | # | Step | Skill | Gate | bigdev adds |
@@ -41,14 +41,14 @@ its pitch was sold. Run each skill as written; the table says only what bigdev a
 
 **GATE:** after steps 10–14, the closing brief in `bigdev.md` (the simplify, knowledge, docs, and ui-kit sync records
 that ran, with commits and anything unverified), wait for approval. Settling it settles each record it presented, as
-their caller's gate (see [Writing during a step](../../docs/conventions.md#writing-during-a-step)).
+their caller's gate (see [Writing during a step](../../docs/runs.md#writing-during-a-step)).
 
 **GATE:** after step 17, when a CI failure there called fab:debug, `bigdev.md` with the PR link, the CI outcome, and
 those debug records, wait for approval.
 
 ## Rules
 
-- Personal override: if `~/.config/fab/skills/bigdev.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/bigdev.md` exists, read it and apply it on top of this skill.
 - **Fit check, after grill:** a small, clear change (not offered when the run came from tinydev's size check) with
   nothing left to settle: offer fab:tinydev. Several unrelated outcomes, or more than one run can carry: offer to split
   into runs, each starting at grill with its share of `grill.md`. Accepting either moves the run (Running a recipe); any

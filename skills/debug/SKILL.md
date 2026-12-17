@@ -14,18 +14,18 @@ command that fails on this bug; without it, every theory is a guess.
 - The bug: the user's report, a failing check, or a bug `fab:test` found (with its failing test and output).
 - The run (`.fab/<YYYY-MM-DD>-<slug>/`): when another step or a recipe calls this, use the caller's run (see Writing
   during a step); otherwise start or join one as in [Starting or joining a
-  run](../../docs/conventions.md#starting-or-joining-a-run). Called (directly or not) by a review with no run, the
+  run](../../docs/runs.md#starting-or-joining-a-run). Called (directly or not) by a review with no run, the
   record goes in chat and the guided script's files go in the system temp dir.
 - Known-good points for regressions: `build.md`'s starting SHA, an earlier `tests.md` SHA, a release tag.
 - `spec.md` and `design.md` when present (what correct behavior is), the repo's `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` (test
   commands, commit rules, hooks), and any glossary or decision records covering the code involved.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/debug.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/debug.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step) and
-[Committing during a step](../../docs/conventions.md#committing-during-a-step): save `debug-<bug>.md` after every
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step) and
+[Committing during a step](../../docs/repo-work.md#committing-during-a-step): save `debug-<bug>.md` after every
 step and every exchange, with the current SHA and the next action. `<bug>` is a short slug for the symptom.
 
 Redact secrets in everything you show or save (`<REDACTED>`); build commands against environment variables so the
@@ -74,7 +74,7 @@ suggest without asking. A blocked debugger or checkout is handled like a blocked
    - Run the loop on the unshrunk case. Then clean up: remove every harness you created (never the
      regression test) and confirm no line with this bug's tag is left in tracked files; leave changes you didn't
      make alone.
-   - Run everything, build included ([Running checks](../../docs/conventions.md#running-checks)), then commit the test
+   - Run everything, build included ([Running checks](../../docs/repo-work.md#running-checks)), then commit the test
      and the fix together (`fix(<scope>): …`), naming the confirmed cause in the message. When fab:review or
      fab:test sent the bug, the fix is verified once the loop and the regression test pass: the caller does the full run
      and adds its result here, and review also commits and adds the SHA.
