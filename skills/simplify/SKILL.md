@@ -43,15 +43,14 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
    - **Safe:** every interface stays as it is (signatures, outputs, errors, side effects, ordering) and no test
      changes.
    - **Deepening:** an interface changes and its tests move to the new one.
-3. **Diff, safe tier:** apply them one at a time, running only the tests that cover each, then commit them together
-   (`refactor` where the repo has that type). Undo one that goes red or needs a test edited: if an interface changed, it
-   becomes a deepening candidate; if not, drop it with the reason. Code the spec or repo
-   marks as performance-sensitive is measured before and after, and a slower result is reverted. Mechanical edits
+3. **Diff, safe tier:** apply them one at a time, running only the tests that cover each; step 6 commits. Undo one that
+   goes red or needs a test edited: if an interface changed, it becomes a deepening candidate; if not, drop it with the
+   reason. Code the spec or repo marks as performance-sensitive is measured before and after, and a slower result is reverted. Mechanical edits
    across more than ~500 lines go through a script, not by hand.
 4. **GATE:** present `simplify-<target>.md` with the open candidates (tier, place, evidence, effort, how strongly
    you recommend it; your top pick first), wait for approval. This is the picks gate. The first time on a diff with
    nothing left to propose, skip it; a reopened request always goes through it.
-5. **Do the picks.** Area safe-tier picks go as in step 3, all in one commit. A deepening that fits one session
+5. **Do the picks.** Area safe-tier picks go as in step 3. A deepening that fits one session
    (fab:plan's sizes, L or smaller):
    - frame its constraints and dependencies, and when the shape isn't obvious, sketch two or three contrasting
      interfaces (fresh sub-agents if available) and recommend one; the user picks, as a choice in
@@ -63,13 +62,14 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
    A bigger one becomes a new run (never the caller's): create it as in Starting or joining a run, with the
    candidate as its request, record its path, and leave fab:grill for the user to start after this step.
 6. **Step back.** Read the result as a whole and undo any change that didn't make the code easier to read. Then run
-   everything once; undo whatever turned it red, and commit what you undid.
+   everything, undo whatever turns it red, and once it passes commit the rest together (`refactor` where the repo has
+   that type).
 
 Never mix these commits with feature or fix work, and never weaken a test or check to keep one green. A change
 that would alter behavior (such as moving one-off UI onto a shared component that renders differently) is never made
 unpicked: list it at the picks gate as a deepening, with the difference spelled out, and the user decides.
 
-**GATE:** present `simplify-<target>.md` with every commit, wait for approval. Offer it
+**GATE:** present `simplify-<target>.md` with every change, wait for approval. Offer it
 as a choice (approve, or name what to change), the way fab:grill asks. When another step or a recipe called this in
 a run, the record names its caller and goes to the caller's gate instead; with no run, this gate is held in chat.
 

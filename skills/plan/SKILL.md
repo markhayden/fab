@@ -67,7 +67,7 @@ grill asks.
 - **Tasks:** `T1`, `T2`, … Each has: title; **Covers** (`criterion 2`, active story IDs like `S1`, and exact design
   screen or state names; never invented or Removed IDs); **Delivers** (what
   you can see working after it); **Checks** (fail now, pass after, or which exception from step 3 applies);
-  **Verify** (the command, never including a user-run check); **Blocked by**;
+  **Verify** (the narrowest command that runs its checks, never including a user-run check); **Blocked by**;
   **Files** likely touched; **Size** (XS–L; split anything bigger).
 - **Commits:** the branch and PR approach (from the repo's agent instructions file or preferences), and one commit per
   task with its drafted Conventional Commits message. Checkpoints `CP1`, `CP2`, …: the task each follows, what must pass

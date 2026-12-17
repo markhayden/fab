@@ -75,8 +75,9 @@ suggest without asking. A blocked debugger or checkout is handled like a blocked
      regression test) and confirm no line with this bug's tag is left in tracked files; leave changes you didn't
      make alone.
    - Run everything, build included ([Running checks](../../docs/conventions.md#running-checks)), then commit the test
-     and the fix together (`fix(<scope>): …`), naming the confirmed cause in the message. When fab:review sent the
-     bug, leave both to it; when fab:test did, leave it the full run.
+     and the fix together (`fix(<scope>): …`), naming the confirmed cause in the message. When fab:review or
+     fab:test sent the bug, the fix is verified once the loop and the regression test pass: the caller does the full run
+     and adds its result here, and review also commits and adds the SHA.
 
    Stop and ask first when the fix would change a spec criterion, the design, or a dependency, or reach beyond
    the bug's area. Three failed fixes without progress: stop and report what you tried.
@@ -105,8 +106,8 @@ The fix commit, plus `.fab/<run>/debug-<bug>.md`:
 - The loop passes on the unshrunk case (an intermittent bug: no failure in at least ten times the runs
   that reproduced it; a human loop: answers that show the symptom gone), and the regression test failed before the
   fix and passes after (or the record says why no seam fits).
-- After cleanup, the suite and repo checks pass (here or in the caller's run), no tracked file holds this bug's tag,
-  and the record names the root cause.
+- After cleanup, the suite and repo checks pass (for review and test, in their full run), no tracked file holds this
+  bug's tag, and the record names the root cause.
 - In a run, the ledger shows `debug` rows for `debug-<bug>.md` (the Artifact column tells bugs apart; debug isn't
   a chain step, so its rows never decide a run's next step): `started`, `draft` at the gate, then `approved` with
   the mtime when its gate is approved, or `skipped` with a `gate` note when it's skipped (a caller's gate settles

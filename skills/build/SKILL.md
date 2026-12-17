@@ -58,7 +58,7 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step);
 4. **Stuck.** Three attempts at the same failure without progress: stop, and report what was tried and what you'd
    try next.
 5. **Before the final checkpoint,** run fab:review on the whole diff (starting SHA to `HEAD`) against `spec.md` and
-   `plan.md`, then run everything if review didn't. Record that run and review's commit in `build.md`. Approving the
+   `plan.md`. Record its full run and fix commit in `build.md`. Approving the
    final checkpoint also approves `review-build.md`.
 6. **At each checkpoint,** run its agent-run checks, record the checkpoint's SHA, and append a `draft` row noting the
    `CP`. Give the user each user-run check (its command or steps), marked pending in `build.md`, and wait for the result

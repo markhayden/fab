@@ -26,8 +26,8 @@ Two reviewers per host each round keep "does it do the right thing" separate fro
 
 In a run, follow [Writing during a step](../../docs/conventions.md#writing-during-a-step): save the record after
 every round and every answer, with the round number, the current SHA, and an artifact target's mtime, so an
-interrupted review resumes where it was. Resuming (or presenting a finished record) when `HEAD` or the artifact's
-mtime doesn't match what was recorded: ask before going on.
+interrupted review resumes where it was. Resuming (or presenting a finished record) when `HEAD`, the artifact's
+mtime, or the fixes in the tree don't match what was recorded: ask before going on.
 
 1. **Pin the target.** Resolve the fixed point and confirm the diff isn't empty, or confirm the artifact exists.
    Uncommitted changes that aren't part of the target: ask before making any fix.
@@ -44,7 +44,7 @@ mtime doesn't match what was recorded: ask before going on.
    - **Standards:** where the target breaks the repo's written rules (citing the rule), and, for code, the smells
      in the briefs file. A written repo rule beats a smell.
    Each finding comes back with its axis, a severity (`bug`, `gap`, or `nit`), and the exact place.
-4. **Answer every finding,** whatever its size: fix it, or write why not. A bug is fixed with fab:debug (usually
+4. **Answer every finding,** whatever its size: fix it, or write why not. A bug in code is fixed with fab:debug (usually
    its fast path). Between rounds, don't commit or run the suite; a quick test that proves one fix is fine. Never fix by
    weakening a test or a check. A fix that would change a criterion, a check, a dependency, a task boundary, or the
    design isn't yours to make: it becomes an open dispute. Edits to an approved artifact send it back to its gate.
@@ -53,9 +53,9 @@ mtime doesn't match what was recorded: ask before going on.
    or rebuttal. They confirm the fixes, accept or contest the rebuttals, and look for anything new.
 6. **Stop** after at least two rounds, once the latest round has only `nit`s or judgment calls left, or after five
    rounds. Rebuttals a reviewer still contests are open disputes for the user.
-7. **Then test.** If code changed, run everything ([Running checks](../../docs/conventions.md#running-checks)) and
-   commit the fixes together. A failure whose fix changes behavior gets a round on that fix alone. Edits to run
-   artifacts need no tests and stay uncommitted.
+7. **Then test.** For code, run everything ([Running checks](../../docs/conventions.md#running-checks)) and
+   commit the fixes together once it passes. A failure whose fix changes behavior gets a round on that fix alone, before
+   that passing run. Edits to run artifacts need no tests and stay uncommitted.
 
 **GATE:** present `review-<target>.md` and any open disputes, wait for approval. When another step called review
 (build before its final checkpoint), the record goes to that step's gate instead. With no run, there's no gate.
@@ -73,7 +73,7 @@ the same record in chat:
   merged or reranked; the same issue from two reviewers is answered once and cross-referenced), each finding with
   severity, place, and what happened (fixed, and how; rebutted with the reason, accepted or contested next
   round).
-- **Checks:** the full run's result and the fix commit's SHA, if code changed.
+- **Checks:** for code, the full run's result and any fix commit's SHA.
 - **Open disputes:** each contested rebuttal, both sides in a line each.
 - **Stopped because:** only nits or judgment calls left after round N, or the five-round limit.
 
@@ -82,6 +82,6 @@ the same record in chat:
 - At least two rounds ran (unless the target is gone or empty), and every finding is fixed or rebutted.
 - The record names each reviewer's host and model, and why the loop stopped.
 - In a run, the ledger shows `review` rows for `review-<target>.md` (the Artifact column tells reviews of
-  different targets apart; review isn't a chain step, so its rows never decide a run's next step): `started`, `draft` when the loop stops, then
-  `approved` with the mtime when its gate (or the calling step's) is approved, or `skipped` with a `gate` note when
+  different targets apart; review isn't a chain step, so its rows never decide a run's next step): `started`,
+  `draft` after step 7, then `approved` with the mtime when its gate (or the calling step's) is approved, or `skipped` with a `gate` note when
   a recipe skips approval.
