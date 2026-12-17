@@ -6,17 +6,16 @@ description: Carry out an approved plan.md task by task, writing each task's che
 
 # Build
 
-Turns the approved plan into commits, one task at a time, each proven by its checks, so every checkpoint is a state
-you can roll back to and trust.
+Turns the approved plan into commits, one task at a time, each proven by its checks, so every checkpoint is a state you
+can trust and roll back to.
 
 ## Inputs
 
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
-- `plan.md` and `spec.md` from the run, and `design.md` when present. A skipped approval gate counts; a skipped
-  step (`step:` note) doesn't. If an approved artifact's mtime no longer matches its approval row, re-present it
-  first.
-- `build.md`, if build already started: it says which tasks are done.
-- The repo's `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`: commands, commit rules, hooks. They always apply.
+- The run: start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
+- `plan.md`, `spec.md`, and `design.md` when present. One whose approval was skipped still counts; one whose step was
+  skipped doesn't. One changed since its approval is re-presented first.
+- `build.md`, if build already started.
+- The repo's agent instructions: commands, commit rules, hooks. They always apply.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
 - Personal override: if `~/.config/fab/skills/build.md` exists, read it and apply it on top of this skill.
 
@@ -24,77 +23,62 @@ you can roll back to and trust.
 
 Follow [Writing during a step](../../docs/runs.md#writing-during-a-step); update `build.md` after every task.
 
-1. **Start or resume.** Switch to the plan's branch, creating it if needed, and record the starting SHA.
-   Uncommitted changes that aren't this run's: ask before touching anything. Resuming: if the last `build` ledger
-   row is a checkpoint `draft`, re-present that checkpoint first. Otherwise the next task is the first one
-   `build.md` doesn't mark done, and `HEAD` must match the last recorded SHA; if it doesn't, ask.
+1. **Start or resume.** Switch to the plan's branch, creating it if needed, and record the starting SHA. If the tree
+   holds uncommitted changes that aren't this run's, ask before going on. When resuming, re-present a checkpoint still
+   waiting for approval; otherwise take the first task not marked done, and ask if `HEAD` isn't the last recorded SHA.
 2. **For each task, in order:**
-   - Settle any choices the plan or design left to build for this task, within the approved criteria and design,
-     and record each one and why.
-   - Before writing code that relies on an API the spec marks "unverified", check it against the docs for the
-     version in use (look the version up when the spec couldn't); docs that can't be reached leave it unverified in
-     `build.md`, and docs that contradict the spec are a deviation.
-   - Work one check at a time ([references/tests.md](references/tests.md)): write it, run it and record it failing, then
-     implement the simplest thing that makes it pass; repeat for the task's next check. Exceptions: a prefactor records
-     the existing checks passing before and after; a baseline task records its measurement; a guard check the plan says
-     already passes records that; a user-run check waits for the checkpoint. Any other check that unexpectedly passes:
-     find out why without changing what it proves; if what it should prove must change, that's a deviation (step 3).
-     Every behavior the task delivers is implemented now, including what only a user-run check covers. A numeric check
-     logs each attempt in `build.md`, kept or reverted. Touch only what the task needs; anything else worth fixing goes
-     under Noticed in `build.md`, not into the diff.
-   - Before anything irreversible or outward-facing (a data migration, a deletion outside the repo, a call to a
-     live service), confirm the spec's Boundaries or the user already allow it; otherwise stop and ask. A later
-     checkpoint is not permission.
-   - Run the task's Verify command ([Running checks](../../docs/repo-work.md#running-checks)), leaving user-run
-     checks to the checkpoint. Visual work takes exact values from the design tool when it's connected; with no
-     `design.md`, look at it about 375 px and 1280 px wide, following [Using a
-     browser](../../docs/repo-work.md#using-a-browser), and record what you saw (or why it couldn't be checked: no
-     browser tool, the app won't run here, or no isolated profile).
-   - Commit with the plan's message (adjusted if the work shifted), through the repo's hooks, never bypassing
-     them. Record the SHA.
-3. **Deviations.** Small ones (different files, an extra helper, a renamed test): adapt and log them. Anything that
-   changes a check, a criterion, task boundaries, a dependency, or the design: stop and ask. A change to an
-   approved artifact sends it back to its gate.
-4. **Stuck.** Three attempts at the same failure without progress: stop, and report what was tried and what you'd
+   - **Settle what was left to build,** within the approved criteria and design. Check any API the spec marks
+     "unverified" against the docs for the version in use before relying on it; docs that contradict
+     the spec are a deviation, and if you can't check, it stays unverified in
+     `build.md`.
+   - **One check at a time** ([references/tests.md](references/tests.md)): write it, see it fail, then make it pass with
+     the simplest thing that works. A prefactor, baseline, guard, or user-run check is proven the way the plan says.
+     When any other check passes before the work, find out why; if what it proves has to change, that's a deviation.
+   - **Build all the task delivers,** including what only a user-run check covers, and nothing more. Other things worth
+     fixing go under Noticed.
+   - **Visual work** takes exact values from the design tool when it's connected. With no `design.md`, look at it about
+     375 px and 1280 px wide ([Using a browser](../../docs/repo-work.md#using-a-browser)), or record why you couldn't.
+   - **Run the task's Verify command** ([Running checks](../../docs/repo-work.md#running-checks)), then commit with the
+     plan's message through the repo's hooks, never bypassing them, and record the SHA.
+3. **Before anything irreversible or outward-facing** (a data migration, a deletion outside the repo, a call to a live
+   service), confirm the spec's Boundaries or the user already allow it; otherwise stop and ask. A later checkpoint is
+   not permission.
+4. **Deviations.** Adapt to small ones (different files, an extra helper) and log them. Stop and ask when one changes a
+   check, a criterion, a task boundary, a dependency, or the design; a changed artifact goes back to its gate.
+5. **Stuck:** after three attempts at the same failure without progress, stop and report what you tried and what you'd
    try next.
-5. **Before the final checkpoint,** run fab:review on the whole diff (starting SHA to `HEAD`) against `spec.md` and
-   `plan.md`. Record its full run and fix commit in `build.md`. Approving the
-   final checkpoint also approves `review-build.md`.
-6. **At each checkpoint,** run its agent-run checks, record the checkpoint's SHA, and append a `draft` row noting the
-   `CP`. Give the user each user-run check (its command or steps), marked pending in `build.md`, and wait for the result
-   they report, even when told to run to the end; with no one to answer, stop with them pending (a resumed checkpoint
-   asks again). The final checkpoint also asks again for any earlier user-run check whose code changed since its result.
-   Record each result, and report: tasks done with SHAs, what passed, deviations, and anything noticed. Then stop,
-   unless the user said to keep going (for example, "run to the end"). Approving a checkpoint before the last appends a
-   `started` row noting the `CP` and who approved; only the final checkpoint gets the `approved` row.
+6. **At each checkpoint,** run the checks it lists, record its SHA, and append a `draft` row noting the `CP`. Give the
+   user each user-run check with its command or steps, and wait for the result, even when told to run to the end. Then
+   report: tasks done, what passed, deviations, and anything noticed. Stop there unless the user said to keep going.
+   Approving one before the last appends a `started` row noting the `CP`.
+7. **Before the final checkpoint,** run fab:review on the whole diff (starting SHA to `HEAD`) against `spec.md` and
+   `plan.md`. Its full run is this step's full run. At the checkpoint, ask again for any user-run check whose code
+   changed since its result. Approving the final checkpoint also approves `review-build.md`.
 
 **GATE:** at each checkpoint, the progress report and `build.md`, wait for approval before the next task.
 
-7. **At the end,** offer to push the branch and open the PR, with a drafted title and body
-   ([references/pr.md](references/pr.md)) and no AI attribution. A standing rule in the repo's agent instructions file
-   or preferences settles this without asking. Record the outcome (and the PR link) as a ledger note, not in the
-   approved `build.md`.
+8. **At the end,** offer to push the branch and open the PR, with a drafted title and body
+   ([references/pr.md](references/pr.md)) and no AI attribution, unless the repo's instructions or preferences already
+   settle it. Record the outcome as a ledger note, not in the approved `build.md`.
 
 ## Output
 
-Commits on the plan's branch, and `.fab/<run>/build.md`:
+Commits on the plan's branch, and `.fab/<run>/build.md`. Git holds the code and the messages, so this holds only what it
+can't show:
 
 - **Commits:** the starting SHA and the final verified SHA, so review and test can find the whole diff.
-- **Tasks:** a table of task → status (done, in progress, blocked) → SHA.
-- **Checks:** for each, the task, the criteria it proves (`criterion 2`), the test's name and location, the
-  command, and the result before and after. Exceptions record what proves them instead: prefactors (existing checks
-  passing both times), baselines (the measurement), guards (passing), user-run checks (the command or steps and the
-  user's reported result, or pending).
-- **Build choices:** each choice left to build, what was chosen, and why.
+- **Tasks:** a table of task → status → SHA.
+- **Checks:** a table of task → criteria → test (name and file) → before → after, in a few words each. A baseline or
+  numeric check records its measurements, and a user-run check the user's result or "pending". No logs.
 - **Checkpoints:** each `CP` → SHA → what passed.
+- **Choices:** only those that someone might question or undo later, each with its reason in a line.
 - **Deviations:** each change from the plan, why, and whether the user approved it.
-- **Noticed:** things outside the tasks worth doing later, untouched.
-- **Review:** a pointer to `review-build.md`, how many rounds ran, and any open disputes.
+- **Noticed:** things outside the tasks worth doing later.
+- **Review:** a pointer to `review-build.md` and any open disputes.
 
 ## Done when
 
-- Every plan task is done with a SHA, and its checks are recorded failing before and passing after (or with the
-  proof its exception calls for).
+- Every plan task has a SHA and its proof.
 - The final checkpoint's checks and the full suite pass at its recorded SHA, after the review's fixes.
-- The ledger shows `started`, `draft` at the final checkpoint, then `approved` with the mtime (or `skipped` with a
-  `gate` note when a recipe skips approval), for `build.md`.
+- The ledger shows `approved` with the mtime for `build.md` (or `skipped` with a `gate` note when a recipe skips
+  approval).
