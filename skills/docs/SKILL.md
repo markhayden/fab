@@ -14,22 +14,22 @@ Internal docs (knowledge base, ADRs, glossary, agent instructions) are fab:knowl
 
 - The target, one of:
   - a **run**, chosen and bounded as in
-    [Looking back at a run](../../docs/conventions.md#looking-back-at-a-run); `stories.md` and `spec.md` say what
+    [Looking back at a run](../../docs/repo-work.md#looking-back-at-a-run); `stories.md` and `spec.md` say what
     users can now do, and its changes say what changed;
   - an **audit**: a folder or the whole repo's public docs, checked against the code.
 - The run for an audit: the caller's run when another step or a recipe calls this (see [Writing during a
-  step](../../docs/conventions.md#writing-during-a-step)); called (directly or not) by a review with no run, skip the
+  step](../../docs/runs.md#writing-during-a-step)); called (directly or not) by a review with no run, skip the
   file and the ledger and hold both gates in chat. Otherwise start or join one.
 - The repo's public docs: README files, a docs site or guides folder, API reference (including doc comments on
   exported code), the changelog, and examples. Its existing style (headings, tone, changelog format) is the model.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked (picks excepted).
-- Personal override: if `~/.config/fab/skills/docs.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/docs.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
-[Committing during a step](../../docs/conventions.md#committing-during-a-step), and
-[Picks](../../docs/conventions.md#picks): save `docs-<target>.md` after every exchange.
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
+[Committing during a step](../../docs/repo-work.md#committing-during-a-step), and
+[Picks](../../docs/repo-work.md#picks): save `docs-<target>.md` after every exchange.
 
 1. **Find what's wrong.** Work on the branch holding the run's commits (an audit: the current branch), at `HEAD` with a
    clean tree; ask otherwise. Check every public doc's claims (commands, flags, options, outputs, examples, API

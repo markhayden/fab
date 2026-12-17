@@ -11,16 +11,16 @@ from one source instead of the chat. It synthesizes what's settled; it doesn't i
 
 ## Inputs
 
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
 - `grill.md` (intent and decisions) and `stories.md` (user stories) from the run, plus anything settled in the conversation.
 - The repo: its `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, docs, tests, and the code the change touches.
 - The repo's glossary when present (its terms are the spec's terms).
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/spec.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/spec.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step).
 
 1. **Load what's settled.** Every decision in `grill.md` and every story in `stories.md` (unless its step was skipped)
    is carried as written; don't reopen one. Read grill's Handed off and Open sections too: settle choices handed to

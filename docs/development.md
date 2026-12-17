@@ -117,7 +117,8 @@ On top of conventions' "Writing the body":
 
 - **End every step on a completion criterion** the agent can check, and make it exhaustive ("every criterion maps
   to a test") rather than vague ("understanding reached"); a vague end invites stopping early.
-- **One meaning, one place.** A rule two skills share lives in `conventions.md` and both link to it.
+- **One meaning, one place.** A rule two skills share lives in `runs.md`, `repo-work.md`, or
+  `recipes.md`, and both link to it.
 - **Leading words.** Where a phrase keeps spelling out one idea, name it once with a word the model already knows
   (a *tight* loop, a *seam*, a *picks gate*) and reuse the word.
 - **Say what to do, not what to avoid.** A prohibition puts the unwanted behavior in front of the model; state the

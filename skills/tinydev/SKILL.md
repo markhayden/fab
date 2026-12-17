@@ -14,8 +14,8 @@ record is `tinydev.md`. Begin your first reply with `[tinydev]` and the run's pa
 
 ## Steps
 
-Start or join the run as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run), and run it
-as [Running a recipe](../../docs/conventions.md#running-a-recipe) says. Run each skill as written; the table says only
+Start or join the run as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run), and run it
+as [Running a recipe](../../docs/recipes.md#running-a-recipe) says. Run each skill as written; the table says only
 what tinydev adds. The route is recorded in `tinydev.md` first. A bug report (something broken, or a failing check)
 takes row 1 and skips rows 2–10 and 12 (`step: tinydev bug`); any other request skips row 1 the same way (`step: tinydev
 feature`).
@@ -44,14 +44,14 @@ feature`).
 **GATE:** the end brief in `tinydev.md` (the fix's debug record, or build's final checkpoint and `tests.md`, plus each
 row 11 and 13–15 record that ran, with commits and anything unverified), wait for approval. Approving it approves
 build's final checkpoint and `tests.md` when they exist, and settles each called record it presented (see [Writing
-during a step](../../docs/conventions.md#writing-during-a-step)).
+during a step](../../docs/runs.md#writing-during-a-step)).
 
 **GATE:** after step 18, when a CI failure there called fab:debug, `tinydev.md` with the PR link, the CI outcome, and
 those debug records, wait for approval.
 
 ## Rules
 
-- Personal override: if `~/.config/fab/skills/tinydev.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/tinydev.md` exists, read it and apply it on top of this skill.
 - **Size check:** offer to hand the run to fab:bigdev when grill settled more than a couple of real decisions, the work
   needs stories (several kinds of people do or see different things, or it crosses a trust boundary), it has UI to
   design, or the plan has more than about three tasks. bigdev takes the run as Running a recipe says, with every

@@ -13,18 +13,18 @@ Two reviewers per host each round keep "does it do the right thing" separate fro
 
 - The target: a diff (a fixed point to `HEAD`, e.g. build's starting SHA), a branch, or a run artifact (`spec.md`,
   `plan.md`, …).
-- The run: when one is named or open for this work, join it as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run: when one is named or open for this work, join it as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
   With no run (say, reviewing someone's branch), the record goes in chat and there's no gate.
 - What the target answers to: for a diff, `spec.md` (plus `plan.md` and `design.md`); for an artifact, the
   artifacts before it in the chain; with neither, the user's request.
 - The repo's written standards: `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, style or
   convention docs.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/review.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/review.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-In a run, follow [Writing during a step](../../docs/conventions.md#writing-during-a-step): save the record after
+In a run, follow [Writing during a step](../../docs/runs.md#writing-during-a-step): save the record after
 every round and every answer, with the round number, the current SHA, and an artifact target's mtime, so an
 interrupted review resumes where it was. Resuming (or presenting a finished record) when `HEAD`, the artifact's
 mtime, or the fixes in the tree don't match what was recorded: ask before going on.
@@ -53,7 +53,7 @@ mtime, or the fixes in the tree don't match what was recorded: ask before going 
    or rebuttal. They confirm the fixes, accept or contest the rebuttals, and look for anything new.
 6. **Stop** after at least two rounds, once the latest round has only `nit`s or judgment calls left, or after five
    rounds. Rebuttals a reviewer still contests are open disputes for the user.
-7. **Then test.** For code, run everything ([Running checks](../../docs/conventions.md#running-checks)) and
+7. **Then test.** For code, run everything ([Running checks](../../docs/repo-work.md#running-checks)) and
    commit the fixes together once it passes. A failure whose fix changes behavior gets a round on that fix alone, before
    that passing run. Edits to run artifacts need no tests and stay uncommitted.
 

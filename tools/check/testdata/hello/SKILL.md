@@ -10,7 +10,7 @@ Spike stub that proves fab installs and resolves `fab:hello`.
 
 ## Inputs
 
-- Personal override: if `~/.config/fab/skills/hello.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/hello.md` exists, read it and apply it on top of this skill.
 
 ## Process
 

@@ -46,7 +46,7 @@ var (
 // must contain (docs/conventions.md: The override line).
 func overrideLine(name string) string {
 	return "- Personal override: if `~/.config/fab/skills/" + name +
-		".md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer)."
+		".md` exists, read it and apply it on top of this skill."
 }
 
 // frontmatter holds the SKILL.md fields fab cares about.

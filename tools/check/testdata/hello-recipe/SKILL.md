@@ -17,4 +17,4 @@ FAB-RECIPE-3K
 
 ## Rules
 
-- Personal override: if `~/.config/fab/skills/hello-recipe.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/hello-recipe.md` exists, read it and apply it on top of this skill.

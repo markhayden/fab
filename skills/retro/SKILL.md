@@ -11,7 +11,7 @@ same trouble doesn't happen again, and records it in `retro.md`.
 
 ## Inputs
 
-- The run, chosen as in [Looking back at a run](../../docs/conventions.md#looking-back-at-a-run); a run holding a
+- The run, chosen as in [Looking back at a run](../../docs/repo-work.md#looking-back-at-a-run); a run holding a
   single bug fix counts. Another look back at the same run is `retro-2.md`, `retro-3.md`, …; "the record" below is
   whichever this retro writes. The run's files are the evidence: the ledger; `build.md` (Deviations, stuck stops,
   Noticed); every `review-*.md` finding; every `debug-*.md` (root cause, any "no seam" finding); `tests.md` (bugs,
@@ -21,13 +21,13 @@ same trouble doesn't happen again, and records it in `retro.md`.
 - The repo's environment, read before proposing anything: its agent instructions file (`AGENTS.md`,
   `CLAUDE.md`, or `GEMINI.md`), standards and style docs, hooks, CI config, linters, and the check commands they run.
 - Preferences: `~/.config/fab/preferences.md` (read; changing it is always asked).
-- Personal override: if `~/.config/fab/skills/retro.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/retro.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
-[Committing during a step](../../docs/conventions.md#committing-during-a-step), and
-[Picks](../../docs/conventions.md#picks): `started` row first, save the record after every exchange. On resume, also
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
+[Committing during a step](../../docs/repo-work.md#committing-during-a-step), and
+[Picks](../../docs/repo-work.md#picks): `started` row first, save the record after every exchange. On resume, also
 check the preferences file against the record, and ask again for a preference pick whose approved wording isn't in
 this session.
 

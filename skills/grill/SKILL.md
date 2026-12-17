@@ -12,22 +12,22 @@ again. The cheapest time to find a wrong assumption is before anything is writte
 ## Inputs
 
 - The user's request, and anything already settled in the conversation.
-- The run: start or join one first, as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run: start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
 - `pitch.md`, when the run has one. Finish an unfinished pitch with fab:pitch first, and send one changed since its
   approval back there. A sold pitch's For grill section settles those points ("from the pitch"); its open items become
   questions.
 - The repo's glossary (`GLOSSARY.md`, or the area's under a `GLOSSARY-MAP.md`) when present.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/grill.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/grill.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step). Run the whole interview yourself: a
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step). Run the whole interview yourself: a
 sub-agent reporting back interrupts the question the user is answering.
 
 1. **Look it up first.** Never ask what the code, docs, or environment can answer. If something already does what's
    asked, lead with that. Facts from outside the repo go in a research file
-   ([Runs and handoff artifacts](../../docs/conventions.md#runs-and-handoff-artifacts)).
+   ([Runs and handoff artifacts](../../docs/runs.md#runs-and-handoff-artifacts)).
 2. **Intent.** Settle six things: outcome, who it's for, why now, success, binding constraint, and out of scope. Ask only
    about the gaps, and settle a shaky premise before anything that depends on it.
 3. **Challenge.** Name the idea's weakest point and one other way to frame it, then ask: keep it, change it, or take the

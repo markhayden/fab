@@ -19,7 +19,7 @@ writes nothing to the run; the step that asked keeps its question.
   offer deeper.
 - The repo's glossary (`GLOSSARY.md`, or the area's under a `GLOSSARY-MAP.md`) when present, for terms.
 - Preferences: `~/.config/fab/preferences.md`.
-- Personal override: if `~/.config/fab/skills/likeimfive.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/likeimfive.md` exists, read it and apply it on top of this skill.
 
 ## Process
 

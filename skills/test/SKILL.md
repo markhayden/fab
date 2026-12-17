@@ -11,17 +11,17 @@ the build's final commit.
 
 ## Inputs
 
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/conventions.md#starting-or-joining-a-run).
+- The run (`.fab/<YYYY-MM-DD>-<slug>/`): start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
   A bug report outside a build goes to fab:debug instead.
 - `build.md` (its final SHA and Checks), `spec.md`, `plan.md`, and `design.md` when present. A skipped approval
   gate counts; a skipped step (`step:` note) doesn't.
 - The repo's `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`: test commands, commit rules, hooks.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
-- Personal override: if `~/.config/fab/skills/test.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/test.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
+Follow [Writing during a step](../../docs/runs.md#writing-during-a-step).
 
 1. **Start at the build's end.** First time: `HEAD` is build's final SHA, or that SHA followed only by commits this
    run's simplify records list (check the git log against them), and the tree is clean; record it as the baseline.
@@ -30,7 +30,7 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
 2. **Trace.** For every spec criterion, find the tests that prove it (start from `build.md`'s Checks), and read
    them: a test proves a criterion only if it asserts that behavior through the spec's seam. A criterion the plan
    proves with a user-run check is traced to that check instead, and gets no gap test.
-3. **Run everything** ([Running checks](../../docs/conventions.md#running-checks)): the full suite, the repo's own
+3. **Run everything** ([Running checks](../../docs/repo-work.md#running-checks)): the full suite, the repo's own
    checks, and any Verify command they don't include (a user-run check takes the result `build.md` recorded at its
    checkpoint only if nothing it covers changed since; otherwise ask the user to rerun it, and with no answer it's not
    verified). A test that flips between runs is flaky; record it as weak. Record every failure with its output; an
@@ -45,7 +45,7 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
    exposes a bug like a failing gap test. Weak tests older than the run go under Noticed, untouched.
 6. **Check UI against the design** when `design.md` exists and a browser tool is available: every Screens row, Described
    item, and Left to build item (using the choice `build.md` recorded). Compare each with the design and check the
-   console is clean, following [Using a browser](../../docs/conventions.md#using-a-browser). With an accessibility
+   console is clean, following [Using a browser](../../docs/repo-work.md#using-a-browser). With an accessibility
    scanner available (axe or similar), scan each screen: critical and serious findings are bugs; a scan that produces no
    valid report, or no scanner, leaves accessibility not verified (listed with the verdict), as are keyboard and
    screen-reader checks the agent can't do. A mismatch is a bug, handled as in step 4. No browser tool: list each as not
@@ -80,4 +80,4 @@ Commits for any tests added or rewritten (and fixes the user approved, made by f
 - The suite and repo checks pass at the final verified SHA, or each failure has the user's decision.
 - The ledger shows `started`, `draft`, then `approved` with the mtime (or `skipped` with a `gate` note when a recipe
   skips approval), for `tests.md`. Settling it settles each `debug-<bug>.md` fixed here, as in
-  [Writing during a step](../../docs/conventions.md#writing-during-a-step).
+  [Writing during a step](../../docs/runs.md#writing-during-a-step).

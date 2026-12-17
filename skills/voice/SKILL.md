@@ -14,7 +14,7 @@ skill stays generic and the profile stays out of the plugin.
 - The ask: a topic and format (bio, post, email, About section) to draft, or a pasted draft to rewrite.
 - Voice profile: `~/.config/fab/voice.md`.
 - Preferences: `~/.config/fab/preferences.md`, for any writing rules in it.
-- Personal override: if `~/.config/fab/skills/voice.md` exists, read it and apply it on top of this skill (see fab conventions: Personal layer).
+- Personal override: if `~/.config/fab/skills/voice.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
