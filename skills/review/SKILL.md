@@ -1,87 +1,79 @@
 ---
 name: review
 kind: skill
-description: Adversarial review in rounds by the other hosts' agents, each a spec and a standards reviewer; every finding is fixed or rebutted. Use on a diff, a branch, or a run artifact, or when the user says "review this" or "get a second opinion".
+description: Adversarial review by the other hosts' agents, each a spec and a standards reviewer, in two rounds; you settle what's left. Use on a diff, a branch, or a run artifact, or when the user says "review this" or "get a second opinion".
 ---
 
 # Review
 
-Has different models attack the work before anyone relies on it, and records every round in `review-<target>.md`.
-Two reviewers per host each round keep "does it do the right thing" separate from "is it done right".
+Has different models attack the work before anyone relies on it. They find problems; you decide what's worth changing,
+and record it in `review-<target>.md`.
 
 ## Inputs
 
 - The target: a diff (a fixed point to `HEAD`, e.g. build's starting SHA), a branch, or a run artifact (`spec.md`,
   `plan.md`, …).
-- The run: when one is named or open for this work, join it as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
-  With no run (say, reviewing someone's branch), the record goes in chat and there's no gate.
-- What the target answers to: for a diff, `spec.md` (plus `plan.md` and `design.md`); for an artifact, the
-  artifacts before it in the chain; with neither, the user's request.
-- The repo's written standards: `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, style or
-  convention docs.
+- The run: when one is named or open for this work, join it as in [Starting or joining a
+  run](../../docs/runs.md#starting-or-joining-a-run). With no run (say, someone else's branch), the record goes in chat
+  and there's no gate.
+- What the target answers to: for a diff, `spec.md` (plus `plan.md` and `design.md`); for an artifact, the ones before
+  it in the chain; with neither, the user's request.
+- The repo's written standards: its agent instructions, contributing, and style docs.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
 - Personal override: if `~/.config/fab/skills/review.md` exists, read it and apply it on top of this skill.
 
 ## Process
 
-In a run, follow [Writing during a step](../../docs/runs.md#writing-during-a-step): save the record after
-every round and every answer, with the round number, the current SHA, and an artifact target's mtime, so an
-interrupted review resumes where it was. Resuming (or presenting a finished record) when `HEAD`, the artifact's
-mtime, or the fixes in the tree don't match what was recorded: ask before going on.
+In a run, follow [Writing during a step](../../docs/runs.md#writing-during-a-step). Save the record after every round,
+with the current SHA, an artifact's mtime, and the fixes made so far. If any of them no longer matches when you resume,
+ask before going on.
 
-1. **Pin the target.** Resolve the fixed point and confirm the diff isn't empty, or confirm the artifact exists.
-   Uncommitted changes that aren't part of the target: ask before making any fix.
-2. **Pick the reviewers.** Every other host fab supports whose command-line agent is installed (not the one you're in),
-   each on its most capable model, run read-only, with a fresh context each time
-   ([references/cross-host.md](references/cross-host.md) has the hosts, models, and commands). Each one runs both
-   reviewers every round, so two other hosts means four reviewers. Each reviewer gets one retry. An axis no cross-host
-   reviewer covered in a round gets a fresh sub-agent on this host for that round, or a careful pass of your own if
-   there's none, so every round has both axes. A host whose reviewers all fail in a round drops out, and the record
-   names it and why. With no host left, both axes fall back the same way, and Coverage marks those rounds local.
-3. **Run a round.** Start every reviewer together with the briefs in [references/briefs.md](references/briefs.md):
-   - **Spec:** what the upstream asked for that's missing or partial, what was built that wasn't asked for, and
-     what looks implemented but wrong.
-   - **Standards:** where the target breaks the repo's written rules (citing the rule), and, for code, the smells
-     in the briefs file. A written repo rule beats a smell.
-   Each finding comes back with its axis, a severity (`bug`, `gap`, or `nit`), and the exact place.
-4. **Answer every finding,** whatever its size: fix it, or write why not. A bug in code is fixed with fab:debug (usually
-   its fast path). Between rounds, don't commit or run the suite; a quick test that proves one fix is fine. Never fix by
-   weakening a test or a check. A fix that would change a criterion, a check, a dependency, a task boundary, or the
-   design isn't yours to make: it becomes an open dispute. Edits to an approved artifact send it back to its gate.
-   A rebuttal settled by preferences is marked "from preferences".
-5. **Next round:** every reviewer gets the target with its uncommitted fixes, plus every earlier finding with its fix
-   or rebuttal. They confirm the fixes, accept or contest the rebuttals, and look for anything new.
-6. **Stop** after at least two rounds, once the latest round has only `nit`s or judgment calls left, or after five
-   rounds. Rebuttals a reviewer still contests are open disputes for the user.
-7. **Then test.** For code, run everything ([Running checks](../../docs/repo-work.md#running-checks)) and
-   commit the fixes together once it passes. A failure whose fix changes behavior gets a round on that fix alone, before
-   that passing run. Edits to run artifacts need no tests and stay uncommitted.
+1. **Pin the target.** Confirm the diff isn't empty, or the artifact exists. Ask before making fixes in a tree that
+   holds other uncommitted changes.
+2. **Pick the reviewers:** every other supported host whose command-line agent is installed, on its most capable model,
+   read-only and with a fresh context ([references/cross-host.md](references/cross-host.md) has the commands). Each runs
+   two reviewers, so "does it do the right thing" stays separate from "is it done right". One that fails gets one retry,
+   and a host where both fail is out for this review. If nobody else covers one of the two, use a fresh sub-agent on
+   this host, or review it yourself, and say so in the record.
+3. **Round 1: look at everything.** Start all the reviewers together with [references/briefs.md](references/briefs.md):
+   - **Spec:** what's missing, what nobody asked for, and what looks done but is wrong.
+   - **Standards:** where it breaks the repo's written rules and, for code, makes it harder to work with.
+4. **Answer each finding.** You have the context the reviewers lack, so check a finding before acting on it.
+   - **Must fix** (as the briefs define it): fix it, or say why it's wrong. A bug in code goes to fab:debug, usually its
+     fast path.
+   - **Optional:** take it when it's clearly better and cheap. Otherwise decline it in a few words.
+   - Make the smallest fix that settles it. Don't grow a spec or plan to answer a hypothetical, or weaken a test or
+     check.
+   - A fix that would change a criterion, a check, a dependency, a task boundary, or the design is the user's call: list
+     it under Open disputes. An edit to an approved artifact sends it back to its gate.
+5. **Round 2: check the fixes.** The same reviewers get the target with its uncommitted fixes and what happened to each
+   finding. They raise only fixes that don't hold, declined must-fixes they still stand by, and must-fixes missed
+   before.
+6. **Make the call.** Answer round 2 the same way, check those fixes yourself, and stop: there's no third round. A
+   must-fix you and a reviewer still disagree on is an open dispute for the user, with your recommendation.
+7. **Then test.** Between rounds, don't commit or run the suite; a quick test that proves one fix is fine. For code, now
+   run everything ([Running checks](../../docs/repo-work.md#running-checks)) and commit the fixes together once it
+   passes. Edits to run artifacts need no tests and stay uncommitted.
 
-**GATE:** present `review-<target>.md` and any open disputes, wait for approval. When another step called review
-(build before its final checkpoint), the record goes to that step's gate instead. With no run, there's no gate.
+A change made after the review (a recipe sends these back) gets one round on that change alone, then steps 6 and 7.
+
+**GATE:** present `review-<target>.md` and any open disputes, wait for approval. When another step called review, the
+record goes to that step's gate instead.
 
 ## Output
 
-One commit of fixes, or artifact edits, plus `.fab/<run>/review-<target>.md` (e.g. `review-build.md`); outside a run,
-the same record in chat:
+One commit of fixes, or artifact edits, plus `.fab/<run>/review-<target>.md` (e.g. `review-build.md`):
 
-- **Target:** what was reviewed (diff range or artifact), what it answered to, the reviewers (each host and model,
-  or the fallback and why), and any installed host skipped before round 1, with why.
-- **Coverage:** for each round, every reviewer that failed its retry (host, axis, why) and every axis filled on this
-  host, so a missing reviewer never reads as a clean pass.
-- **Rounds:** for each, every reviewer's findings under its host and axis, each in its reviewer's own order (never
-  merged or reranked; the same issue from two reviewers is answered once and cross-referenced), each finding with
-  severity, place, and what happened (fixed, and how; rebutted with the reason, accepted or contested next
-  round).
-- **Checks:** for code, the full run's result and any fix commit's SHA.
-- **Open disputes:** each contested rebuttal, both sides in a line each.
-- **Stopped because:** only nits or judgment calls left after round N, or the five-round limit.
+- **Target:** the diff range or artifact, what it answered to, and each reviewer's host and model.
+- **Missing reviewers:** any that were skipped or failed, why, and what covered for them, so a gap never reads as a
+  clean pass.
+- **Findings:** per round, one line each: who raised it, its label, the place, the problem, and what you did. The same
+  finding from two reviewers is one line.
+- **Checks:** for code, the full run's result and the fix commit's SHA.
+- **Open disputes:** both sides in a line each, and your recommendation.
 
 ## Done when
 
-- At least two rounds ran (unless the target is gone or empty), and every finding is fixed or rebutted.
-- The record names each reviewer's host and model, and why the loop stopped.
-- In a run, the ledger shows `review` rows for `review-<target>.md` (the Artifact column tells reviews of
-  different targets apart; review isn't a chain step, so its rows never decide a run's next step): `started`,
-  `draft` after step 7, then `approved` with the mtime when its gate (or the calling step's) is approved, or `skipped` with a `gate` note when
-  a recipe skips approval.
+- Both rounds ran (one, for a change made after the review), and every finding has an answer.
+- In a run, `review-<target>.md` has its ledger rows: `started`, `draft` after step 7, then `approved` with the mtime
+  when its gate or the calling step's is approved (or `skipped` with a `gate` note when a recipe skips approval).

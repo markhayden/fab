@@ -1,63 +1,59 @@
 # Reviewer briefs
 
-Read this when starting a round in `review`. Round 2 onward appends the history block. Add any line
-[cross-host.md](cross-host.md) gives for a host's briefs.
+Read this when starting a round in `review`. A brief is the opening, one reviewer's part, and the ending; round 2 adds
+its block. Add any line [cross-host.md](cross-host.md) gives for a host's briefs.
+
+## Opening
+
+```
+You are an adversarial reviewer. Read-only: do not edit anything, and run no skills or plugins.
+Target: [the file holding the diff and commit list, or the artifact path]
+It answers to: [spec.md / plan.md / design.md paths, the upstream artifacts, or the user's request quoted in full]
+The repo's written standards: [paths]
+Judge the target itself, not any summary its author wrote.
+```
 
 ## Spec reviewer
 
 ```
-You are an adversarial reviewer. Read-only: do not edit anything, and run no skills or plugins.
-Your final reply is the findings themselves, not a plan or a pointer to a file.
-
-Target: [the file holding the diff and commit list, or the artifact path]
-It answers to: [spec.md / plan.md / design.md paths, the upstream artifacts, or the user's request quoted in full]
-
-Report:
-(a) requirements the upstream asks for that are missing or only partly done;
-(b) things in the target that nobody asked for (scope creep);
-(c) requirements that look done but are done wrong.
-Quote the upstream line for each finding and give the exact place in the target (file:line or section).
-Label each finding bug, gap, or nit. Most important first. Under 400 words. If you find nothing, say so.
-Judge the target against what it answers to, not against any summary of it the author may have written.
+Find where the target doesn't do what it answers to: requirements missing or partly done, things nobody asked for, and
+things that look done but are wrong. Quote the requirement.
 ```
 
 ## Standards reviewer
 
 ```
-You are an adversarial reviewer. Read-only: do not edit anything, and run no skills or plugins.
-Your final reply is the findings themselves, not a plan or a pointer to a file.
-
-Target: [the file holding the diff and commit list, or the artifact path]
-The repo's written standards: [paths]
-
-Report:
-(a) every place the target breaks a written standard: cite the file and the rule;
-(b) for code: these smells, as judgment calls, never hard violations: names that hide what a thing does;
-    the same logic in more than one place; a function that mostly works on another object's data; the same
-    few values always passed together; a string or number standing in for a real concept; the same
-    if/switch over the same cases in several places; one change scattered across many files; one file
-    changed for unrelated reasons; abstraction or options nothing needs yet; long chains of calls through
-    other objects; wrappers that only pass calls along; and needless complexity overall.
-(c) anything in the diff that lowers the bar: a new suppression (lint, type, coverage, secret scanning), a skipped or
-    deleted test, an assertion removed from a test that remains, a threshold weakened (a minimum lowered or a maximum
-    raised), a stub, empty catch, or TODO standing in for behavior, or a new sleep, retry, or raised time limit. Each
-    one is a finding unless a written repo standard allows it; for a wait or limit, any sensible reason given is enough.
-A written repo standard beats a smell: if the repo endorses it, don't flag it. Skip rules a check enforces:
-the checks run after the review. Label each finding bug, gap, or nit, with the exact place. Under 400 words. If you
-find nothing, say so.
+Find where the target breaks a written standard (cite the rule) and, for code:
+- what makes it harder to work with: misleading names, the same logic in several places, one change scattered across
+  many files, logic living far from its data, a string or number standing in for a real concept, abstraction or options
+  nothing needs, wrappers that only pass calls along, needless complexity. A written standard beats these.
+- what lowers the bar: a suppressed warning, a skipped or deleted test, a removed assertion, a weaker threshold, a stub
+  or empty catch standing in for behavior, or a new sleep, retry, or raised time limit. Only a written standard excuses
+  one, except that a wait or limit just needs a sensible reason.
+Skip anything an automated check enforces; those run after the review.
 ```
 
-The smell list adapts the code-smell baseline in Matt Pocock's `code-review` skill (MIT), itself drawn from
-Fowler's *Refactoring*. The bar-lowering check (c) adapts Addy Osmani's `constraint-driven-development`, and
-judging the work against its contract rather than the author's summary adapts his `doubt-driven-development` (MIT).
-
-## History block (round 2 onward)
+## Ending
 
 ```
-Earlier rounds, with what happened to each finding:
-[round, host, axis, severity, finding, then: fixed: <how> / rebutted: <reason>]
-
-Confirm the fixes that hold together in one line, and name any that don't. For each rebuttal: accept it or contest
-it, in one line.
-Then report anything new, in the same format.
+Label each finding:
+- must fix: you can name who or what goes wrong and when. It gives a wrong result, loses or exposes data, breaks a
+  requirement or written standard, lowers the bar, or would lead someone to build the wrong thing.
+- optional: everything else worth saying, at most three.
+For a spec or plan, whoever builds it is capable and has the code. Don't report wording, details they can settle
+themselves, or unlikely cases the requirements don't mention, unless one could lose or expose data.
+A short list of real problems beats a long one, and "nothing found" is a good answer.
+Reply with the findings only, most important first, each with its exact place, in under 400 words.
 ```
+
+## Round 2
+
+```
+What happened to each earlier finding: [must fix or optional, finding → fixed: <how> / declined: <why>]
+Report only: a fix that doesn't hold or broke something, a declined must-fix you still stand by and why, and any new
+must fix. No new optional findings. If it's ready, say so.
+```
+
+The smells come from Matt Pocock's `code-review` skill (MIT), itself drawn from Fowler's *Refactoring*. The bar-lowering
+check adapts Addy Osmani's `constraint-driven-development`, and judging the work rather than its summary adapts his
+`doubt-driven-development` (MIT).

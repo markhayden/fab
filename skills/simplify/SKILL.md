@@ -6,23 +6,20 @@ description: Consolidate and clean up code without changing behavior, on a diff 
 
 # Simplify
 
-Makes code easier to change without changing what it does: removes duplication and dead weight, and turns
-shallow modules into deep ones (a lot of behavior behind a small interface), recorded in `simplify-<target>.md`.
-fab:review flags these problems; this skill fixes them.
+Makes code easier to change without changing what it does: removes duplication and dead weight, and turns shallow
+modules into deep ones (a lot of behavior behind a small interface).
 
 ## Inputs
 
 - The target: a **diff** (a fixed point to `HEAD`, such as build's starting SHA) or an **area** (a path, a module, or
   the repo). For an area with no direction given, weight the files recent commits keep touching.
-- The run (`.fab/<YYYY-MM-DD>-<slug>/`): when another step or a recipe calls this, the caller's run (see [Writing during
-  a step](../../docs/runs.md#writing-during-a-step)); called (directly or not) by a review with no run, skip the
-  file and the ledger and hold both gates in chat. Otherwise start or join one as in [Starting or joining a
+- The run: the caller's when another step or a recipe calls this (see [Writing during a
+  step](../../docs/runs.md#writing-during-a-step)). Called from a review with no run, skip the file and the ledger and
+  hold both gates in chat. Otherwise start or join one as in [Starting or joining a
   run](../../docs/runs.md#starting-or-joining-a-run).
-- fab:review records for the target (`review-*.md`): Standards findings that were rebutted as out of scope are
-  candidates.
-- The repo's standards (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, standards and style docs), its checks, and any glossary or decision
-  records covering the code. A pattern the standards endorse isn't a candidate; one a decision record settled is
-  raised only if the friction is real, and marked as reopening it. Use the glossary's terms in the record.
+- `review-*.md` records for the target: Standards findings declined as out of scope are candidates.
+- The repo's standards, checks, glossary, and decision records. A pattern the standards endorse isn't a candidate. One a
+  decision record settled is raised only for real friction, marked as reopening it.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked (picks excepted).
 - Personal override: if `~/.config/fab/skills/simplify.md` exists, read it and apply it on top of this skill.
 
@@ -30,66 +27,53 @@ fab:review flags these problems; this skill fixes them.
 
 Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
 [Committing during a step](../../docs/repo-work.md#committing-during-a-step), and
-[Picks](../../docs/repo-work.md#picks): save `simplify-<target>.md` after every exchange.
+[Picks](../../docs/repo-work.md#picks).
 
-1. **Start from green.** Record the starting SHA and run everything ([Running
-   checks](../../docs/repo-work.md#running-checks)); any failure stops here. Before the first change, the tree must
-   be clean (ask otherwise).
-2. **Find candidates.** Before touching code, know what it does, who calls it, which tests pin it, and why it was
-   written that way (its history). Look for the smells in fab:review's Standards brief
-   ([briefs](../review/references/briefs.md)) and for shallow modules
-   ([references/deepening.md](references/deepening.md)). On a diff, look only at code the diff touched and its
-   duplicates; across an area, use a fresh sub-agent for the sweep if one is available. Sort each candidate:
-   - **Safe:** every interface stays as it is (signatures, outputs, errors, side effects, ordering) and no test
-     changes.
-   - **Deepening:** an interface changes and its tests move to the new one.
-3. **Diff, safe tier:** apply them one at a time, running only the tests that cover each; step 6 commits. Undo one that
-   goes red or needs a test edited: if an interface changed, it becomes a deepening candidate; if not, drop it with the
-   reason. Code the spec or repo marks as performance-sensitive is measured before and after, and a slower result is reverted. Mechanical edits
-   across more than ~500 lines go through a script, not by hand.
-4. **GATE:** present `simplify-<target>.md` with the open candidates (tier, place, evidence, effort, how strongly
-   you recommend it; your top pick first), wait for approval. This is the picks gate. The first time on a diff with
-   nothing left to propose, skip it; a reopened request always goes through it.
-5. **Do the picks.** Area safe-tier picks go as in step 3. A deepening that fits one session
-   (fab:plan's sizes, L or smaller):
-   - frame its constraints and dependencies, and when the shape isn't obvious, sketch two or three contrasting
-     interfaces (fresh sub-agents if available) and recommend one; the user picks, as a choice in
-     [fab:grill's Asking](../grill/SKILL.md#asking) style, saved as Pending (a question, not a gate: no ledger row);
-   - write tests at the new interface first, move the callers, then delete old tests only where the new ones cover
-     their behavior (record which new test covers each deleted one);
-   - measured as in step 3 where performance matters.
+1. **Start from green.** The tree must be clean (ask otherwise). Record the starting SHA and run everything ([Running
+   checks](../../docs/repo-work.md#running-checks)), or cite a pass already recorded at this SHA; any failure stops
+   here.
+2. **Find candidates.** First know what the code does, who calls it, which tests pin it, and why it was written that
+   way. Look for what fab:review's Standards reviewer looks for ([briefs](../review/references/briefs.md)) and for
+   shallow modules ([references/deepening.md](references/deepening.md)). On a diff, look only at code it touched and
+   duplicates of that code. Sort each one:
+   - **Safe:** every interface stays as it is (signatures, outputs, errors, side effects, ordering) and no test changes.
+   - **Deepening:** an interface changes and its tests move to the new one, or behavior would change. Spell out any
+     difference in behavior.
+3. **On a diff, apply the safe ones,** one at a time, running only the tests that cover each. Undo one that goes red or
+   needs a test edited: it's a deepening if its interface changed, and dropped if not. On an area, they wait for the
+   picks.
+4. **GATE:** present `simplify-<target>.md` with the open candidates, your top pick first, wait for approval. This is
+   the picks gate. On a diff with nothing left to propose, skip it, unless the user asked for a change.
+5. **Do the picks.** Safe ones go as in step 3. For a deepening:
+   - When the shape isn't obvious, sketch two or three contrasting interfaces, recommend one, and let the user pick, the
+     way [fab:grill asks](../grill/SKILL.md#asking) (a question, not a gate: no ledger row). Keep the
+     numbered options in the record until it's answered.
+   - Write tests at the new interface first, move the callers, then delete old tests only where a new one covers their
+     behavior, recording which.
+   - One too big for a session becomes a new run with the candidate as its request. Record its path, and leave
+     fab:grill for the user to start.
+6. **Step back.** Read the result as a whole and undo anything that didn't make the code easier to read. Run everything,
+   undo whatever turns it red, and once it passes commit it all together (`refactor` where the repo has that type).
 
-   A bigger one becomes a new run (never the caller's): create it as in Starting or joining a run, with the
-   candidate as its request, record its path, and leave fab:grill for the user to start after this step.
-6. **Step back.** Read the result as a whole and undo any change that didn't make the code easier to read. Then run
-   everything, undo whatever turns it red, and once it passes commit the rest together (`refactor` where the repo has
-   that type).
+Throughout: measure performance-sensitive code before and after, and undo a change that makes it slower. Script a
+mechanical edit across more than about 500 lines. Never mix in feature or fix work, or weaken a test or check.
 
-Never mix these commits with feature or fix work, and never weaken a test or check to keep one green. A change
-that would alter behavior (such as moving one-off UI onto a shared component that renders differently) is never made
-unpicked: list it at the picks gate as a deepening, with the difference spelled out, and the user decides.
-
-**GATE:** present `simplify-<target>.md` with every change, wait for approval. Offer it
-as a choice (approve, or name what to change), the way fab:grill asks. When another step or a recipe called this in
-a run, the record names its caller and goes to the caller's gate instead; with no run, this gate is held in chat.
+**GATE:** present `simplify-<target>.md` with every change, wait for approval. Offer it as a choice (approve, or name
+what to change). When another step or a recipe called this in a run, it goes to the caller's gate instead.
 
 ## Output
 
 Commits, plus `.fab/<run>/simplify-<target>.md`:
 
-- **Target:** the diff range or area, the caller if any, the starting SHA, and the baseline check results.
-- **Candidates:** numbered; tier, place, evidence, effort, strength.
-- **Picks:** the numbers the user chose at each picks gate.
-- **Applied:** each change and its commit's SHA, and the final full run's result.
-- **Deepenings:** the designs offered and the one picked, with SHAs, or the new run's path.
-- **Reverted or declined:** each with the reason.
-- **Next / Pending:** while it runs, the change in progress and anything waiting on the user.
+- **Target:** the diff range or area, the caller if any, the starting SHA, and the first full run's result.
+- **Candidates:** numbered, each with its kind, place, evidence, effort, and what happened to it: applied (with the
+  commit's SHA), declined or undone (with the reason), or handed to a new run (with its path).
+- **Deepenings:** the interface picked and why.
+- **Checks:** the final full run's result.
 
 ## Done when
 
-- Everything passes at the last commit, and safe-tier changes left every test file untouched.
-- Every candidate is applied, declined, reverted, or handed to a new run.
-- In a run, the ledger shows `simplify` rows for `simplify-<target>.md` (not a chain step, so its rows never
-  decide a run's next step): `started`, `draft` and `started` around the picks gate when it runs, `draft` at the
-  final gate, then `approved` with the mtime, or `skipped` with a `gate` note when a caller's gate or a recipe
-  settles it.
+- Everything passes at the last commit, and the safe changes left every test file untouched.
+- Every candidate has an outcome.
+- In a run, `simplify-<target>.md` has its ledger rows: `started`, `draft` then `started` around a picks gate, `draft`
+  at the end, then `approved` with the mtime (or `skipped` with a `gate` note when the caller or a recipe settles it).
