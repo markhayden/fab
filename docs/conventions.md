@@ -142,7 +142,7 @@ Workflow skills hand off through files in the target project, not through chat c
   pitch writes: `research-<topic>.md` and `questions-<who>.md`). A research file answers one question from primary
   sources, cites each, and is linked from the artifact that relied on it. Standalone utility skills (like `voice`) write
   no project state.
-- **`ledger.md`:** append-only table, one row per event:
+- **`ledger.md`:** append-only table, one row per event, its note a few words:
 
   ```markdown
   | When (UTC) | Step | Artifact | Status | Note |
@@ -195,8 +195,11 @@ and nothing approved is ever redone.
 ### Writing during a step
 
 - Append a `started` row when the step begins.
-- For interactive steps, save the artifact after every exchange, including the pending question, so an interrupted
-  session resumes where it stopped.
+- **Write for whoever reads it next.** An artifact holds what's true now: every decision that stands, why, and the facts
+  behind it. Replace what changed instead of adding to it, keeping "not X, because Y" when someone might suggest X
+  again. Leave out anything git or the code already shows.
+- For interactive steps, save each answer as it settles something, so an interrupted session can work out what to ask
+  next.
 - When the artifact is complete and waiting at its gate, append a `draft` row. On approval, append an `approved` row
   with the mtime.
 - A step with several gates (build's checkpoints) appends a `draft` row at each one, and a `started` row noting the gate

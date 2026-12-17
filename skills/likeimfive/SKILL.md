@@ -11,8 +11,8 @@ writes nothing to the run; the step that asked keeps its question.
 
 ## Inputs
 
-- What to explain: the question another step is waiting on (in a fresh session, read it and its options from that step's
-  saved record; if they aren't there, ask which question), a term, a piece of code, a decision, or whatever the user
+- What to explain: the question another step is waiting on (in a fresh session, rework it from that step's
+  saved record, or ask which question), a term, a piece of code, a decision, or whatever the user
   points at. With nothing named, the last thing you said; with nothing to go on, ask what to explain.
 - Depth, from the user's words: **simpler** ("simpler", "like I'm five", "wait, what?") or **deeper** ("deeper", "go
   deeper", "benefits and drawbacks", "pros and cons", or the **Explain these options** choice). Unclear: simpler, then
