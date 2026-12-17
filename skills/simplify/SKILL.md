@@ -32,8 +32,9 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
 [Committing during a step](../../docs/conventions.md#committing-during-a-step), and
 [Picks](../../docs/conventions.md#picks): save `simplify-<target>.md` after every exchange.
 
-1. **Start from green.** Record the starting SHA and run the repo's checks; any failure stops here, since a red
-   baseline can't show that behavior was kept. Before the first change, the tree must be clean (ask otherwise).
+1. **Start from green.** Record the starting SHA and run everything ([Running
+   checks](../../docs/conventions.md#running-checks)); any failure stops here. Before the first change, the tree must
+   be clean (ask otherwise).
 2. **Find candidates.** Before touching code, know what it does, who calls it, which tests pin it, and why it was
    written that way (its history). Look for the smells in fab:review's Standards brief
    ([briefs](../review/references/briefs.md)) and for shallow modules
@@ -42,36 +43,33 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step),
    - **Safe:** every interface stays as it is (signatures, outputs, errors, side effects, ordering) and no test
      changes.
    - **Deepening:** an interface changes and its tests move to the new one.
-3. **Diff, safe tier:** apply them one at a time. Make the change, run the checks; green with tests untouched →
-   its own commit (`refactor` where the repo has that type). Otherwise revert it: if a test needed editing because
-   an interface changed, it becomes a deepening candidate; if not, drop it with the reason. Code the spec or repo
-   marks as performance-sensitive is measured before and after, and a slower result is reverted. Mechanical edits
-   across more than ~500 lines go through a script, not by hand. Keep each commit independent of the others:
-   changes that only work together are grouped before committing, and a commit already recorded is never
-   rewritten.
+3. **Diff, safe tier:** apply them one at a time, running only the tests that cover each; step 6 commits. Undo one that
+   goes red or needs a test edited: if an interface changed, it becomes a deepening candidate; if not, drop it with the
+   reason. Code the spec or repo marks as performance-sensitive is measured before and after, and a slower result is reverted. Mechanical edits
+   across more than ~500 lines go through a script, not by hand.
 4. **GATE:** present `simplify-<target>.md` with the open candidates (tier, place, evidence, effort, how strongly
    you recommend it; your top pick first), wait for approval. This is the picks gate. The first time on a diff with
    nothing left to propose, skip it; a reopened request always goes through it.
-5. **Do the picks.** Area safe-tier picks go as in step 3. A deepening that fits one session (fab:plan's sizes,
-   L or smaller):
+5. **Do the picks.** Area safe-tier picks go as in step 3. A deepening that fits one session
+   (fab:plan's sizes, L or smaller):
    - frame its constraints and dependencies, and when the shape isn't obvious, sketch two or three contrasting
      interfaces (fresh sub-agents if available) and recommend one; the user picks, as a choice in
      [fab:grill's Asking](../grill/SKILL.md#asking) style, saved as Pending (a question, not a gate: no ledger row);
    - write tests at the new interface first, move the callers, then delete old tests only where the new ones cover
      their behavior (record which new test covers each deleted one);
-   - measured as in step 3 where performance matters, checks green, then committed as in step 3.
+   - measured as in step 3 where performance matters.
 
    A bigger one becomes a new run (never the caller's): create it as in Starting or joining a run, with the
    candidate as its request, record its path, and leave fab:grill for the user to start after this step.
-6. **Step back.** Read the result as a whole. Revert any change that didn't make the code easier to read
-   (`git revert --no-commit`, newest first, keeping any version bump; run the checks, then commit). A conflict or a
-   red check: `git revert --abort`, and report it.
+6. **Step back.** Read the result as a whole and undo any change that didn't make the code easier to read. Then run
+   everything, undo whatever turns it red, and once it passes commit the rest together (`refactor` where the repo has
+   that type).
 
 Never mix these commits with feature or fix work, and never weaken a test or check to keep one green. A change
 that would alter behavior (such as moving one-off UI onto a shared component that renders differently) is never made
 unpicked: list it at the picks gate as a deepening, with the difference spelled out, and the user decides.
 
-**GATE:** present `simplify-<target>.md` with every commit (each revertable on its own), wait for approval. Offer it
+**GATE:** present `simplify-<target>.md` with every change, wait for approval. Offer it
 as a choice (approve, or name what to change), the way fab:grill asks. When another step or a recipe called this in
 a run, the record names its caller and goes to the caller's gate instead; with no run, this gate is held in chat.
 
@@ -82,14 +80,14 @@ Commits, plus `.fab/<run>/simplify-<target>.md`:
 - **Target:** the diff range or area, the caller if any, the starting SHA, and the baseline check results.
 - **Candidates:** numbered; tier, place, evidence, effort, strength.
 - **Picks:** the numbers the user chose at each picks gate.
-- **Applied:** each commit's SHA and what it did, with the checks that passed after it.
+- **Applied:** each change and its commit's SHA, and the final full run's result.
 - **Deepenings:** the designs offered and the one picked, with SHAs, or the new run's path.
 - **Reverted or declined:** each with the reason.
 - **Next / Pending:** while it runs, the change in progress and anything waiting on the user.
 
 ## Done when
 
-- Every commit passes the repo's checks, and safe-tier commits left every test file untouched.
+- Everything passes at the last commit, and safe-tier changes left every test file untouched.
 - Every candidate is applied, declined, reverted, or handed to a new run.
 - In a run, the ledger shows `simplify` rows for `simplify-<target>.md` (not a chain step, so its rows never
   decide a run's next step): `started`, `draft` and `started` around the picks gate when it runs, `draft` at the

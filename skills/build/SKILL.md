@@ -45,10 +45,11 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step);
    - Before anything irreversible or outward-facing (a data migration, a deletion outside the repo, a call to a
      live service), confirm the spec's Boundaries or the user already allow it; otherwise stop and ask. A later
      checkpoint is not permission.
-   - Run the task's Verify command and the repo's own checks, leaving user-run checks to the checkpoint. Visual work
-     takes exact values from the design tool when it's connected; with no `design.md`, look at it about 375 px and
-     1280 px wide, following [Using a browser](../../docs/conventions.md#using-a-browser), and record what you saw
-     (or why it couldn't be checked: no browser tool, the app won't run here, or no isolated profile).
+   - Run the task's Verify command ([Running checks](../../docs/conventions.md#running-checks)), leaving user-run
+     checks to the checkpoint. Visual work takes exact values from the design tool when it's connected; with no
+     `design.md`, look at it about 375 px and 1280 px wide, following [Using a
+     browser](../../docs/conventions.md#using-a-browser), and record what you saw (or why it couldn't be checked: no
+     browser tool, the app won't run here, or no isolated profile).
    - Commit with the plan's message (adjusted if the work shifted), through the repo's hooks, never bypassing
      them. Record the SHA.
 3. **Deviations.** Small ones (different files, an extra helper, a renamed test): adapt and log them. Anything that
@@ -57,8 +58,8 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step);
 4. **Stuck.** Three attempts at the same failure without progress: stop, and report what was tried and what you'd
    try next.
 5. **Before the final checkpoint,** run fab:review on the whole diff (starting SHA to `HEAD`) against `spec.md` and
-   `plan.md`. Record each of its fix commits in `build.md` as it lands. Approving the final checkpoint also
-   approves `review-build.md`.
+   `plan.md`. Record its full run and fix commit in `build.md`. Approving the
+   final checkpoint also approves `review-build.md`.
 6. **At each checkpoint,** run its agent-run checks, record the checkpoint's SHA, and append a `draft` row noting the
    `CP`. Give the user each user-run check (its command or steps), marked pending in `build.md`, and wait for the result
    they report, even when told to run to the end; with no one to answer, stop with them pending (a resumed checkpoint
@@ -92,9 +93,8 @@ Commits on the plan's branch, and `.fab/<run>/build.md`:
 
 ## Done when
 
-- Every plan task is done with a SHA, and its checks are recorded failing before and passing after (prefactors:
-  passing both times; baselines: the measurement; guards the plan says already pass: passing; user-run checks: the
-  user's result at the checkpoint).
-- The final checkpoint's checks pass at its recorded SHA, after the review's fixes.
+- Every plan task is done with a SHA, and its checks are recorded failing before and passing after (or with the
+  proof its exception calls for).
+- The final checkpoint's checks and the full suite pass at its recorded SHA, after the review's fixes.
 - The ledger shows `started`, `draft` at the final checkpoint, then `approved` with the mtime (or `skipped` with a
   `gate` note when a recipe skips approval), for `build.md`.

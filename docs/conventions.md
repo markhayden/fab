@@ -231,6 +231,16 @@ For skills that look back at a finished run (`retro`, and `knowledge`, `docs`, o
 - The record goes in the run looked back on, unless another step called this skill: then the caller's run, as
   above, or chat when the caller has no run. Either way, keep `.fab/` out of git (below).
 
+### Running checks
+
+- **While working,** run only the checks that cover what changed. Run everything (the full suite and the repo's checks)
+  once, when the step's work is done; sooner only when a change is risky enough to earn it.
+- **Never rerun on unchanged code:** cite the pass already recorded, whichever step, hook, or CI job ran it.
+- A repo that requires more, such as a full check before every commit, gets it.
+- **Question slow things.** When something takes longer than you'd expect, take a quick look at where the time goes
+  before waiting longer, retrying, or raising a limit. Fix it if there's a clear cause worth fixing; if not, note it and
+  move on.
+
 ### Committing during a step
 
 For skills that commit outside build (`debug`, `simplify`, `retro`, `knowledge`, `docs`, `ui-kit`):
@@ -240,10 +250,10 @@ For skills that commit outside build (`debug`, `simplify`, `retro`, `knowledge`,
   landed is recorded, not redone), then ask if `HEAD` still differs from the last recorded SHA.
 - A commit holds only the skill's own changes: stage just its hunks when a file also holds other edits, ask when
   they share a line, and ask first when the index already holds other work.
-- Every commit passes the repo's checks and hooks, uses its commit types, and includes anything its rules require
-  with every change (such as a version bump). A commit that fails them is never forced: `debug` fixes the
-  cause within its own steps; the others roll back only their own changes (unstaging them and leaving earlier
-  staging as it was), report any they can't, and record the change as not applied.
+- Every commit passes the checks that cover it and the repo's hooks, uses its commit types, and includes anything its
+  rules require with every change (such as a version bump). A commit that fails is never forced: `debug` fixes the cause
+  within its own steps; the others roll back only their own changes (leaving earlier staging as it was), report any they
+  can't, and record the change as not applied.
 - When the sandbox blocks a write, check, hook, or commit, say so and ask; if it stays blocked, stop with the
   artifact saved (in chat, if even that is blocked) and report what landed.
 

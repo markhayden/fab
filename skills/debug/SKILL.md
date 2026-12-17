@@ -35,10 +35,8 @@ suggest without asking. A blocked debugger or checkout is handled like a blocked
 1. **Keep the evidence.** Copy the report, error text, logs, and steps (redacted) into the record before changing
    anything.
 2. **Build the loop.** Make one command that fails on the user's exact symptom, run it, and show the command and
-   its output. Try, roughly in order:
-   a failing test at a seam that reaches the bug; a script against the running app; the CLI with a fixture,
-   diffed against known-good output; a headless browser script; a replay of a captured request or event; a minimal
-   harness around the failing path; many random inputs; an old-version-versus-new diff. Then tighten it until it:
+   its output. Prefer a failing test at a seam that reaches the bug; otherwise
+   whatever script, replay, or harness does. Then tighten it until it:
    - fails on this symptom, not a nearby one, and would pass once it's fixed (for slowness: a measured threshold);
    - gives the same verdict every run (for an intermittent bug: a failure rate you record, pushed up until it's
      workable);
@@ -61,8 +59,8 @@ suggest without asking. A blocked debugger or checkout is handled like a blocked
    tell hypotheses apart, tagged with this bug's own tag (`[DEBUG-<4 hex>]`, recorded). With an automated loop, a
    regression between two known points: from a clean tree (ask if it isn't), `git bisect run` with a copy of the command
    and its test kept outside the tree, exiting 125 on a revision where it can't run (no build, missing fixture), so
-   bisect skips it; always `git bisect reset` after, even when stopped early. Slow, not wrong: measure a baseline and
-   bisect; don't add logs. Keep asking why until the answer is the cause, not the place it shows.
+   bisect skips it; always `git bisect reset` after, even when stopped early. Slow, not wrong: find where the
+   time goes first. Keep asking why until the answer is the cause, not the place it shows.
 
    **Fast path:** when the step 2 command is already a small test at a seam that exercises the real bug path and
    fails for the reported reason, skip step 4; when one hypothesis is plain from that failure, confirm its
@@ -76,8 +74,10 @@ suggest without asking. A blocked debugger or checkout is handled like a blocked
    - Run the loop on the unshrunk case. Then clean up: remove every harness you created (never the
      regression test) and confirm no line with this bug's tag is left in tracked files; leave changes you didn't
      make alone.
-   - Run the full suite (it includes the new test) and the repo's checks (build included).
-   - Commit the test and the fix together (`fix(<scope>): …`), naming the confirmed cause in the message.
+   - Run everything, build included ([Running checks](../../docs/conventions.md#running-checks)), then commit the test
+     and the fix together (`fix(<scope>): …`), naming the confirmed cause in the message. When fab:review or
+     fab:test sent the bug, the fix is verified once the loop and the regression test pass: the caller does the full run
+     and adds its result here, and review also commits and adds the SHA.
 
    Stop and ask first when the fix would change a spec criterion, the design, or a dependency, or reach beyond
    the bug's area. Three failed fixes without progress: stop and report what you tried.
@@ -106,8 +106,8 @@ The fix commit, plus `.fab/<run>/debug-<bug>.md`:
 - The loop passes on the unshrunk case (an intermittent bug: no failure in at least ten times the runs
   that reproduced it; a human loop: answers that show the symptom gone), and the regression test failed before the
   fix and passes after (or the record says why no seam fits).
-- After cleanup, the suite and repo checks pass, no tracked file holds this bug's tag, and the record names the
-  root cause.
+- After cleanup, the suite and repo checks pass (for review and test, in their full run), no tracked file holds this
+  bug's tag, and the record names the root cause.
 - In a run, the ledger shows `debug` rows for `debug-<bug>.md` (the Artifact column tells bugs apart; debug isn't
   a chain step, so its rows never decide a run's next step): `started`, `draft` at the gate, then `approved` with
   the mtime when its gate is approved, or `skipped` with a `gate` note when it's skipped (a caller's gate settles

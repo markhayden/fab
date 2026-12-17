@@ -45,8 +45,8 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
    to a task. A criterion that's a number ("p95 under 200 ms") gets a baseline task first, whose proof is the
    recorded measurement, and a check that states its threshold and how many runs it takes; if the baseline already
    meets it, the check guards it and says so.
-4. **Order and checkpoint.** Order by what blocks what. Put a checkpoint every 2–4 tasks where everything passes and
-   rolling back is safe. A step that git can't undo (a data migration, a deletion outside the repo) gets its own
+4. **Order and checkpoint.** Order by what blocks what. Put a checkpoint every 2–4 tasks where those tasks' checks pass
+   and rolling back is safe. A step that git can't undo (a data migration, a deletion outside the repo) gets its own
    rollback steps at its checkpoint. A check the building agent can't run (it needs a permission, a device, or the
    user's hands) is marked user-run and listed at its checkpoint with the exact command or steps; the user runs it
    there.
@@ -67,7 +67,7 @@ grill asks.
 - **Tasks:** `T1`, `T2`, … Each has: title; **Covers** (`criterion 2`, active story IDs like `S1`, and exact design
   screen or state names; never invented or Removed IDs); **Delivers** (what
   you can see working after it); **Checks** (fail now, pass after, or which exception from step 3 applies);
-  **Verify** (the command, never including a user-run check); **Blocked by**;
+  **Verify** (the narrowest command that runs its checks, never including a user-run check); **Blocked by**;
   **Files** likely touched; **Size** (XS–L; split anything bigger).
 - **Commits:** the branch and PR approach (from the repo's agent instructions file or preferences), and one commit per
   task with its drafted Conventional Commits message. Checkpoints `CP1`, `CP2`, …: the task each follows, what must pass

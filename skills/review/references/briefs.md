@@ -29,7 +29,6 @@ Your final reply is the findings themselves, not a plan or a pointer to a file.
 
 Target: [the file holding the diff and commit list, or the artifact path]
 The repo's written standards: [paths]
-The repo's checks just run: [each command and whether it passed]
 
 Report:
 (a) every place the target breaks a written standard: cite the file and the rule;
@@ -41,10 +40,11 @@ Report:
     other objects; wrappers that only pass calls along; and needless complexity overall.
 (c) anything in the diff that lowers the bar: a new suppression (lint, type, coverage, secret scanning), a skipped or
     deleted test, an assertion removed from a test that remains, a threshold weakened (a minimum lowered or a maximum
-    raised), a stub, empty catch, or TODO standing in
-    for behavior. Each one is a finding unless a written repo standard allows it.
-A written repo standard beats a smell: if the repo endorses it, don't flag it. Skip a rule a check enforces only
-if that check passed; a failing check is itself a finding. Label each finding bug, gap, or nit, with the exact place. Under 400 words. If you find nothing, say so.
+    raised), a stub, empty catch, or TODO standing in for behavior, or a new sleep, retry, or raised time limit. Each
+    one is a finding unless a written repo standard allows it; for a wait or limit, any sensible reason given is enough.
+A written repo standard beats a smell: if the repo endorses it, don't flag it. Skip rules a check enforces:
+the checks run after the review. Label each finding bug, gap, or nit, with the exact place. Under 400 words. If you
+find nothing, say so.
 ```
 
 The smell list adapts the code-smell baseline in Matt Pocock's `code-review` skill (MIT), itself drawn from
@@ -55,7 +55,7 @@ judging the work against its contract rather than the author's summary adapts hi
 
 ```
 Earlier rounds, with what happened to each finding:
-[round, host, axis, severity, finding, then: fixed in <SHA or edit> / rebutted: <reason>]
+[round, host, axis, severity, finding, then: fixed: <how> / rebutted: <reason>]
 
 Confirm the fixes that hold together in one line, and name any that don't. For each rebuttal: accept it or contest
 it, in one line.
