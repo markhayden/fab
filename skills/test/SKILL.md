@@ -30,11 +30,11 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
 2. **Trace.** For every spec criterion, find the tests that prove it (start from `build.md`'s Checks), and read
    them: a test proves a criterion only if it asserts that behavior through the spec's seam. A criterion the plan
    proves with a user-run check is traced to that check instead, and gets no gap test.
-3. **Run everything** at this SHA: the full suite, each task's Verify command, and the repo's own checks (a user-run
-   check takes the result `build.md` recorded at its checkpoint only if nothing it covers changed since; otherwise
-   ask the user to rerun it, and with no answer it's not verified). A test
-   that flips between runs is flaky; record it as weak. Record every failure with its output; an unexplained
-   failure anywhere in the suite means the verdict isn't a pass, even if every criterion's tests pass.
+3. **Run everything** ([Running checks](../../docs/conventions.md#running-checks)): the full suite, the repo's own
+   checks, and any Verify command they don't include (a user-run check takes the result `build.md` recorded at its
+   checkpoint only if nothing it covers changed since; otherwise ask the user to rerun it, and with no answer it's not
+   verified). A test that flips between runs is flaky; record it as weak. Record every failure with its output; an
+   unexplained failure anywhere in the suite means the verdict isn't a pass, even if every criterion's tests pass.
 4. **Fill gaps.** A criterion with no real test gets one, written at the spec's seam, with its expected values
    taken from the spec, not from the code. If it passes, commit it (`test(<scope>): …`). If it fails, you found a
    bug: commit nothing failing, report it with the test and its output, and offer to fix it with fab:debug
@@ -50,7 +50,7 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
    valid report, or no scanner, leaves accessibility not verified (listed with the verdict), as are keyboard and
    screen-reader checks the agent can't do. A mismatch is a bug, handled as in step 4. No browser tool: list each as not
    verified.
-7. **After any commit here,** rerun everything from step 3, and step 6's checks for any screen a commit could affect
+7. **After the last commit here,** run everything once more, with step 6's checks for any screen a commit could affect
    (its own files, or shared styles, components, or routes it uses), and record the final verified SHA in `tests.md`.
 
 **GATE:** present `tests.md`, wait for approval. Offer it as a choice (approve, or name what to change), the way

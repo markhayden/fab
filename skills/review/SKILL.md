@@ -17,7 +17,6 @@ Two reviewers per host each round keep "does it do the right thing" separate fro
   With no run (say, reviewing someone's branch), the record goes in chat and there's no gate.
 - What the target answers to: for a diff, `spec.md` (plus `plan.md` and `design.md`); for an artifact, the
   artifacts before it in the chain; with neither, the user's request.
-- The repo's own checks (tests, linters, `AGENTS.md` commands), run before each round.
 - The repo's written standards: `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, style or
   convention docs.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.
@@ -39,30 +38,32 @@ mtime doesn't match what was recorded: ask before going on.
    reviewer covered in a round gets a fresh sub-agent on this host for that round, or a careful pass of your own if
    there's none, so every round has both axes. A host whose reviewers all fail in a round drops out, and the record
    names it and why. With no host left, both axes fall back the same way, and Coverage marks those rounds local.
-3. **Run a round.** Run the repo's checks, then start every reviewer together with the briefs in
-   [references/briefs.md](references/briefs.md), giving the standards reviewers the check results:
+3. **Run a round.** Start every reviewer together with the briefs in [references/briefs.md](references/briefs.md):
    - **Spec:** what the upstream asked for that's missing or partial, what was built that wasn't asked for, and
      what looks implemented but wrong.
    - **Standards:** where the target breaks the repo's written rules (citing the rule), and, for code, the smells
      in the briefs file. A written repo rule beats a smell.
    Each finding comes back with its axis, a severity (`bug`, `gap`, or `nit`), and the exact place.
 4. **Answer every finding,** whatever its size: fix it, or write why not. A bug is fixed with fab:debug (usually
-   its fast path). Every fix to tracked files passes the repo's checks
-   and goes in its own commit through the hooks; edits to run artifacts stay uncommitted. Never fix by weakening a test or a check. A fix that would change a criterion, a
-   check, a dependency, a task boundary, or the design isn't yours to make: it becomes an open dispute. Edits to an approved artifact send it back to its gate.
+   its fast path). Between rounds, don't commit or run the suite; a quick test that proves one fix is fine. Never fix by
+   weakening a test or a check. A fix that would change a criterion, a check, a dependency, a task boundary, or the
+   design isn't yours to make: it becomes an open dispute. Edits to an approved artifact send it back to its gate.
    A rebuttal settled by preferences is marked "from preferences".
-5. **Next round:** every reviewer gets the target as it is now, plus every earlier finding with its fix or rebuttal.
-   They confirm the fixes, accept or contest the rebuttals, and look for anything new.
+5. **Next round:** every reviewer gets the target with its uncommitted fixes, plus every earlier finding with its fix
+   or rebuttal. They confirm the fixes, accept or contest the rebuttals, and look for anything new.
 6. **Stop** after at least two rounds, once the latest round has only `nit`s or judgment calls left, or after five
    rounds. Rebuttals a reviewer still contests are open disputes for the user.
+7. **Then test.** If code changed, run everything ([Running checks](../../docs/conventions.md#running-checks)) and
+   commit the fixes together. A failure whose fix changes behavior gets a round on that fix alone. Edits to run
+   artifacts need no tests and stay uncommitted.
 
 **GATE:** present `review-<target>.md` and any open disputes, wait for approval. When another step called review
 (build before its final checkpoint), the record goes to that step's gate instead. With no run, there's no gate.
 
 ## Output
 
-Fix commits or artifact edits, plus `.fab/<run>/review-<target>.md` (e.g. `review-build.md`); outside a run, the same
-record in chat:
+One commit of fixes, or artifact edits, plus `.fab/<run>/review-<target>.md` (e.g. `review-build.md`); outside a run,
+the same record in chat:
 
 - **Target:** what was reviewed (diff range or artifact), what it answered to, the reviewers (each host and model,
   or the fallback and why), and any installed host skipped before round 1, with why.
@@ -70,8 +71,9 @@ record in chat:
   host, so a missing reviewer never reads as a clean pass.
 - **Rounds:** for each, every reviewer's findings under its host and axis, each in its reviewer's own order (never
   merged or reranked; the same issue from two reviewers is answered once and cross-referenced), each finding with
-  severity, place, and what happened (fixed with SHA or edit, rebutted with the reason, accepted or contested next
+  severity, place, and what happened (fixed, and how; rebutted with the reason, accepted or contested next
   round).
+- **Checks:** the full run's result and the fix commit's SHA, if code changed.
 - **Open disputes:** each contested rebuttal, both sides in a line each.
 - **Stopped because:** only nits or judgment calls left after round N, or the five-round limit.
 

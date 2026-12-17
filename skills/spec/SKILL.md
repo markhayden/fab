@@ -36,8 +36,9 @@ Follow [Writing during a step](../../docs/conventions.md#writing-during-a-step).
 3. **Write success criteria** and map each to what it proves: story IDs (`S1, S3`) when `stories.md` exists and
    its step wasn't skipped (`step:` note), otherwise the settled requirement in plain words. Stories under Removed aren't
    requirements. Never invent stories or IDs. Misuse stories become criteria like any other.
-4. **Pick test seams.** For each criterion, propose the outermost existing public boundary that can verify it (a
-   CLI's output, an HTTP API, a public function); choose per criterion before merging shared seams. If a criterion
+4. **Pick test seams.** For each criterion, propose the cheapest existing public boundary whose test would
+   really catch it breaking (a public function, an HTTP API, a CLI's output); choose per criterion before merging shared
+   seams. Save end-to-end tests for the main user flows and what only the full app can show. If a criterion
    needs a new harness or public interface, ask before writing it in, since that adds work. A harness is new when
    no test in the project drives that boundary yet (for example, the first test that runs the built CLI).
 5. **Name what the work relies on.** Each library, framework, or external service API an implementation decision depends
