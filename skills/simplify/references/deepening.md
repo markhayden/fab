@@ -38,11 +38,9 @@ changes was testing past the interface.
 
 ## Sketching alternatives
 
-When the shape isn't obvious, give two or three designers (fresh sub-agents if available) the same brief (files,
-dependencies and their category, what sits behind the seam) and a different aim each: the smallest interface (one
-to three entry points); the most common caller's case made trivial; ports and adapters for remote dependencies.
-Each returns the interface, a caller's usage, what it hides, and its trade-offs. Compare them on depth, locality,
-and seam placement, then recommend one (or a mix).
+When the shape isn't obvious, sketch two or three with a different aim each: the smallest interface (one to three entry
+points), the most common caller's case made trivial, or ports and adapters for remote dependencies. For each, show the
+interface, a caller using it, what it hides, and its trade-offs. Recommend one, or a mix.
 
 Adapted from Matt Pocock's `codebase-design` and `improve-codebase-architecture` skills
 ([mattpocock/skills](https://github.com/mattpocock/skills), MIT), which draw on John Ousterhout's *A Philosophy of

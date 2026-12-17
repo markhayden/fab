@@ -28,8 +28,8 @@ For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
   shows its one line per story instead. The full artifact only when asked.
 - **Child overrides** follow [Personal layer](runs.md#personal-layer), passing each one's path, for every skill the
   recipe runs and the ones they call (review, debug, ui-kit setup), in a fresh session or sub-agent too.
-- **Reviewed artifacts stay reviewed:** an artifact changed after its review, at its gate or later, gets a review round
-  on the change before it's approved.
+- **Reviewed artifacts stay reviewed:** an artifact changed after its review, at its gate or later, gets one review
+  round on the change before it's approved.
 - **Code after review or test:** product code committed after build's review or debug's fix (simplify's commits, changes
   asked for at a later gate) gets a review round on those commits (`review-followup.md`, numbered per pass, reviewing
   from the last SHA a review covered), called from the recipe's closing or end step and shown in its brief; then, since
