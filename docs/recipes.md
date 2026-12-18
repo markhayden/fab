@@ -16,7 +16,7 @@ For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
   waits for a later one gets a `draft` row naming that gate; later steps go on as if it were approved.
 - **Resume** at the first row of the Steps table that neither the ledger nor `<recipe>.md` settles, presenting drafts
   and changed artifacts again as [Resume](runs.md#runs-and-handoff-artifacts) says. A `draft` waiting for a later gate
-  counts as settled until that gate.
+  counts as settled until that gate, unless its note says it's still waiting on a check.
 - **Handing the run to another recipe, or splitting it,** ends the first one's record with a `skipped` row
   (`step: moved to <run> (<recipe>)`). A recipe that takes over a run:
   - does the steps, reviews, and gates its own table needs that the first one skipped or left waiting;
