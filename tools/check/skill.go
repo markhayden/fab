@@ -51,10 +51,9 @@ func overrideLine(name string) string {
 
 // frontmatter holds the SKILL.md fields fab cares about.
 type frontmatter struct {
-	Name                   string `yaml:"name"`
-	Kind                   string `yaml:"kind"`
-	Description            string `yaml:"description"`
-	DisableModelInvocation *bool  `yaml:"disable-model-invocation"`
+	Name        string `yaml:"name"`
+	Kind        string `yaml:"kind"`
+	Description string `yaml:"description"`
 }
 
 // skillFile is a parsed SKILL.md.

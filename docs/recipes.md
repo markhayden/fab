@@ -6,16 +6,17 @@ Only recipes read this.
 
 For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
 
-- **Its record.** `<recipe>.md` holds what's the recipe's own: its checks, its gates, every question it asks with the
-  answer, shipping, and the retro offer. It has ledger rows like any [step with several
+- **Its record.** `<recipe>.md` holds only what the ledger and the steps' own files don't, a line each: the route, each
+  step left out or skipped and each check the recipe made, with a few words why, each question the recipe asked with its
+  answer, the brief for its own gates, and what shipped. It has ledger rows like any [step with several
   gates](runs.md#writing-during-a-step), and its `approved` row, added once the last step is done, closes the run. With
   no one to answer a question, stop there.
-- **Skipped steps and gates.** A step the recipe skips gets a `skipped` row: `step: <recipe>` when the work wasn't
-  needed, `gate: <recipe>` when it was done without its approval. A step whose final gate waits for a later one gets a
-  `draft` row naming that gate; later steps go on as if it were approved.
-- **Resume** at the first row of the Steps table that isn't settled, presenting drafts and changed artifacts again as
-  [Resume](runs.md#runs-and-handoff-artifacts) says. A `draft` waiting for a later gate counts as settled until that
-  gate.
+- **Skipped steps and gates.** A step the recipe leaves out or decides to skip gets no ledger row: `<recipe>.md` says
+  which, and why. A step done without its approval gets a `skipped` row (`gate: <recipe>`). A step whose final gate
+  waits for a later one gets a `draft` row naming that gate; later steps go on as if it were approved.
+- **Resume** at the first row of the Steps table that neither the ledger nor `<recipe>.md` settles, presenting drafts
+  and changed artifacts again as [Resume](runs.md#runs-and-handoff-artifacts) says. A `draft` waiting for a later gate
+  counts as settled until that gate.
 - **Handing the run to another recipe, or splitting it,** ends the first one's record with a `skipped` row
   (`step: moved to <run> (<recipe>)`). A recipe that takes over a run:
   - does the steps, reviews, and gates its own table needs that the first one skipped or left waiting;

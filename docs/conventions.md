@@ -30,21 +30,16 @@ Every `SKILL.md` declares its kind in frontmatter. **(checked)**
 | `kind` | What it is | Invocation |
 |---|---|---|
 | `skill` | Building block: one job, owns its process | Explicit or automatic |
-| `recipe` | Orchestrator: sequences skills with gates; almost no process of its own | **Explicit only** |
+| `recipe` | Orchestrator: sequences skills with gates; almost no process of its own | **Only when the user names it** |
 
-A recipe is call-only in **every** host, with these exact values: **(checked)**
+A recipe runs only when the user names it: as a command (`/fab:<name>`, `$fab:<name>`, `/<name>`) or in a sentence ("use
+<name> for this"). A request that merely matches one is handled by the skills it asks for. Two lines say so:
 
-- Claude and Antigravity, in `SKILL.md` frontmatter: `disable-model-invocation: true`
-- Codex, in `skills/<name>/agents/openai.yaml`:
-  ```yaml
-  policy:
-    allow_implicit_invocation: false
-  ```
+- its description ends with `Use only when the user names <name>.`
+- the first line under its title starts with `Run this only when the user named <name>` **(checked)**
 
-Those settings keep a host from starting a recipe on its own, but a model can still find a recipe's file while
-following another skill. So a recipe runs only when the user names it (`/fab:<name>`, `$fab:<name>`, `/<name>`, or
-"run <name>"); a request that merely matches one is handled by the skills it asks for, and a recipe's body opens by saying
-so.
+Recipes aren't hidden from the model. They were until 1.2.9, and then a host only started one from a command at the very
+start of a message: named anywhere else, the agent couldn't see it and said it wasn't installed.
 
 ## Skill shape
 

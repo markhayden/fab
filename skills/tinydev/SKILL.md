@@ -1,8 +1,7 @@
 ---
 name: tinydev
 kind: recipe
-description: Run a small, clear change through a light fab flow - questions only for real gaps, a short spec to approve, then build, review, test, and docs upkeep shown at an end gate, then a pull request. Bug reports go through debug.
-disable-model-invocation: true
+description: Run a small, clear change through a light fab flow - a short spec to approve, then build, review, test, and docs upkeep shown at one end gate, then a pull request. Bug reports go through debug. Use only when the user names tinydev.
 ---
 
 # Tinydev
@@ -18,41 +17,36 @@ Start or join the run as in [Starting or joining a run](../../docs/runs.md#start
 [Running a recipe](../../docs/recipes.md#running-a-recipe) says. Run each skill as written; the table says only what
 tinydev adds.
 
-First record the route in `tinydev.md`. A bug report (something broken, or a failing check) takes row 1 and skips rows
-2–10 and 12 (`step: tinydev bug`). Anything else skips row 1 (`step: tinydev feature`).
+First record the request and the route in `tinydev.md`. A bug report (something broken, or a failing check) takes rows
+1, 9, and 11–13. Anything else takes every row but 1.
 
 | # | Step | Skill | Gate | tinydev adds |
 |---|---|---|---|---|
-| 1 | Fix | fab:debug | final at 16 | First switch to a new branch, and record it and the starting SHA in `tinydev.md`; when resuming, reuse both. |
-| 2 | Interview | fab:grill | skipped | No challenge or sweep (Sweep says `skipped: tinydev`). Ask only what would change what "done" means; often that's nothing. |
-| 3 | Size check | tinydev | a question | See Rules. |
-| 4 | Stories | fab:stories | — | Skipped, `step: tinydev`. |
-| 5 | Spec | fab:spec | kept | Works from `grill.md`. With more gaps than spec may ask about, offer bigdev; if declined, settle them as in row 2 first. |
-| 6 | Reuse | fab:ui-kit (reuse) | — | Skipped, `step: tinydev`. |
-| 7 | Design | fab:design | — | Skipped, `step: tinydev`. |
-| 8 | Plan | fab:plan | skipped | Usually one task and a final checkpoint. |
-| 9 | Size check | tinydev | a question | See Rules, now against the plan. |
-| 10 | Build | fab:build | final at 16; others skipped | A skipped checkpoint gets a `started` row (`gate: tinydev, CP<n>`); its user-run checks still wait for the user. |
-| 11 | Simplify | fab:simplify (the run's diff) | picks kept; final at 16 | |
-| 12 | Test | fab:test | final at 16 | |
-| 13 | Internal docs | fab:knowledge (this run) | picks kept; final at 16 | |
-| 14 | Public docs | fab:docs (this run) | picks kept; final at 16 | |
-| 15 | Style guide | fab:ui-kit (sync) | picks kept; final at 16 | No UI: skipped, `step: no UI`. |
-| 16 | End | tinydev | kept | Below. |
-| 17 | Retro | fab:retro | picks and final kept | Offer it once, on this run, so its commits ship with the rest. |
-| 18 | Ship | build's push and PR offer | when CI needed debug | Below. |
+| 1 | Fix | fab:debug | final at 12 | First switch to a new branch, and record it and the starting SHA in `tinydev.md`; when resuming, reuse both. |
+| 2 | Interview | fab:grill | kept | Only if the user wants one. Ask once, recommending it only when what "done" means is unclear. |
+| 3 | Spec | fab:spec | kept | Works from the request and answers in `tinydev.md`, the conversation, and `grill.md` if there is one. With more gaps than spec may ask about, ask the rest yourself first, the way grill asks, and record the answers there. |
+| 4 | Size check | tinydev | a question, when too big | See Rules. |
+| 5 | Design | fab:design | kept | Only when the user asks for one, or the spec leaves how the UI looks or behaves unsettled. That part is the whole job: design's depth, coverage, and done-when apply to it alone. Visual work outside it is built and tested as if there were no design. With nothing to design with, the spec walks through the interaction instead. |
+| 6 | Plan | fab:plan | skipped | Usually one task and a final checkpoint. |
+| 7 | Size check | tinydev | a question, when too big | See Rules, now against the plan. |
+| 8 | Build | fab:build | final at 12; others skipped | Its review stops after round 1: fix, make the call, then test. A skipped checkpoint gets a `started` row (`gate: tinydev, CP<n>`); its user-run checks still wait for the user. |
+| 9 | Simplify | fab:simplify (the run's diff) | picks kept; final at 12 | Only when you can name something it would change. |
+| 10 | Test | fab:test | final at 12 | |
+| 11 | Upkeep | fab:knowledge, fab:docs, fab:ui-kit (sync), each on this run | picks kept; final at 12 | Call only the ones with something to change. |
+| 12 | End | tinydev | kept | Below. |
+| 13 | Ship | build's push and PR offer | when CI needed debug | Below. |
 
-**GATE:** at step 16, the end brief in `tinydev.md` (the fix, or the build and its tests, and each record from steps 11
-and 13–15 that ran, with commits and anything unverified), wait for approval. It approves build's final checkpoint and
-`tests.md`, and settles each record it presents.
+**GATE:** at step 12, the end brief in `tinydev.md` (the fix, or the build and its tests, and each record from steps 9
+and 11, with commits and anything unverified), wait for approval. It approves build's final checkpoint and `tests.md`,
+and settles each record it presents.
 
-**GATE:** after step 18, only when a CI failure called fab:debug, `tinydev.md` with the PR link, the CI outcome, and
+**GATE:** after step 13, only when a CI failure called fab:debug, `tinydev.md` with the PR link, the CI outcome, and
 those debug records, wait for approval.
 
 ## Rules
 
 - Personal override: if `~/.config/fab/skills/tinydev.md` exists, read it and apply it on top of this skill.
-- **Size check:** offer to hand the run to fab:bigdev, every approval kept, when grill settled more than a couple of
-  real decisions, the work needs stories (several kinds of people notice it, or it crosses a trust boundary), there's UI
-  to design, or the plan has more than about three tasks. Otherwise, or when the user declines, record "stays tiny
-  (after grill)" or "stays tiny (after plan)" in `tinydev.md` and go on.
+- **Size check:** offer to hand the run to fab:bigdev, every approval kept, when the work needs stories (several kinds
+  of people notice it, or it crosses a trust boundary), has more than a screen or two to design, or the plan has more
+  than about three tasks. Otherwise, or when the user declines, note "stays tiny" for that row in `tinydev.md` and go
+  on.
