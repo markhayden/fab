@@ -27,7 +27,7 @@ bigdev adds.
 | 6 | Reuse | fab:ui-kit (reuse) | kept | Skipped when there's no UI. |
 | 7 | Design | fab:design | kept | |
 | 8 | Plan | fab:plan | kept | Before its gate, fab:review on `plan.md`. |
-| 9 | Build | fab:build | each checkpoint | Its push and PR offer waits for step 16. |
+| 9 | Build | fab:build | kept | Its push and PR offer waits for step 16. |
 | 10 | Simplify | fab:simplify (build's diff) | picks kept; final at 15 | |
 | 11 | Test | fab:test | kept | |
 | 12 | Internal docs | fab:knowledge (this run) | picks kept; final at 15 | |
@@ -48,5 +48,4 @@ those debug records, wait for approval.
 - **Fit check:** offer fab:tinydev for a small, clear change with nothing left to settle, unless the run came from
   there. Offer to split work with several unrelated outcomes, or too much for one run, into runs that each start at
   grill with their share of `grill.md`. Otherwise, or when the user declines, record "fits" in `bigdev.md` and go on.
-- **Sessions:** stay in one session from grill through plan. After plan's approval and each build checkpoint, suggest a
-  fresh one, since it can resume from the ledger.
+- **Sessions:** one session can run the whole flow. A fresh one resumes from the ledger.

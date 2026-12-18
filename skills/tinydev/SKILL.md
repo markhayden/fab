@@ -29,7 +29,7 @@ First record the request and the route in `tinydev.md`. A bug report (something 
 | 5 | Design | fab:design | kept | Only when the user asks for one, or the spec leaves how the UI looks or behaves unsettled. That part is the whole job: design's depth, coverage, and done-when apply to it alone. Visual work outside it is built and tested as if there were no design. With nothing to design with, the spec walks through the interaction instead. |
 | 6 | Plan | fab:plan | skipped | Usually one task and a final checkpoint. |
 | 7 | Size check | tinydev | a question, when too big | See Rules, now against the plan. |
-| 8 | Build | fab:build | final at 12; others skipped | Its review stops after round 1: fix, make the call, then test. A skipped checkpoint gets a `started` row (`gate: tinydev, CP<n>`); its user-run checks still wait for the user. |
+| 8 | Build | fab:build | final at 12; others skipped | Its review stops after round 1: fix, make the call, then test. It runs through its checkpoints. |
 | 9 | Simplify | fab:simplify (the run's diff) | picks kept; final at 12 | Only when you can name something it would change. |
 | 10 | Test | fab:test | final at 12 | |
 | 11 | Upkeep | fab:knowledge, fab:docs, fab:ui-kit (sync), each on this run | picks kept; final at 12 | Call only the ones with something to change. |
