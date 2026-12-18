@@ -37,8 +37,7 @@ func validRepo() map[string]string {
 		"skills/plan/SKILL.md": skillMD("plan", "skill", "",
 			"Read `references/format.md` when writing. See [format](references/format.md#top), [site](https://example.com), https://example.com/references/x.md and https://example.com/?file=references/x.md."),
 		"skills/plan/references/format.md": "# Format\n",
-		"skills/go/SKILL.md":               skillMD("go", "recipe", "disable-model-invocation: true\n", "1. Run fab:plan, using [its format](../plan/references/format.md)."),
-		"skills/go/agents/openai.yaml":     "policy:\n  allow_implicit_invocation: false\n",
+		"skills/go/SKILL.md":               skillMD("go", "recipe", "", "Run this only when the user named go.\n\n1. Run fab:plan, using [its format](../plan/references/format.md)."),
 	}
 }
 
@@ -75,38 +74,23 @@ func TestCheckRepo(t *testing.T) {
 		wantRule string
 		wantFile string // suffix of the reported path
 	}{
-		{"recipe missing claude flag", map[string]string{
+		{"recipe not saying it runs only when named", map[string]string{
 			"skills/go/SKILL.md": skillMD("go", "recipe", "", "1. Run fab:plan."),
-		}, "recipe-claude", "go/SKILL.md"},
-		{"recipe claude flag false", map[string]string{
-			"skills/go/SKILL.md": skillMD("go", "recipe", "disable-model-invocation: false\n", "1. Run fab:plan."),
-		}, "recipe-claude", "go/SKILL.md"},
-		{"recipe missing openai.yaml", map[string]string{
-			"skills/go/agents/openai.yaml": del,
-		}, "recipe-codex", "go/agents/openai.yaml"},
-		{"recipe codex policy absent", map[string]string{
-			"skills/go/agents/openai.yaml": "interface:\n  display_name: go\n",
-		}, "recipe-codex", "go/agents/openai.yaml"},
-		{"recipe codex policy true", map[string]string{
-			"skills/go/agents/openai.yaml": "policy:\n  allow_implicit_invocation: true\n",
-		}, "recipe-codex", "go/agents/openai.yaml"},
-		{"recipe codex invalid yaml", map[string]string{
-			"skills/go/agents/openai.yaml": "policy: [\n",
-		}, "recipe-codex", "go/agents/openai.yaml"},
+		}, "recipe-named", "go/SKILL.md"},
 		{"unknown skill reference", map[string]string{
-			"skills/go/SKILL.md": skillMD("go", "recipe", "disable-model-invocation: true\n", "1. Run fab:nope."),
+			"skills/go/SKILL.md": skillMD("go", "recipe", "", "Run this only when the user named go.\n\n1. Run fab:nope."),
 		}, "skill-ref", "go/SKILL.md"},
 		{"broken relative link", map[string]string{
 			"skills/plan/references/format.md": "See [missing](other.md).\n",
 		}, "link", "plan/references/format.md"},
 		{"broken cross-skill references link", map[string]string{
-			"skills/go/SKILL.md": skillMD("go", "recipe", "disable-model-invocation: true\n", "1. Run fab:plan, using [its format](../plan/references/nope.md)."),
+			"skills/go/SKILL.md": skillMD("go", "recipe", "", "Run this only when the user named go.\n\n1. Run fab:plan, using [its format](../plan/references/nope.md)."),
 		}, "link", "go/SKILL.md"},
 		{"missing dot-slash references path", map[string]string{
 			"skills/plan/SKILL.md": skillMD("plan", "skill", "", "Read `./references/missing.md` first."),
 		}, "references", "plan/SKILL.md"},
 		{"missing cross-skill references path in text", map[string]string{
-			"skills/go/SKILL.md": skillMD("go", "recipe", "disable-model-invocation: true\n", "1. Run fab:plan with `../plan/references/nope.md`."),
+			"skills/go/SKILL.md": skillMD("go", "recipe", "", "Run this only when the user named go.\n\n1. Run fab:plan with `../plan/references/nope.md`."),
 		}, "references", "go/SKILL.md"},
 		{"missing references path after a colon", map[string]string{
 			"skills/plan/SKILL.md": skillMD("plan", "skill", "", "Read:references/missing.md first."),
@@ -133,7 +117,7 @@ func TestCheckRepo(t *testing.T) {
 			".antigravity-plugin/plugin.json": `{"name":"fab"}`,
 		}, "manifest", ".antigravity-plugin/plugin.json"},
 		{"forbidden string in non-markdown file", map[string]string{
-			"skills/go/agents/openai.yaml": "# waffleoff\npolicy:\n  allow_implicit_invocation: false\n",
+			"skills/go/agents/openai.yaml": "# waffleoff\n",
 		}, "forbidden", "go/agents/openai.yaml"},
 		{"plugin versions differ", map[string]string{
 			".codex-plugin/plugin.json": `{"name":"fab","version":"0.2.0"}`,

@@ -10,11 +10,9 @@ import (
 	"regexp"
 	"sort"
 	"strings"
-
-	"gopkg.in/yaml.v3"
 )
 
-// Repo-wide rules from docs/conventions.md: recipe call-only declarations,
+// Repo-wide rules from docs/conventions.md: recipes saying they run only when named,
 // skill references, links, manifests, catalogs, and forbidden strings.
 
 var (
@@ -53,37 +51,18 @@ func checkRepo(root string, dirs []string) []Finding {
 	return out
 }
 
-// checkRecipe requires both call-only declarations on kind: recipe.
+// checkRecipe requires a recipe's body to say it runs only when named
+// (docs/conventions.md: Kinds).
 func checkRecipe(dir string) []Finding {
 	s, _ := readSkill(dir)
 	if s == nil || s.front.Kind != "recipe" {
 		return nil
 	}
-	var out []Finding
-	if v := s.front.DisableModelInvocation; v == nil || !*v {
-		out = append(out, Finding{Path: s.path, Rule: "recipe-claude",
-			Msg: "recipe must set disable-model-invocation: true"})
+	want := "Run this only when the user named " + s.front.Name
+	if !strings.Contains(s.body, want) {
+		return []Finding{{Path: s.path, Rule: "recipe-named", Msg: "recipe body must say: " + want}}
 	}
-
-	ypath := filepath.Join(dir, "agents", "openai.yaml")
-	raw, err := os.ReadFile(ypath)
-	if err != nil {
-		return append(out, Finding{Path: ypath, Rule: "recipe-codex",
-			Msg: "recipe needs agents/openai.yaml with policy.allow_implicit_invocation: false"})
-	}
-	var cfg struct {
-		Policy struct {
-			AllowImplicitInvocation *bool `yaml:"allow_implicit_invocation"`
-		} `yaml:"policy"`
-	}
-	if err := yaml.Unmarshal(raw, &cfg); err != nil {
-		return append(out, Finding{Path: ypath, Rule: "recipe-codex", Msg: "invalid YAML: " + err.Error()})
-	}
-	if v := cfg.Policy.AllowImplicitInvocation; v == nil || *v {
-		out = append(out, Finding{Path: ypath, Rule: "recipe-codex",
-			Msg: "policy.allow_implicit_invocation must be false"})
-	}
-	return out
+	return nil
 }
 
 // checkReferences checks every markdown file in a skill directory:

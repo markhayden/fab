@@ -7,7 +7,7 @@ Only recipes read this.
 For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
 
 - **Its record.** `<recipe>.md` holds what's the recipe's own: its checks, its gates, every question it asks with the
-  answer, shipping, and the retro offer. It has ledger rows like any [step with several
+  answer, and shipping. It has ledger rows like any [step with several
   gates](runs.md#writing-during-a-step), and its `approved` row, added once the last step is done, closes the run. With
   no one to answer a question, stop there.
 - **Skipped steps and gates.** A step the recipe skips gets a `skipped` row: `step: <recipe>` when the work wasn't

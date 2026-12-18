@@ -1,8 +1,7 @@
 ---
 name: bigdev
 kind: recipe
-description: Run a change through the full fab flow, from interview to an open pull request, with approval gates throughout, adversarial review of spec, plan, and code, and docs and style guide upkeep at the end.
-disable-model-invocation: true
+description: Run a change through the full fab flow, from interview to an open pull request, with approval gates throughout, adversarial review of spec, plan, and code, and docs and style guide upkeep at the end. Use only when the user names bigdev.
 ---
 
 # Bigdev
@@ -28,20 +27,19 @@ bigdev adds.
 | 6 | Reuse | fab:ui-kit (reuse) | kept | No UI: skipped, `step: no UI`. |
 | 7 | Design | fab:design | kept | |
 | 8 | Plan | fab:plan | kept | Before its gate, fab:review on `plan.md`. |
-| 9 | Build | fab:build | each checkpoint | Its push and PR offer waits for step 17. |
+| 9 | Build | fab:build | each checkpoint | Its push and PR offer waits for step 16. |
 | 10 | Simplify | fab:simplify (build's diff) | picks kept; final at 15 | |
 | 11 | Test | fab:test | kept | |
 | 12 | Internal docs | fab:knowledge (this run) | picks kept; final at 15 | |
 | 13 | Public docs | fab:docs (this run) | picks kept; final at 15 | |
 | 14 | Style guide | fab:ui-kit (sync) | picks kept; final at 15 | No UI: skipped, `step: no UI`. |
 | 15 | Closing | bigdev | kept | Below. |
-| 16 | Retro | fab:retro | picks and final kept | Offer it once, on this run, so its commits ship with the rest. |
-| 17 | Ship | build's push and PR offer | when CI needed debug | Below. |
+| 16 | Ship | build's push and PR offer | when CI needed debug | Below. |
 
 **GATE:** at step 15, the closing brief in `bigdev.md` (the records from steps 10 and 12–14 that ran, with commits and
 anything unverified), wait for approval. It settles each record it presents.
 
-**GATE:** after step 17, only when a CI failure called fab:debug, `bigdev.md` with the PR link, the CI outcome, and
+**GATE:** after step 16, only when a CI failure called fab:debug, `bigdev.md` with the PR link, the CI outcome, and
 those debug records, wait for approval.
 
 ## Rules

@@ -5,7 +5,7 @@
 Dev skills and recipes for Claude Code, Codex, and Antigravity, from one `skills/` directory.
 
 **Skills** are building blocks: one job each. **Recipes** chain skills into a workflow with approval gates, and only run
-when you call them. Every name is the same in each host; only how you call it differs: `/fab:<name>` in Claude Code,
+when you name them, as a command or in a sentence ("use tinydev for this"). Every name is the same in each host; only how you call it differs: `/fab:<name>` in Claude Code,
 `$fab:<name>` in Codex, `/<name>` in Antigravity. Antigravity's own `/plan` and `/voice` take those two names, so there
 you ask for them in words: "run fab's plan skill".
 
@@ -81,7 +81,7 @@ in Antigravity).
 
 | Recipe | What it does |
 |---|---|
-| `bigdev` | The full flow, from interview to an open pull request: grill, stories, spec (reviewed), UI reuse, design, plan (reviewed), build (reviewed), simplify, test, then internal docs, public docs and style guide upkeep at one closing gate, a retro offered, then the PR with CI watched. |
+| `bigdev` | The full flow, from interview to an open pull request: grill, stories, spec (reviewed), UI reuse, design, plan (reviewed), build (reviewed), simplify, test, then internal docs, public docs and style guide upkeep at one closing gate, then the PR with CI watched. |
 | `tinydev` | The light flow for small, clear changes: questions only for real gaps, a short spec you approve, then plan, build (reviewed), simplify, test, and the same docs and style guide upkeep, all shown at an end gate, then the PR with CI watched. Bug reports go through `debug`. Offers to hand over to `bigdev` when the work turns out bigger. |
 
 ## Make it yours

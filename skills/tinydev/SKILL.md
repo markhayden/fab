@@ -1,8 +1,7 @@
 ---
 name: tinydev
 kind: recipe
-description: Run a small, clear change through a light fab flow - questions only for real gaps, a short spec to approve, then build, review, test, and docs upkeep shown at an end gate, then a pull request. Bug reports go through debug.
-disable-model-invocation: true
+description: Run a small, clear change through a light fab flow - a short spec to approve, then build, review, test, and docs upkeep shown at one end gate, then a pull request. Bug reports go through debug. Use only when the user names tinydev.
 ---
 
 # Tinydev
