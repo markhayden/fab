@@ -59,10 +59,31 @@ func checkRecipe(dir string) []Finding {
 		return nil
 	}
 	want := "Run this only when the user named " + s.front.Name
-	if !strings.Contains(s.body, want) {
-		return []Finding{{Path: s.path, Rule: "recipe-named", Msg: "recipe body must say: " + want}}
+	if rest, ok := strings.CutPrefix(firstProse(s.body), want); ok && !nameChar.MatchString(rest) {
+		return nil
 	}
-	return nil
+	return []Finding{{Path: s.path, Rule: "recipe-named", Msg: "the first line under the title must start: " + want}}
+}
+
+// nameChar matches text that would make a longer skill name.
+var nameChar = regexp.MustCompile(`^[a-z0-9-]`)
+
+// firstProse returns the first line under the title that isn't blank.
+func firstProse(body string) string {
+	titled := false
+	for _, line := range strings.Split(body, "\n") {
+		switch line = strings.TrimSpace(line); {
+		case line == "":
+		case !titled:
+			if !strings.HasPrefix(line, "# ") {
+				return ""
+			}
+			titled = true
+		default:
+			return line
+		}
+	}
+	return ""
 }
 
 // checkReferences checks every markdown file in a skill directory:

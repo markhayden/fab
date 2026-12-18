@@ -82,7 +82,7 @@ in Antigravity).
 | Recipe | What it does |
 |---|---|
 | `bigdev` | The full flow, from interview to an open pull request: grill, stories, spec (reviewed), UI reuse, design, plan (reviewed), build (reviewed), simplify, test, then internal docs, public docs and style guide upkeep at one closing gate, then the PR with CI watched. |
-| `tinydev` | The light flow for small, clear changes: questions only for real gaps, a short spec you approve, then plan, build (reviewed), simplify, test, and the same docs and style guide upkeep, all shown at an end gate, then the PR with CI watched. Bug reports go through `debug`. Offers to hand over to `bigdev` when the work turns out bigger. |
+| `tinydev` | The light flow for small, clear changes: an interview only if you want one, a short spec you approve, a quick design when it's needed, then plan, build (reviewed once), and test, with cleanup and docs upkeep only where there's something to change, all shown at an end gate, then the PR with CI watched. Bug reports go through `debug`. Offers to hand over to `bigdev` when the work turns out bigger. |
 
 ## Make it yours
 

@@ -69,7 +69,7 @@ Every workflow skill does this first, however it was called. Work can start at a
 3. **None to join:** create `.fab/<today's date>-<short slug>/`, show its path in your first message, and let the user
    rename it. [Keep it out of git](#keeping-fab-out-of-git).
 4. **Joining mid-chain:** append a `skipped` row for each earlier chain step that has none, noting
-   `step: started later in chain`.
+   `step: started later in chain`. Not in a recipe's run: its record says what it left out.
 5. **No run at all** is fine only for `review` and `retro` when the work has none (someone else's branch), and for any
    skill they call. Their records go in the chat.
 6. **Earlier chat counts:** carry over what was already settled, marked "from the conversation", instead of asking

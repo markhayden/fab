@@ -79,7 +79,7 @@ An answer that reopens something settled sends you back to it.
 - **Intent:** the six, one line each. Out of scope is never empty.
 - **Decisions:** numbered: what was decided, why, any fact it rests on, and its source (the user, "from preferences",
   "from the pitch", "from the conversation", or where you looked it up).
-- **Sweep:** each area in a few words, or `skipped: <recipe>`.
+- **Sweep:** each area in a few words.
 - **Handed off:** choices left to a later step, with the step that owns each (`spec`, `plan`, `build`).
 - **Open:** anything unresolved.
 

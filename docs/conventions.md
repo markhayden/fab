@@ -36,7 +36,7 @@ A recipe runs only when the user names it: as a command (`/fab:<name>`, `$fab:<n
 <name> for this"). A request that merely matches one is handled by the skills it asks for. Two lines say so:
 
 - its description ends with `Use only when the user names <name>.`
-- its body opens with `Run this only when the user named <name>` **(checked)**
+- the first line under its title starts with `Run this only when the user named <name>` **(checked)**
 
 Recipes aren't hidden from the model. They were until 1.2.9, and then a host only started one from a command at the very
 start of a message: named anywhere else, the agent couldn't see it and said it wasn't installed.

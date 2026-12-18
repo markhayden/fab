@@ -13,7 +13,7 @@ instead of the chat. It brings together what's settled; it doesn't interview aga
 
 - The run: start or join one first, as in [Starting or joining a run](../../docs/runs.md#starting-or-joining-a-run).
 - `grill.md` and `stories.md` from the run, plus anything settled in the conversation. With one missing, use what there
-  is. Stories `skipped` with a `step` note aren't missing: cite grill's requirements instead.
+  is. Stories that were skipped, or that a recipe leaves out, aren't missing: cite the requirements instead.
 - The repo: its agent instructions, docs, glossary (its terms are the spec's terms), tests, and the code the change
   touches.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked.

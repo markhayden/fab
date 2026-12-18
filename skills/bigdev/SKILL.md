@@ -20,11 +20,11 @@ bigdev adds.
 | # | Step | Skill | Gate | bigdev adds |
 |---|---|---|---|---|
 | 1 | Pitch | fab:pitch | kept | Only when asked, or the run already has one. Killed or parked ends the run with bigdev's `skipped` row (`step: pitch <verdict>`). |
-| 2 | Interview | fab:grill | kept | When `grill.md`'s Sweep says `skipped: tinydev`, reopen it: run the challenge and the sweep, settle what they raise, then its gate. |
+| 2 | Interview | fab:grill | kept | |
 | 3 | Fit check | bigdev | a question | See Rules. |
 | 4 | Stories | fab:stories | kept | |
 | 5 | Spec | fab:spec | kept | Before its gate, fab:review on `spec.md`. |
-| 6 | Reuse | fab:ui-kit (reuse) | kept | No UI: skipped, `step: no UI`. |
+| 6 | Reuse | fab:ui-kit (reuse) | kept | Skipped when there's no UI. |
 | 7 | Design | fab:design | kept | |
 | 8 | Plan | fab:plan | kept | Before its gate, fab:review on `plan.md`. |
 | 9 | Build | fab:build | each checkpoint | Its push and PR offer waits for step 16. |
@@ -32,7 +32,7 @@ bigdev adds.
 | 11 | Test | fab:test | kept | |
 | 12 | Internal docs | fab:knowledge (this run) | picks kept; final at 15 | |
 | 13 | Public docs | fab:docs (this run) | picks kept; final at 15 | |
-| 14 | Style guide | fab:ui-kit (sync) | picks kept; final at 15 | No UI: skipped, `step: no UI`. |
+| 14 | Style guide | fab:ui-kit (sync) | picks kept; final at 15 | Skipped when there's no UI. |
 | 15 | Closing | bigdev | kept | Below. |
 | 16 | Ship | build's push and PR offer | when CI needed debug | Below. |
 
