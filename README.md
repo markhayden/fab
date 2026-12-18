@@ -67,7 +67,7 @@ agy plugin install https://github.com/markhayden/fab
 | `simplify` | Cleans up a diff or an area without changing behavior (duplication, dead weight, needless layers), one commit per change (tests untouched for safe ones), and deepens shallow modules you pick. Writes `simplify-<target>.md`. |
 | `spec` | Turns the settled decisions and user stories into `spec.md`: testable success criteria, scope, implementation and testing decisions, boundaries. |
 | `stories` | Writes the user stories for settled work into `stories.md`: one per behavior, each with a concrete example, then checks a sample with you, asks what's missing, and shows you the full list. Skips (with your OK) when nothing observable changes. |
-| `build` | Carries out the approved plan task by task: checks first, one commit per task, a stop at each checkpoint, a fresh-eyes review before the last, and `build.md` with SHAs and deviations. |
+| `build` | Carries out the approved plan task by task: checks first, one commit per task, a stop at each checkpoint if you asked for them, a fresh-eyes review before the last, and `build.md` with SHAs and deviations. |
 | `debug` | Finds and fixes a bug's root cause: first one fast command that fails on the exact symptom, then a shrunk case, ranked hypotheses, a fix with a regression test, and `debug-<bug>.md`. |
 | `design` | Designs the spec's visual parts in a connected design tool (such as Paper) or from mockups you provide, and indexes them in `design.md`. Skips when there's nothing visual or nothing to design with. |
 | `test` | Verifies a build against its spec and design: traces every criterion to a passing test, fills gaps, rewrites weak tests, checks UI with a browser tool, and writes `tests.md`. Bugs it finds go to `debug`. |

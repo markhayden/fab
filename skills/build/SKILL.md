@@ -1,7 +1,7 @@
 ---
 name: build
 kind: skill
-description: Carry out an approved plan.md task by task, writing each task's checks first, committing each task, and stopping at every checkpoint, with build.md recording SHAs and deviations. Use after the plan, or when the user says "build it", "implement the plan", or "start coding".
+description: Carry out an approved plan.md task by task, writing each task's checks first, committing each task, and stopping at checkpoints if the user asked, with build.md recording SHAs and deviations. Use after the plan, or when the user says "build it", "implement the plan", or "start coding".
 ---
 
 # Build
@@ -47,15 +47,23 @@ Follow [Writing during a step](../../docs/runs.md#writing-during-a-step); update
    check, a criterion, a task boundary, a dependency, or the design; a changed artifact goes back to its gate.
 5. **Stuck:** after three attempts at the same failure without progress, stop and report what you tried and what you'd
    try next.
-6. **At each checkpoint,** run the checks it lists, record its SHA, and append a `draft` row noting the `CP`. Give the
-   user each user-run check with its command or steps, and wait for the result, even when told to run to the end. Then
-   report: tasks done, what passed, deviations, and anything noticed. Stop there unless the user said to keep going.
-   Approving one before the last appends a `started` row noting the `CP`.
+6. **At each checkpoint,** run the checks it lists and record its SHA.
+   - **Stop** at the final one, when stopping at checkpoints, when no choice is recorded yet, when a check failed, or
+     when it has a user-run check. Append a `draft` row noting the `CP`, and `waiting on <check>` until a user-run
+     result is in. Give the user each user-run check with its command or steps, and report: tasks done, what passed,
+     deviations, and anything noticed. Approving one before the last appends a `started` row noting the `CP`. When
+     running through, every check passing, user-run ones included, is that approval.
+   - **Otherwise, running through,** append a `started` row (`gate: run through, CP<n>`), say in one line that it
+     passed, and go on.
+
+   The choice is in plan's `approved` row, or a build `started` row. With none recorded and nothing else settling it,
+   ask at the first checkpoint before the last, as plan's gate does, and put the answer in that `started` row.
 7. **Before the final checkpoint,** run fab:review on the whole diff (starting SHA to `HEAD`) against `spec.md` and
    `plan.md`. Its full run is this step's full run. At the checkpoint, ask again for any user-run check whose code
    changed since its result. Approving the final checkpoint also approves `review-build.md`.
 
-**GATE:** at each checkpoint, the progress report and `build.md`, wait for approval before the next task.
+**GATE:** at each checkpoint you stop at, and always the final one, the progress report and `build.md`, wait for
+approval.
 
 8. **At the end,** offer to push the branch and open the PR, with a drafted title and body
    ([references/pr.md](references/pr.md)) and no AI attribution, unless the repo's instructions or preferences already

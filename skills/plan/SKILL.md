@@ -50,7 +50,9 @@ does](../grill/SKILL.md#asking). Planning changes no code.
 6. **When a requirement is missing or contradictory** and blocks planning, stop and ask. A changed artifact goes back to
    its gate before you continue.
 
-**GATE:** present `plan.md`, wait for approval. Offer it as a choice (approve, or name what to change).
+**GATE:** present `plan.md`, wait for approval. Offer it as a choice: approve and build straight through to the final
+checkpoint (recommended unless a checkpoint has rollback steps), approve and stop at each checkpoint, or name what to
+change. Add the answer to the `approved` row's note: `build: run through` or `build: stop at checkpoints`.
 
 ## Output
 
@@ -59,8 +61,8 @@ does](../grill/SKILL.md#asking). Planning changes no code.
 - **Overview:** the approach in a few lines, with any choices settled here and why.
 - **Tasks:** `T1`, `T2`, … Each has:
   - **Covers:** the criteria, stories, and design screens or states, by ID or exact name.
-  - **Delivers:** what you can see working after it, in a sentence or two, plus anything build couldn't work out from the
-    spec and the code.
+  - **Delivers:** what you can see working after it, in a sentence or two, plus anything build couldn't work out from
+    the spec and the code.
   - **Checks:** one line each: the behavior and the result that proves it. Build writes the test.
   - **Verify:** the narrowest command that runs its checks, leaving out user-run ones.
   - **Blocked by,** **Files** likely touched, and **Size** (XS–L; split anything bigger).
