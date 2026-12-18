@@ -82,6 +82,11 @@ Every workflow skill does this first, however it was called. Work can start at a
 - **Write for whoever reads it next.** An artifact holds what's true now: every decision that stands, why, and the facts
   behind it. Replace what changed instead of adding to it, keeping "not X, because Y" when someone might suggest X
   again. Leave out anything git or the code already shows.
+- **Size it to the change.** A one-line change gets a few lines in each file, not every heading filled in:
+  - Leave out a section with nothing to say, and don't write "None". Keep a result even when it's empty-handed (a
+    verdict, a finished round with no findings, no open disputes), and anything the skill says is never empty.
+  - Say each thing once, in the file that owns it; elsewhere, point to it. Ledger notes stay as the skill gives them.
+  - Use a sentence, not a table, when every row would say the same, except for a table the skill names.
 - Save each answer as it settles something, so an interrupted session can work out what to ask next.
 - **A step with several gates** appends `draft` at each, and `started` when one before the last is approved. Only the
   last gets `approved`.
