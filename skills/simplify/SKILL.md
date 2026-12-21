@@ -33,7 +33,7 @@ Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
    checks](../../docs/repo-work.md#running-checks)), or cite a pass already recorded at this SHA; any failure stops
    here.
 2. **Find candidates.** First know what the code does, who calls it, which tests pin it, and why it was written that
-   way. Look for what fab:review's Standards reviewer looks for ([briefs](../review/references/briefs.md)) and for
+   way. Look for what fab:review's Standards part looks for ([briefs](../review/references/briefs.md)) and for
    shallow modules ([references/deepening.md](references/deepening.md)). On a diff, look only at code it touched and
    duplicates of that code. Sort each one:
    - **Safe:** every interface stays as it is (signatures, outputs, errors, side effects, ordering) and no test changes.

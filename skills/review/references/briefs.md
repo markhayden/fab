@@ -1,7 +1,7 @@
 # Reviewer briefs
 
-Read this when starting a round in `review`. A brief is the opening, one reviewer's part, and the ending; round 2 adds
-its block. Add any line [cross-host.md](cross-host.md) gives for a host's briefs.
+Read this when starting a round in `review`. A brief is the opening, both parts, and the ending; round 2 adds its block.
+Two sub-agents on one host get one part each. Add any line [cross-host.md](cross-host.md) gives for a host's briefs.
 
 ## Opening
 
@@ -13,14 +13,14 @@ The repo's written standards: [paths]
 Judge the target itself, not any summary its author wrote.
 ```
 
-## Spec reviewer
+## Spec
 
 ```
 Find where the target doesn't do what it answers to: requirements missing or partly done, things nobody asked for, and
 things that look done but are wrong. Quote the requirement.
 ```
 
-## Standards reviewer
+## Standards
 
 ```
 Find where the target breaks a written standard (cite the rule) and, for code:
@@ -43,7 +43,7 @@ Label each finding:
 For a spec or plan, whoever builds it is capable and has the code. Don't report wording, details they can settle
 themselves, or unlikely cases the requirements don't mention, unless one could lose or expose data.
 A short list of real problems beats a long one, and "nothing found" is a good answer.
-Reply with the findings only, most important first, each with its exact place, in under 400 words.
+Reply with the findings only, most important first, each with its exact place, in under 500 words.
 ```
 
 ## Round 2
