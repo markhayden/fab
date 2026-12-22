@@ -1,14 +1,14 @@
 # Cross-host reviewer commands
 
-Read this when picking the reviewers in `review`: every host below except the one you're in, whose CLI answers
+Read this when picking the reviewers in `review`: one for every host below except the one you're in, whose CLI answers
 `<cli> --version`.
 
 ## Every round
 
 - Run each reviewer from the repo root as its own fresh process. Start them all together in the background and wait;
   several minutes is normal.
-- Write each brief to its own temporary file and pass it as the prompt, so quoting can't break it. Give each reviewer its
-  own output file.
+- Write each brief to its own temporary file and pass it as the prompt, so quoting can't break it. Give each reviewer
+  its own output file.
 - For a diff, save the diff and commit list to a file beside the briefs (`$BRIEF_DIR`) and point the briefs at it. Add
   one `--add-dir` on the Claude and Antigravity commands for each folder outside the repo that a brief names.
 - Use the system temp folder. If a sandbox blocks it, use `.fab/<run>/.review-tmp/`, or ask where when there's no run.
@@ -16,8 +16,8 @@ Read this when picking the reviewers in `review`: every host below except the on
 
 ## Models
 
-Most capable model, high effort. Run the lookup once per review; use what it names when that differs from the table, or
-the table when it fails. Preferences may name other models, and win. Checked 2026-12-17.
+Most capable model, high effort. Use the table. Run the lookup only when a CLI rejects the model, and use what it
+names. Preferences may name other models, and win. Checked 2026-12-17.
 
 | Host | CLI | Model | Lookup |
 |---|---|---|---|

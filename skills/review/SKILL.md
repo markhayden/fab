@@ -1,7 +1,7 @@
 ---
 name: review
 kind: skill
-description: Adversarial review by the other hosts' agents, each a spec and a standards reviewer, in two rounds; you settle what's left. Use on a diff, a branch, or a run artifact, or when the user says "review this" or "get a second opinion".
+description: Adversarial review by one fresh reviewer on each installed host, at least two in all, with a second round to check the fixes; you settle what's left. Use on a diff, a branch, or a run artifact, or when the user says "review this" or "get a second opinion".
 ---
 
 # Review
@@ -30,14 +30,19 @@ ask before going on.
 
 1. **Pin the target.** Confirm the diff isn't empty, or the artifact exists. Ask before making fixes in a tree that
    holds other uncommitted changes.
-2. **Pick the reviewers:** every other supported host whose command-line agent is installed, on its most capable model,
-   read-only and with a fresh context ([references/cross-host.md](references/cross-host.md) has the commands). Each runs
-   two reviewers, so "does it do the right thing" stays separate from "is it done right". One that fails gets one retry,
-   and a host where both fail is out for this review. If nobody else covers one of the two, use a fresh sub-agent on
-   this host, or review it yourself, and say so in the record.
-3. **Round 1: look at everything.** Start all the reviewers together with [references/briefs.md](references/briefs.md):
+2. **Pick the reviewers,** two or three, each read-only with a fresh context:
+   - one on every other supported host whose command-line agent is installed, on its most capable model
+     ([references/cross-host.md](references/cross-host.md) has the commands);
+   - one fresh sub-agent on this host, or two when no other host is available, each taking one part of the brief.
+
+   A reviewer that fails gets one retry, then it's out. If that leaves fewer than two, add one sub-agent on this host;
+   if that fails too, cover the gap yourself. Say so in the record.
+3. **Round 1: look at everything.** Start them all together with [references/briefs.md](references/briefs.md). Each
+   covers both parts, except two sub-agents sharing them:
    - **Spec:** what's missing, what nobody asked for, and what looks done but is wrong.
    - **Standards:** where it breaks the repo's written rules and, for code, makes it harder to work with.
+
+   Then compare what came back: the same finding from two reviewers is one finding.
 4. **Answer each finding.** You have the context the reviewers lack, so check a finding before acting on it.
    - **Must fix** (as the briefs define it): fix it, or say why it's wrong. A bug in code goes to fab:debug, usually its
      fast path.
@@ -46,7 +51,8 @@ ask before going on.
      check.
    - A fix that would change a criterion, a check, a dependency, a task boundary, or the design is the user's call: list
      it under Open disputes. An edit to an approved artifact sends it back to its gate.
-5. **Round 2: check the fixes.** The same reviewers get the target with its uncommitted fixes and what happened to each
+5. **Round 2: check the fixes.** Skip it when round 1 changed nothing and no must-fix was declined. Otherwise the same
+   reviewers get the target with its uncommitted fixes and what happened to each
    finding. They raise only fixes that don't hold, declined must-fixes they still stand by, and must-fixes missed
    before.
 6. **Make the call.** Answer round 2 the same way, check those fixes yourself, and stop: there's no third round. A
@@ -67,13 +73,14 @@ One commit of fixes, or artifact edits, plus `.fab/<run>/review-<target>.md` (e.
 - **Target:** the diff range or artifact, what it answered to, and each reviewer's host and model.
 - **Missing reviewers:** any that were skipped or failed, why, and what covered for them, so a gap never reads as a
   clean pass.
-- **Findings:** per round, one line each: who raised it, its label, the place, the problem, and what you did. The same
-  finding from two reviewers is one line.
+- **Findings:** per round, one line each: who raised it, Spec or Standards, its label, the place, the problem, and what
+  you did. The same finding from two reviewers is one line.
 - **Checks:** for code, the full run's result and the fix commit's SHA.
 - **Open disputes:** both sides in a line each, and your recommendation.
 
 ## Done when
 
-- Both rounds ran (one, for a change made after the review), and every finding has an answer.
+- Round 1 ran with at least two reviewers, or the record says why not. Round 2 ran, unless there was nothing to check
+  or the caller asked for one round. Every finding has an answer.
 - In a run, `review-<target>.md` has its ledger rows: `started`, `draft` after step 7, then `approved` with the mtime
   when its gate or the calling step's is approved (or `skipped` with a `gate` note when a recipe skips approval).
