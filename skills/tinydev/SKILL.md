@@ -36,9 +36,14 @@ First record the request and the route in `tinydev.md`. A bug report (something 
 | 12 | End | tinydev | kept | Below. |
 | 13 | Ship | build's push and PR offer | when CI needed debug | Below. |
 
-**GATE:** at step 12, the end brief in `tinydev.md` (the fix, or the build and its tests, and each record from steps 9
-and 11, with commits and anything unverified), wait for approval. It approves build's final checkpoint and `tests.md`,
-and settles each record it presents.
+**GATE:** at step 12, the end brief, wait for approval. It approves build's final checkpoint and `tests.md`, and settles
+each record from steps 9 and 11; `tinydev.md` lists them by path with the fix, or the build and its tests, each with its
+commits and anything unverified in a line. Before writing it, read [Running a
+recipe](../../docs/recipes.md#running-a-recipe), [Reporting](../../docs/runs.md#reporting), and [Loose
+ends](../../docs/runs.md#loose-ends) again, since a long run will have lost them, and settle anything they say comes
+first. The chat gets the outcome, then Needs you, Changed, and Risk where there's something to say, the records' paths
+in one line, and one question. It carries no picks, no list of what's open, and no PR drafts: those belong to their own
+steps and to step 13.
 
 **GATE:** after step 13, only when a CI failure called fab:debug, `tinydev.md` with the PR link, the CI outcome, and
 those debug records, wait for approval.

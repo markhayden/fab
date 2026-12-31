@@ -74,7 +74,8 @@ One commit of fixes, or artifact edits, plus `.fab/<run>/review-<target>.md` (e.
 - **Missing reviewers:** any that were skipped or failed, why, and what covered for them, so a gap never reads as a
   clean pass.
 - **Findings:** per round, one line each: who raised it, Spec or Standards, its label, the place, the problem, and what
-  you did. The same finding from two reviewers is one line.
+  you did. A declined one says who declined it, you or the user, and why. The same finding from two reviewers is one
+  line.
 - **Checks:** for code, the full run's result and the fix commit's SHA.
 - **Open disputes:** both sides in a line each, and your recommendation.
 

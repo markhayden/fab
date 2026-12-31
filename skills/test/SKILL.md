@@ -60,7 +60,7 @@ Commits for tests added or rewritten, plus `.fab/<run>/tests.md`:
 - **Design:** a table of screen or state → result.
 - **Tests added or rewritten:** each with its criterion and SHA.
 - **Bugs:** each with what showed it, what the user decided, and its `debug-<bug>.md` and fix SHA.
-- **Noticed:** older weak tests and other findings outside the run.
+- **Noticed:** older weak tests, and [loose ends](../../docs/runs.md#loose-ends) you kept, a line each.
 
 ## Done when
 

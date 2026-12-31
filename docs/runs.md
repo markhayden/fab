@@ -1,6 +1,6 @@
 # Runs
 
-How a skill starts, saves, and resumes work, and how it applies the user's own settings.
+How a skill starts, saves, and resumes work, how it reports, and how it applies the user's own settings.
 
 ## Personal layer
 
@@ -77,6 +77,8 @@ Every workflow skill does this first, however it was called. Work can start at a
 
 ## Writing during a step
 
+- What you say in the chat follows [Reporting](#reporting); what you found but weren't asked for follows [Loose
+  ends](#loose-ends).
 - Append a `started` row when the step begins, a `draft` row when its artifact waits at the gate, and an `approved` row
   with the mtime once it's approved.
 - **Write for whoever reads it next.** An artifact holds what's true now: every decision that stands, why, and the facts
@@ -88,6 +90,9 @@ Every workflow skill does this first, however it was called. Work can start at a
   - Say each thing once, in the file that owns it; elsewhere, point to it. Ledger notes stay as the skill gives them.
   - Use a sentence, not a table, when every row would say the same, except for a table the skill names.
 - Save each answer as it settles something, so an interrupted session can work out what to ask next.
+- **Revising something the user has seen:** keep a short note in it of what materially changed since that version, until
+  they approve the revision, since nothing else remembers the old one. Without one, say so at the gate and show the
+  affected decisions in full.
 - **A step with several gates** appends `draft` at each, and `started` when one before the last is approved. Only the
   last gets `approved`.
 - **A skill another step called** records in the caller's run, names its caller, and goes to the caller's gate, which
@@ -95,6 +100,65 @@ Every workflow skill does this first, however it was called. Work can start at a
   `ui-kit`'s setup and reuse keep their own gates. With no run, every one of them reports in the chat.
 - **One record per target.** Resume an unfinished one first, where it lives (a called skill, only in its caller's run).
   Another pass over a settled target happens only when the user asks, as `<skill>-<target>.2.md`, and so on.
+
+## Reporting
+
+How to word a progress report or an approval summary: what you say in the chat when you stop for the user. They read it
+to act, so it holds only what could change their answer. The rest is in the record, and the report gives its path when
+there is one.
+
+The step owns what the user must see, answer, or do. Its question format, the lists and evidence it shows in the chat,
+and its stopping rules win over this section (grill's questions, a pitch's verdict, stories' list, a picks gate's
+candidates, a review with no run). When a gate presents a record "with every change" or "every commit", the record
+holds the full list and the chat sums it up; only lists the user chooses from and evidence the step says to show
+appear in the chat.
+
+- **The outcome first,** in a sentence or two: what's done and the verdict the step earned, with any failure, accepted
+  or unexplained. The evidence (totals, SHAs, what passed) stays in the record.
+- **Then only these,** each only when it has something in it, under these names:
+  - **Needs you:** only what the work waits on now. Numbered, each one either a decision, with your recommendation and
+    what the other answer costs (and the numbers behind it), or a check the step has the user run, with its command or
+    steps. A choice is the user's when it changes a criterion, a check, a dependency, a task boundary, or the design,
+    when the spec's Boundaries reserve it, or when the step leaves it to them. Make every other call yourself and
+    record it.
+  - **Changed:** what the user would otherwise approve without seeing. When an artifact comes back for approval, what
+    changed in it since the version they saw. When work is delivered, where it departs from what they approved.
+    Implementation detail stays in the record. A review or decision the step requires is done first, never listed
+    here instead.
+  - **Risk:** a known limit or an unchecked thing, only when knowing it could reasonably change the approval, the
+    rollout, or safe use. Say who it could hit, when, and what's still uncertain.
+- **Nothing else is an ask.** Apart from Needs you and a gate's closing question, the report states what you did or
+  will do. No "I'd…", "could also…", or "might be worth…": do it and say so, ask it, or leave it out.
+- **At a gate that waits for approval, end with one question** that says what approving starts and names anything it
+  can't undo.
+- **Call things what the repo and the spec call them.** A name you coin for something that already has one ("speed
+  marks" for benchmarks) can't be looked up.
+- **3 to 6 lines,** not counting Needs you, and twice that at a recipe's closing or end gate. When nothing needs the
+  user, say what happens next and stop.
+
+## Loose ends
+
+Things you noticed that no step asks you to record or decide: an edge case the spec doesn't cover, something outside the
+run, an idea. Reported as a list, each becomes a follow-up and the run never ends, so settle each one yourself before
+you report.
+
+These aren't loose ends, and go where their skill says: a failed or unexplained check, a bug, a regression, a criterion
+that's no longer true, a deviation, a review finding, whatever a skill tells you to list as not verified, and a skill's
+own candidates.
+
+- **Keep it** when knowing it could reasonably change the approval, the rollout, or safe use: someone could lose data or
+  have it exposed, be locked out, be charged, or be misled about the state of their work. When you can't tell, look
+  into it before you report instead of listing the doubt; keep what's still credible, with what remains uncertain. Put
+  it in the step's record under Noticed (in `<recipe>.md` once that record is approved), and in the report under Risk,
+  or Needs you when there's a decision. A recipe's closing or end brief repeats the ones that still apply.
+- **Leave it out** otherwise, of the record and the chat: it wouldn't change a decision, safe use, or later work. Don't
+  offer a ticket or another pass.
+
+Nothing is reported as just "open", and a report doesn't close by offering more work. Don't ask again about what a
+gate settled (a candidate not picked, a finding declined, a bug left alone). So before offering fab:debug for a bug,
+check the run's records: when the user already declined that fix, cite the decision and skip the offer, even where the
+skill says to make it. When a settled item's consequence still matters to the rollout or safe use, a recipe's closing or
+end brief states it under Risk, with the decision, without reopening it.
 
 ## Keeping `.fab/` out of git
 

@@ -34,8 +34,8 @@ Follow [Writing during a step](../../docs/runs.md#writing-during-a-step); update
    - **One check at a time** ([references/tests.md](references/tests.md)): write it, see it fail, then make it pass with
      the simplest thing that works. A prefactor, baseline, guard, or user-run check is proven the way the plan says.
      When any other check passes before the work, find out why; if what it proves has to change, that's a deviation.
-   - **Build all the task delivers,** including what only a user-run check covers, and nothing more. Other things worth
-     fixing go under Noticed.
+   - **Build all the task delivers,** including what only a user-run check covers, and nothing more. Other things you
+     notice are [loose ends](../../docs/runs.md#loose-ends).
    - **Visual work** takes exact values from the design tool when it's connected. With no `design.md`, look at it about
      375 px and 1280 px wide ([Using a browser](../../docs/repo-work.md#using-a-browser)), or record why you couldn't.
    - **Run the task's Verify command** ([Running checks](../../docs/repo-work.md#running-checks)), then commit with the
@@ -50,9 +50,9 @@ Follow [Writing during a step](../../docs/runs.md#writing-during-a-step); update
 6. **At each checkpoint,** run the checks it lists and record its SHA.
    - **Stop** at the final one, when stopping at checkpoints, when no choice is recorded yet, when a check failed, or
      when it has a user-run check. Append a `draft` row noting the `CP`, and `waiting on <check>` until a user-run
-     result is in. Give the user each user-run check with its command or steps, and report: tasks done, what passed,
-     deviations, and anything noticed. Approving one before the last appends a `started` row noting the `CP`. When
-     running through, every check passing, user-run ones included, is that approval.
+     result is in. Report as [Reporting](../../docs/runs.md#reporting) says, with each user-run check and its command
+     or steps under Needs you. Approving one before the last appends a `started` row noting the `CP`. When running
+     through, every check passing, user-run ones included, is that approval.
    - **Otherwise, running through,** append a `started` row (`gate: run through, CP<n>`), say in one line that it
      passed, and go on.
 
@@ -81,7 +81,7 @@ can't show:
 - **Checkpoints:** each `CP` → SHA → what passed.
 - **Choices:** only those that someone might question or undo later, each with its reason in a line.
 - **Deviations:** each change from the plan, why, and whether the user approved it.
-- **Noticed:** things outside the tasks worth doing later.
+- **Noticed:** [loose ends](../../docs/runs.md#loose-ends) you kept, a line each.
 - **Review:** a pointer to `review-build.md` and any open disputes.
 
 ## Done when

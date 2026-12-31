@@ -17,7 +17,8 @@ modules into deep ones (a lot of behavior behind a small interface).
   step](../../docs/runs.md#writing-during-a-step)). Called from a review with no run, skip the file and the ledger and
   hold both gates in chat. Otherwise start or join one as in [Starting or joining a
   run](../../docs/runs.md#starting-or-joining-a-run).
-- `review-*.md` records for the target: Standards findings declined as out of scope are candidates.
+- `review-*.md` records for the target: Standards findings you declined as out of scope are candidates. One the user
+  declined isn't, and one that doesn't say who declined it goes to the picks gate, never applied as safe.
 - The repo's standards, checks, glossary, and decision records. A pattern the standards endorse isn't a candidate. One a
   decision record settled is raised only for real friction, marked as reopening it.
 - Preferences: `~/.config/fab/preferences.md`. Anything it settles is not asked (picks excepted).
@@ -35,7 +36,8 @@ Follow [Writing during a step](../../docs/runs.md#writing-during-a-step),
 2. **Find candidates.** First know what the code does, who calls it, which tests pin it, and why it was written that
    way. Look for what fab:review's Standards part looks for ([briefs](../review/references/briefs.md)) and for
    shallow modules ([references/deepening.md](references/deepening.md)). On a diff, look only at code it touched and
-   duplicates of that code. Sort each one:
+   duplicates of that code. Leave out any change the user already turned down for this target, however you found it.
+   Sort each one:
    - **Safe:** every interface stays as it is (signatures, outputs, errors, side effects, ordering) and no test changes.
    - **Deepening:** an interface changes and its tests move to the new one, or behavior would change. Spell out any
      difference in behavior.
