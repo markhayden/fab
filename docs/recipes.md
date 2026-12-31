@@ -8,7 +8,8 @@ For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
 
 - **Its record.** `<recipe>.md` holds only what the ledger and the steps' own files don't, a line each: the route, each
   step left out or skipped and each check the recipe made, with a few words why, each question the recipe asked with its
-  answer, the brief for its own gates, and what shipped. It has ledger rows like any [step with several
+  answer, the brief for its own gates, [loose ends](runs.md#loose-ends) kept after their step's record was approved,
+  and what shipped. It has ledger rows like any [step with several
   gates](runs.md#writing-during-a-step), and its `approved` row, added once the last step is done, closes the run. With
   no one to answer a question, stop there.
 - **Skipped steps and gates.** A step the recipe leaves out or decides to skip gets no ledger row: `<recipe>.md` says
@@ -22,9 +23,16 @@ For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
   - does the steps, reviews, and gates its own table needs that the first one skipped or left waiting;
   - presents again anything that comes after a step it redid or changed, and redoes it if what it was based on changed;
   - never offers the run back.
-- **Gates show a brief,** offered as the step's own choice: 3 to 6 lines on what was decided or done, what changed since
-  the last gate, what you're least sure of, and any open disputes, then the artifact's path. A picks gate also lists its
-  candidates, and stories' gate lists its stories. Show the full artifact only when asked.
+- **Gates show a brief,** offered as the step's own choice and written as [Reporting](runs.md#reporting) says, open
+  disputes under Needs you, then the artifact's path. A picks gate also lists its candidates, and stories' gate lists
+  its stories. Show the full artifact only when asked.
+- **Picks and decisions are settled where their step runs.** "Picks kept; final at N" in a Steps table means the picks
+  gate is held at that step, and only the record's final approval waits for gate N. Before a closing or end gate, hold
+  any picks gate, required review, required check, or user decision that was missed, at its own step. When one changes
+  what later work relied on (a criterion, a check, the design), go back through the steps it affects and their
+  approvals, even when no product code changed. List those steps in `<recipe>.md` first and clear each as it's settled
+  again: on resume they come before earlier approvals and waiting drafts. The closing or end gate carries none of
+  these: it approves finished records.
 - **Overrides:** apply each skill's own [override](runs.md#personal-layer), and pass its path along when a fresh session
   or sub-agent runs the skill.
 - **A reviewed artifact that changes** gets one review round on the change before it's approved.
@@ -37,7 +45,8 @@ For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
 
   Wait until the changes are in, so one pass covers them all. Tests that test adds and fixes that debug verified need
   neither.
-- **Publishing** waits for the recipe's ship step, which makes build's push and PR offer. First check the remote and
+- **Publishing** waits for the recipe's ship step, which makes build's push and PR offer after the closing or end
+  gate is approved, not as part of it. First check the remote and
   existing PRs, so nothing is published twice. Record each push, the PR, and the answer.
 - **CI:** once the PR is open, wait for the run on its latest commit, if you can read it. A failure goes to fab:debug;
   push the verified fix and wait again. Never disable a check to get green. Record a run that's missing, cancelled, or

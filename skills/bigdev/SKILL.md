@@ -36,8 +36,13 @@ bigdev adds.
 | 15 | Closing | bigdev | kept | Below. |
 | 16 | Ship | build's push and PR offer | when CI needed debug | Below. |
 
-**GATE:** at step 15, the closing brief in `bigdev.md` (the records from steps 10 and 12–14 that ran, with commits and
-anything unverified), wait for approval. It settles each record it presents.
+**GATE:** at step 15, the closing brief, wait for approval. It settles each record from steps 10 and 12–14 that ran;
+`bigdev.md` lists them by path, each with its commits and anything unverified in a line. Before writing it, read
+[Running a recipe](../../docs/recipes.md#running-a-recipe), [Reporting](../../docs/runs.md#reporting), and [Loose
+ends](../../docs/runs.md#loose-ends) again, since a long run will have lost them, and settle anything they say comes
+first. The chat gets the outcome, then Needs you, Changed, and Risk where there's something to say, the records' paths
+in one line, and one question. It carries no picks, no list of what's open, and no PR drafts: those belong to their own
+steps and to step 16.
 
 **GATE:** after step 16, only when a CI failure called fab:debug, `bigdev.md` with the PR link, the CI outcome, and
 those debug records, wait for approval.
