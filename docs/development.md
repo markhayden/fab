@@ -93,6 +93,20 @@ Codex from a git URL), changing content at the same version, then with a bump:
 Claude only accepts `owner/repo`, `https://`, or local-path marketplace sources, so the Claude half ran from a local
 path; both source types land in the same versioned cache.
 
+## Releases
+
+A merged version bump is the release; nobody tags by hand.
+
+- `.github/workflows/ci.yml` runs the check and the tests on every pull request and every push to `main`.
+- When a push to `main` changes the plugin version and `v<version>` isn't a tag yet, the workflow then creates that
+  tag on the commit that made the bump, and a GitHub release with generated notes. A push that leaves the version
+  alone releases nothing.
+- The decision is `go run ./tools/check --release-tag <before> <after>`: it prints the tag and the commit, or nothing,
+  and fails when it can't read a commit or the clone is shallow.
+- **A failed release run:** rerun it. It carries the same two commits, so it tags the bump even when `main` has moved.
+- **The workflow itself was broken, and the fix didn't change the version:** start the workflow by hand ("Run
+  workflow") with the commit before the bump and the commit that made it.
+
 ## Updating an install
 
 ```sh

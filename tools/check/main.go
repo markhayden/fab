@@ -3,6 +3,7 @@
 //
 //	go run ./tools/check          # validate
 //	go run ./tools/check --write  # rewrite recipes.json first
+//	go run ./tools/check --release-tag <before> <after>  # what a push to main releases
 package main
 
 import (
@@ -16,7 +17,24 @@ import (
 func main() {
 	root := flag.String("root", ".", "repo root")
 	write := flag.Bool("write", false, "rewrite "+recipesFile+" from the recipes' Steps tables, then check")
+	release := flag.Bool("release-tag", false, "with <before> <after>: print the tag and commit a push of that range to main should release, or nothing")
 	flag.Parse()
+
+	if *release {
+		if flag.NArg() != 2 {
+			fmt.Fprintln(os.Stderr, "check: --release-tag takes <before> <after>")
+			os.Exit(2)
+		}
+		answer, err := releaseTag(*root, flag.Arg(0), flag.Arg(1))
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "check:", err)
+			os.Exit(2)
+		}
+		if answer != "" {
+			fmt.Println(answer)
+		}
+		return
+	}
 
 	if *write {
 		if err := writeRecipes(*root); err != nil {

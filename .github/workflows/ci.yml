@@ -1,0 +1,68 @@
+name: ci
+
+# Checks every pull request and every push to main. A push to main that
+# changes the plugin version is tagged v<version> and released, after the
+# checks pass. tools/check makes that decision (--release-tag), so it is
+# tested without GitHub.
+#
+# To recover a release this workflow failed to make, rerun the failed run: it
+# carries the same two commits. When the workflow itself was at fault and the
+# fix didn't change the version, start it by hand with the two commits.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      before:
+        description: The commit before the version bump
+        required: true
+      after:
+        description: The commit that made the version bump
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go run ./tools/check
+      - run: go test ./...
+
+  release:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Tag and release a version bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ inputs.before || github.event.before }}
+          AFTER: ${{ inputs.after || github.sha }}
+        run: |
+          answer="$(go run ./tools/check --release-tag "$BEFORE" "$AFTER")"
+          if [ -z "$answer" ]; then
+            echo "Nothing to release."
+            exit 0
+          fi
+          read -r tag commit <<<"$answer"
+          gh release create "$tag" --target "$commit" --generate-notes
