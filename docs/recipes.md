@@ -27,7 +27,8 @@ For every recipe (`bigdev`, `tinydev`), on top of each step's own skill:
   disputes under Needs you, then the artifact's path. A picks gate also lists its candidates, and stories' gate lists
   its stories. Show the full artifact only when asked.
 - **Picks and decisions are settled where their step runs.** "Picks kept; final at N" in a Steps table means the picks
-  gate is held at that step, and only the record's final approval waits for gate N. Before a closing or end gate, hold
+  gate is held at that step, and only the record's final approval waits for gate N. (At `hands-off` the step settles
+  its own picks, as [Levels](#levels) says.) Before a closing or end gate, hold
   any picks gate, required review, required check, or user decision that was missed, at its own step. When one changes
   what later work relied on (a criterion, a check, the design), go back through the steps it affects and their
   approvals, even when no product code changed. List those steps in `<recipe>.md` first and clear each as it's settled
@@ -59,6 +60,9 @@ A run has a level, which says how much of the recipe waits for the user. From mo
 - **`ask-all`:** every gate the Steps table keeps is held, and every question a step asks goes to the user.
 - **`ask-key`:** only the gates whose **Held through** is `ask-key` or `hands-off` are held. In bigdev the run also
   answers most of its steps' questions itself. tinydev holds every gate through `ask-key`, so there it's `ask-all`.
+- **`hands-off`:** the run asks what only the user can answer, at the start, then works in silence to an open pull
+  request. It holds no approval, applies the picks it recommends, pushes and opens the pull request unasked, watches
+  CI, and never merges. Only the hard stops stop it.
 
 The rules:
 
@@ -84,20 +88,34 @@ The rules:
   - a step's last gate gets a `skipped` row noted `gate: <level>`;
   - an earlier gate inside a step (a checkpoint of build's) and a recipe's own gate get a `started` row noted
     `gate: <level>, <which gate>`. Never a recipe `skipped` row: that one closes the run.
-- **Questions, in bigdev at `ask-key`.** Answer a step's question yourself when you'd recommend one option with
-  confidence and the answer doesn't turn on what only the user knows (what they want, their taste, a fact outside
-  the repo). Write it where the skill records the user's answer, with the source "decided at `ask-key`". Stories'
-  sample check isn't asked. Ask every other question as the skill says.
-- **Say what you decided.** Each held gate's brief lists, under Changed, what was decided for the user since the last
+- **Questions, in bigdev at `ask-key` and in both recipes at `hands-off`.** Answer a step's question yourself when
+  you'd recommend one option with confidence and the answer doesn't turn on what only the user knows (what they want,
+  their taste, a fact outside the repo). Write it where the skill records the user's answer, with the source "decided
+  at `<level>`". Stories' sample check isn't asked. For every other question:
+  - at `ask-key`, ask it as the skill says;
+  - at `hands-off`, ask every question only the user can answer during the interview (in tinydev, before the spec),
+    all of them there. After that, answer with your best recommendation and mark it. One that turns on what only the
+    user knows is a hard stop: never build on a guess about what they want.
+- **A question gate the level doesn't hold** (the fit or size check): judge it yourself, record the judgment, and stay
+  in the recipe the user named.
+- **Picks at `hands-off`.** A picks gate isn't held. Apply every candidate you'd recommend, one commit each, record
+  each as decided at `hands-off`, and leave the others out, listed in the record.
+- **Say what you decided.** At `ask-key`, each held gate's brief lists, under Changed, what was decided for the user
+since the last
   held gate: each answer given, each choice made, each approval skipped. When the user overrules one, go back through
   the steps it affects, as "Picks and decisions are settled where their step runs" says.
 - **Hard stops, at every level.** Stop and ask for:
   - a review dispute;
-  - an action that can't be undone, or that reaches outside the run's own branch and pull request;
+  - an action that can't be undone, or that reaches outside the run's own branch and pull request (deleting or
+    changing something outside the repo, posting, publishing, sending). Ask right before doing it, even when the
+    request or the plan calls for it: being asked for the work isn't a yes to the moment;
   - being stuck: three attempts at one failure without progress, or a question only the user can answer;
   - a check only the user can run;
   - the verdict of a pitch the user asked for.
-- **Publishing** is still offered, never done unasked.
+- **Publishing.** At `ask-all` and `ask-key` it's offered, never done unasked. At `hands-off`, push the branch and
+  open the pull request without offering, and never merge it. The description gets a "Decided for you" section: each
+  answer given, each choice made (the fit or size judgment included), each approval skipped, and each pick applied
+  with its commit. The final report gives the pull request and CI's outcome.
 - **A ship gate the level doesn't hold:** when a CI failure called fab:debug, the final report and the pull request
   each get one line with the cause and the fix's commit. The debug record stays in the run.
 - **Outside a recipe** there is no level: a skill called on its own keeps its own gate, whatever the default is.
