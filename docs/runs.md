@@ -45,7 +45,8 @@ Skills hand work to each other through files in the project, not through the cha
   - **Status** is `started`, `draft`, `approved`, or `skipped`.
   - A `skipped` note starts with `gate` (the work was done, approval skipped) or `step` (the work wasn't needed).
   - An `approved` note has the artifact's full-resolution mtime (`stat -f %Fm` on macOS, `stat -c %.9Y` on Linux).
-  - A recipe's `started` row notes the run's [level](recipes.md#levels): `level: ask-all`.
+  - A recipe's `started` row notes the run's [level](recipes.md#levels): `level: ask-key`. A gate the level
+    doesn't hold is noted `gate: <level>`.
 
 - **Resume:** an unfinished pitch comes first. Otherwise the next action is the first chain step with no `approved` or
   `skipped` row; a recipe follows its own Steps table instead. Present a `draft` again at its gate; don't redo it. When
