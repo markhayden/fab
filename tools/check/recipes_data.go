@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"sort"
+	"strings"
 )
 
 // recipes.json publishes every recipe's Steps table for programs to read
@@ -28,23 +29,28 @@ type recipesData struct {
 	Recipes map[string]*recipe `json:"recipes"`
 }
 
-// buildRecipes parses every recipe under root/skills.
-func buildRecipes(root string) (*recipesData, error) {
+// buildRecipes parses every recipe under root/skills. broken names the
+// recipes whose tables are outside the vocabulary.
+func buildRecipes(root string) (data *recipesData, broken []string, err error) {
 	dirs, err := skillDirs(root)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	data := &recipesData{Format: recipesFormat, Levels: levels, Recipes: map[string]*recipe{}}
+	data = &recipesData{Format: recipesFormat, Levels: levels, Recipes: map[string]*recipe{}}
 	for _, d := range dirs {
 		s, _ := readSkill(d)
 		if s == nil || s.front.Kind != "recipe" {
 			continue
 		}
-		if r, _ := parseRecipe(s); r != nil {
+		r, findings := parseRecipe(s)
+		if len(findings) > 0 {
+			broken = append(broken, s.front.Name)
+		}
+		if r != nil {
 			data.Recipes[s.front.Name] = r
 		}
 	}
-	return data, nil
+	return data, broken, nil
 }
 
 // encodeRecipes writes data the one way the file is ever written, so a
@@ -60,11 +66,15 @@ func encodeRecipes(data *recipesData) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// writeRecipes rewrites root/recipes.json from the tables.
+// writeRecipes rewrites root/recipes.json from the tables. It writes
+// nothing while a table is outside the vocabulary.
 func writeRecipes(root string) error {
-	data, err := buildRecipes(root)
+	data, broken, err := buildRecipes(root)
 	if err != nil {
 		return err
+	}
+	if len(broken) > 0 {
+		return fmt.Errorf("%s not written: fix the Steps table of %s first", recipesFile, strings.Join(broken, ", "))
 	}
 	raw, err := encodeRecipes(data)
 	if err != nil {
@@ -81,9 +91,12 @@ func checkRecipesData(root string) []Finding {
 		return []Finding{{Path: path, Rule: "recipes-data",
 			Msg: fmt.Sprintf(format, args...) + "; rewrite it with: " + writeCommand}}
 	}
-	want, err := buildRecipes(root)
+	want, broken, err := buildRecipes(root)
 	if err != nil {
 		return fail("can't read the recipes: %v", err)
+	}
+	if len(broken) > 0 {
+		return nil // the table's own findings come first; the file is judged once they're fixed
 	}
 	wantRaw, err := encodeRecipes(want)
 	if err != nil {

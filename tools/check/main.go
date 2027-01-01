@@ -39,7 +39,6 @@ func main() {
 	if *write {
 		if err := writeRecipes(*root); err != nil {
 			fmt.Fprintln(os.Stderr, "check:", err)
-			os.Exit(2)
 		}
 	}
 

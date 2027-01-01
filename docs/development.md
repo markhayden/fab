@@ -98,14 +98,17 @@ path; both source types land in the same versioned cache.
 A merged version bump is the release; nobody tags by hand.
 
 - `.github/workflows/ci.yml` runs the check and the tests on every pull request and every push to `main`.
-- When a push to `main` changes the plugin version and `v<version>` isn't a tag yet, the workflow then creates that
-  tag on the commit that made the bump, and a GitHub release with generated notes. A push that leaves the version
-  alone releases nothing.
-- The decision is `go run ./tools/check --release-tag <before> <after>`: it prints the tag and the commit, or nothing,
-  and fails when it can't read a commit or the clone is shallow.
-- **A failed release run:** rerun it. It carries the same two commits, so it tags the bump even when `main` has moved.
+- When a push to `main` raises the plugin version and `v<version>` isn't a tag yet, the workflow then creates that
+  tag on the pushed commit (the last one of the push), and a GitHub release with generated notes. A push that leaves
+  the version alone, or lowers it, releases nothing.
+- The decision is `go run ./tools/check --release-tag <before> <after>`: it prints the tag and the commit, or nothing.
+  It fails when it can't read a commit, the version isn't `<major>.<minor>.<patch>`, the clone is shallow, or it can't
+  ask `origin` for its tags.
+- **A failed release run:** rerun it. It carries the same two commits, so it tags that push even when `main` has moved.
 - **The workflow itself was broken, and the fix didn't change the version:** start the workflow by hand ("Run
-  workflow") with the commit before the bump and the commit that made it.
+  workflow", on `main`) with the commit before the bump and the commit to release. It runs the checks on that commit
+  and refuses one that isn't on `main`.
+- Two quick pushes each get their own release run; none is cancelled for the other.
 
 ## Updating an install
 

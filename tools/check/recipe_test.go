@@ -71,6 +71,10 @@ func TestRecipeTableRejectsCellsOutsideTheVocabulary(t *testing.T) {
 		{"a repeated step name", "| 4 | End |", "| 4 | Plan |", `step name "Plan" is used twice`},
 		{"numbers out of order", "| 4 | End |", "| 5 | End |", "rows must be numbered 1, 2, 3"},
 		{"final at a missing row", "final at 4 |", "final at 9 |", "final at 9 names no row"},
+		{"final at row zero", "final at 4 |", "final at 0 |", "final at 0 names no row"},
+		{"two final forms at once", "picks kept; final at 4 |", "picks kept; final at 4; others skipped |", "picks kept; final at <N>"},
+		{"a pipe inside a cell", "The review is of the plan.", "Run `a | b`.", "a cell can't contain |"},
+		{"no separator row", "|---|---|---|---|---|---|\n", "", "must be followed by a |---| row"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -127,6 +131,37 @@ func TestTheRepoRecipesAreInTheFixedVocabulary(t *testing.T) {
 		r, fs := parseRecipe(s)
 		if r == nil || len(r.Steps) == 0 {
 			t.Fatalf("%s: no steps parsed: %v", name, fs)
+		}
+	}
+}
+
+func TestRecipeWithTwoTablesOrNoRowsFails(t *testing.T) {
+	header := "| # | Step | Skill | Gate | Held through | go adds |\n|---|---|---|---|---|---|\n"
+	if got := recipeFindings(t, recipeTable+"\nAlso:\n\n"+header+"| 1 | Other | go | kept | ask-all | |\n"); len(got) != 1 || !strings.Contains(got[0].Msg, "one table") {
+		t.Fatalf("want one finding about the second table, got %v", got)
+	}
+	if got := recipeFindings(t, header); len(got) != 1 || !strings.Contains(got[0].Msg, "no rows") {
+		t.Fatalf("want one finding about the empty table, got %v", got)
+	}
+	// A header with nothing after it is a finding, not a crash.
+	if got := recipeFindings(t, "| # | Step | Skill | Gate | Held through | go adds |"); len(got) != 1 {
+		t.Fatalf("want one finding, got %v", got)
+	}
+}
+
+func TestRecipeRejectsBrokenRouteLines(t *testing.T) {
+	cases := map[string]string{
+		"- **Route `bug`** (a bug report): rows 1, 4":                                        "route line",
+		"- **Route `Bug`** (a bug report): rows 1, 4.":                                       "route line",
+		"- **Route `bug`** (a bug report): rows 4-1.":                                        "runs backwards",
+		"- **Route `bug`** (a bug report): rows 1, 1-2.":                                     "names row 1 twice",
+		"- **Route `bug`** (a bug report): rows 1-99999999999999999999.":                     "the table doesn't have",
+		"- **Route `bug`** (a bug report): rows 1.\n- **Route `bug`** (anything): rows 2-4.": "listed twice",
+	}
+	for line, want := range cases {
+		got := recipeFindings(t, recipeTable+"\n"+line+"\n")
+		if len(got) != 1 || !strings.Contains(got[0].Msg, want) {
+			t.Errorf("%q: want one finding containing %q, got %v", line, want, got)
 		}
 	}
 }

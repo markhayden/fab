@@ -61,7 +61,8 @@ var (
 
 	gateKeptWhen     = regexp.MustCompile(`^kept, when (.+)$`)
 	gateQuestionWhen = regexp.MustCompile(`^a question, when (.+)$`)
-	gateFinal        = regexp.MustCompile(`^(picks kept; )?final at (\d+)(; others skipped)?$`)
+	gateFinal        = regexp.MustCompile(`^(?:(picks kept; )final at (\d+)|final at (\d+)(; others skipped)?)$`)
+	separatorCell    = regexp.MustCompile(`^:?-+:?$`)
 )
 
 // parseRecipe reads the Steps table and route lines of a recipe. It returns
@@ -92,16 +93,23 @@ func parseRecipe(s *skillFile) (*recipe, []Finding) {
 		return nil, findings
 	}
 
+	if header+1 >= len(lines) || !isSeparator(tableCells(lines[header+1]), len(columns)) {
+		add("the header row must be followed by a |---| row with %d cells", len(columns))
+		return nil, findings
+	}
+
 	r := &recipe{}
 	seen := map[string]bool{}
-	for _, line := range lines[header+2:] {
+	end := len(lines)
+	for i, line := range lines[header+2:] {
 		cells := tableCells(line)
 		if len(cells) == 0 {
+			end = header + 2 + i
 			break
 		}
 		if len(cells) != len(columns) {
-			add("row %q has %d cells, want %d", strings.TrimSpace(line), len(cells), len(columns))
-			continue
+			add("row %q has %d cells, want %d (a cell can't contain |)", strings.TrimSpace(line), len(cells), len(columns))
+			return nil, findings
 		}
 		step := recipeStep{Name: cells[1], HeldThrough: cells[4], Adds: cells[5], Skills: []stepSkill{}}
 		step.N, _ = strconv.Atoi(cells[0])
@@ -152,34 +160,61 @@ func parseRecipe(s *skillFile) (*recipe, []Finding) {
 		r.Steps = append(r.Steps, step)
 	}
 
+	if len(r.Steps) == 0 {
+		add("the Steps table has no rows")
+	}
 	for _, step := range r.Steps {
-		if n := step.Gate.FinalAt; n != 0 && (n < 1 || n > len(r.Steps)) {
+		if n := step.Gate.FinalAt; step.Gate.Kind == "final" && (n < 1 || n > len(r.Steps)) {
 			add("step %d: final at %d names no row", step.N, n)
 		}
 	}
+	for _, line := range lines[end:] {
+		if cells := tableCells(line); len(cells) > 0 && cells[0] == "#" {
+			add("## Steps holds one table; found a second")
+		}
+	}
 
+	routes := map[string]bool{}
 	for _, line := range lines {
+		if !strings.HasPrefix(line, "- **Route") {
+			continue
+		}
 		m := routeLine.FindStringSubmatch(line)
 		if m == nil {
+			add("route line %q must read: - **Route `<name>`** (<when>): rows 1, 9, 11–13.", line)
 			continue
 		}
 		route := recipeRoute{Name: m[1], When: m[2], Rows: []int{}}
+		if routes[route.Name] {
+			add("route %s is listed twice", route.Name)
+		}
+		routes[route.Name] = true
+		inRoute := map[int]bool{}
 		for _, part := range strings.Split(m[3], ",") {
 			rng := rowRange.FindStringSubmatch(strings.TrimSpace(part))
 			if rng == nil {
 				add("route %s: rows %q must be numbers and ranges, such as 1, 9, 11–13", route.Name, m[3])
 				break
 			}
-			from, _ := strconv.Atoi(rng[1])
-			to := from
+			from, errFrom := strconv.Atoi(rng[1])
+			to, errTo := from, error(nil)
 			if rng[2] != "" {
-				to, _ = strconv.Atoi(rng[2])
+				to, errTo = strconv.Atoi(rng[2])
+			}
+			if errFrom != nil || errTo != nil || from < 1 || to > len(r.Steps) {
+				add("route %s names row %s, which the table doesn't have", route.Name, strings.TrimSpace(part))
+				continue
+			}
+			if to < from {
+				add("route %s: range %s runs backwards", route.Name, strings.TrimSpace(part))
+				continue
 			}
 			for n := from; n <= to; n++ {
-				if n < 1 || n > len(r.Steps) {
-					add("route %s names row %d, which the table doesn't have", route.Name, n)
+				if inRoute[n] {
+					add("route %s names row %d twice", route.Name, n)
 					continue
 				}
+				inRoute[n] = true
 				route.Rows = append(route.Rows, n)
 			}
 		}
@@ -214,8 +249,11 @@ func parseGate(cell string) (stepGate, bool) {
 		return stepGate{Kind: "question", When: m[1]}, true
 	}
 	if m := gateFinal.FindStringSubmatch(cell); m != nil {
-		n, _ := strconv.Atoi(m[2])
-		return stepGate{Kind: "final", FinalAt: n, Picks: m[1] != "", OthersSkipped: m[3] != ""}, true
+		n, err := strconv.Atoi(m[2] + m[3])
+		if err != nil {
+			return stepGate{}, false
+		}
+		return stepGate{Kind: "final", FinalAt: n, Picks: m[1] != "", OthersSkipped: m[4] != ""}, true
 	}
 	return stepGate{}, false
 }
@@ -227,6 +265,18 @@ func isLevel(s string) bool {
 		}
 	}
 	return false
+}
+
+func isSeparator(cells []string, want int) bool {
+	if len(cells) != want {
+		return false
+	}
+	for _, c := range cells {
+		if !separatorCell.MatchString(c) {
+			return false
+		}
+	}
+	return true
 }
 
 // sectionLines returns the lines under "## <title>", up to the next "## ",

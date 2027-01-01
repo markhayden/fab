@@ -31,8 +31,14 @@ func TestWrittenRecipesFileMatchesAndRewritingChangesNothing(t *testing.T) {
 		t.Fatal(err)
 	}
 	first, _ := os.ReadFile(filepath.Join(root, recipesFile))
-	if got := dataFindings(t, root); len(got) != 0 {
-		t.Fatalf("a freshly written file should match, got %v", got)
+	all, err := run(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range all {
+		if !f.Warn {
+			t.Errorf("after --write the whole check should pass, got %s", f)
+		}
 	}
 	if err := writeRecipes(root); err != nil {
 		t.Fatal(err)
@@ -141,7 +147,7 @@ func TestTheRepoRecipesFile(t *testing.T) {
 	if s := big.Steps[14]; !s.Own {
 		t.Errorf("bigdev step 15 is the recipe's own: %+v", s)
 	}
-	if len(big.Routes) != 1 || big.Routes[0].Name != "all" || len(big.Routes[0].Rows) != 16 {
+	if len(big.Routes) != 1 || big.Routes[0].Name != "all" || mustJSON(big.Routes[0].Rows) != "[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]" {
 		t.Errorf("bigdev should have one route with every row: %+v", big.Routes)
 	}
 
@@ -150,9 +156,9 @@ func TestTheRepoRecipesFile(t *testing.T) {
 	if len(tiny.Routes) != 2 {
 		t.Fatalf("tinydev has %d routes, want 2", len(tiny.Routes))
 	}
-	for _, r := range tiny.Routes {
-		if got, _ := json.Marshal(r.Rows); string(got) != mustJSON(want[r.Name]) {
-			t.Errorf("tinydev route %s rows = %s, want %s", r.Name, got, mustJSON(want[r.Name]))
+	for i, name := range []string{"bug", "change"} {
+		if r := tiny.Routes[i]; r.Name != name || mustJSON(r.Rows) != mustJSON(want[name]) {
+			t.Errorf("tinydev route %d = %s %s, want %s %s", i, r.Name, mustJSON(r.Rows), name, mustJSON(want[name]))
 		}
 	}
 }
@@ -160,4 +166,20 @@ func TestTheRepoRecipesFile(t *testing.T) {
 func mustJSON(v any) string {
 	b, _ := json.Marshal(v)
 	return string(b)
+}
+
+func TestWriteRefusesWhileATableIsBroken(t *testing.T) {
+	root := writeRepo(t, recipeRepo(recipeTable))
+	before, _ := os.ReadFile(filepath.Join(root, recipesFile))
+	broken := recipeRepo(strings.Replace(recipeTable, "| kept | ask-key |", "| kept, mostly | ask-key |", 1))
+	if err := os.WriteFile(filepath.Join(root, "skills/go/SKILL.md"), []byte(broken["skills/go/SKILL.md"]), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeRecipes(root); err == nil || !strings.Contains(err.Error(), "go") {
+		t.Fatalf("want a refusal naming the recipe, got %v", err)
+	}
+	after, _ := os.ReadFile(filepath.Join(root, recipesFile))
+	if string(before) != string(after) {
+		t.Fatal("the file changed although the table is broken")
+	}
 }

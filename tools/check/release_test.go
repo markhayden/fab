@@ -95,17 +95,67 @@ func TestAnUnreadableCommitIsAnErrorNotNothing(t *testing.T) {
 	}
 }
 
-func TestACloneWithoutHistoryAndTagsIsAnError(t *testing.T) {
+func TestAShallowCloneIsAnError(t *testing.T) {
 	r := newGitRepo(t)
-	r.commit("1.2.14")
+	before := r.commit("1.2.14")
 	after := r.commit("1.3.0")
-	r.git("tag", "v1.3.0")
 	shallow := filepath.Join(t.TempDir(), "shallow")
 	cmd := exec.Command("git", "clone", "-q", "--depth", "1", "--no-tags", "file://"+r.dir, shallow)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("clone: %v\n%s", err, out)
 	}
-	if got, err := releaseTag(shallow, after, after); err == nil || !strings.Contains(err.Error(), "full history and tags") {
+	if got, err := releaseTag(shallow, before, after); err == nil || !strings.Contains(err.Error(), "full history and tags") {
 		t.Fatalf("got %q, %v; want an error asking for full history and tags", got, err)
+	}
+}
+
+func TestAFullCloneFetchedWithoutTagsStillSeesAReleasedVersion(t *testing.T) {
+	r := newGitRepo(t)
+	before := r.commit("1.2.14")
+	after := r.commit("1.3.0")
+	clone := func() string {
+		dir := filepath.Join(t.TempDir(), "clone")
+		cmd := exec.Command("git", "clone", "-q", "--no-tags", "file://"+r.dir, dir)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("clone: %v\n%s", err, out)
+		}
+		return dir
+	}
+	if got, err := releaseTag(clone(), before, after); err != nil || got != "v1.3.0 "+after {
+		t.Fatalf("untagged upstream: got %q, %v; want %q", got, err, "v1.3.0 "+after)
+	}
+	r.git("tag", "v1.3.0")
+	if got, err := releaseTag(clone(), before, after); err != nil || got != "" {
+		t.Fatalf("tagged upstream, tags not fetched: got %q, %v; want nothing", got, err)
+	}
+}
+
+func TestAnOriginThatCannotBeReadIsAnError(t *testing.T) {
+	r := newGitRepo(t)
+	before, after := r.commit("1.2.14"), r.commit("1.3.0")
+	r.git("remote", "add", "origin", "file://"+filepath.Join(t.TempDir(), "gone"))
+	if got, err := releaseTag(r.dir, before, after); err == nil {
+		t.Fatalf("got %q with no error though origin's tags can't be read", got)
+	}
+}
+
+func TestALowerVersionReleasesNothing(t *testing.T) {
+	r := newGitRepo(t)
+	before, after := r.commit("1.3.0"), r.commit("1.2.14")
+	if got, err := releaseTag(r.dir, before, after); err != nil || got != "" {
+		t.Fatalf("got %q, %v; want nothing for a revert", got, err)
+	}
+	if got, err := releaseTag(r.dir, r.commit("1.9.0"), r.commit("1.10.0")); err != nil || !strings.HasPrefix(got, "v1.10.0 ") {
+		t.Fatalf("got %q, %v; want v1.10.0, compared as numbers", got, err)
+	}
+}
+
+func TestAVersionThatIsNotThreeNumbersIsAnError(t *testing.T) {
+	for _, bad := range []string{"1.3", "1.3.0 abc", "1.3.*", "v1.3.0", "1.3.0\\n"} {
+		r := newGitRepo(t)
+		before, after := r.commit("1.2.14"), r.commit(bad)
+		if got, err := releaseTag(r.dir, before, after); err == nil {
+			t.Errorf("version %q: got %q with no error", bad, got)
+		}
 	}
 }
