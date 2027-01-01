@@ -23,6 +23,9 @@ func skillMD(name, kind, extraFront, body string) string {
 		if i == 0 {
 			b.WriteString(overrideLine(name) + "\n")
 		}
+		if s == "Steps" {
+			b.WriteString("| # | Step | Skill | Gate | Held through | " + name + " adds |\n|---|---|---|---|---|---|\n| 1 | Run | " + name + " | kept | ask-all | |\n")
+		}
 	}
 	b.WriteString("\n" + body + "\n")
 	return b.String()

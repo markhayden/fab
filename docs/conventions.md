@@ -91,8 +91,29 @@ A gate is a point where the agent stops for approval. Always written exactly as:
 **GATE:** <what to present>, wait for approval.
 ```
 
-Every gate decision goes in the run's `ledger.md`. A recipe's Steps table says, for each gate, whether it's
-kept or skipped.
+Every gate decision goes in the run's `ledger.md`. A recipe's Steps table says, for each gate, whether it's kept or
+skipped, and under **Held through** the last level that holds it.
+
+## Recipe steps
+
+A recipe's `## Steps` section holds one table, which agents follow and programs read, so its cells use fixed forms.
+**(checked)**
+
+- **Columns,** exactly: `#`, `Step`, `Skill`, `Gate`, `Held through`, `<recipe> adds`. Rows are numbered 1, 2, 3, …
+- **Step:** a name, not empty and not repeated in the recipe.
+- **Skill:** the recipe's own name, for a step the recipe does itself, or one or more `fab:<skill>` separated by commas,
+  each with an optional mode in parentheses: `fab:ui-kit (reuse)`.
+- **Gate:** one of
+  - `kept`, `kept, after fab:review`, or `kept, when <text>`;
+  - `skipped`;
+  - `a question` or `a question, when <text>`;
+  - `final at <N>`, `final at <N>; others skipped`, or `picks kept; final at <N>`, where row `<N>` exists.
+- **Held through:** `ask-all`, `ask-key`, or `hands-off`: the last level, in that order, at which the gate is held. A
+  `skipped` gate takes `-`, and only a skipped one.
+- **`<recipe> adds`:** free text. A condition ("Skipped when there's no UI") goes here, for an agent to judge.
+- **Routes,** when a recipe has more than one way through its table, go under it, one line each:
+  ``- **Route `<name>`** (<when>): rows 1, 9, 11–13.`` Every row named exists. A recipe with no such line has one
+  route, every row.
 
 ## The override line
 

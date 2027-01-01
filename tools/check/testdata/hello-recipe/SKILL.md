@@ -10,6 +10,10 @@ Run this only when the user named hello-recipe.
 
 ## Steps
 
+| # | Step | Skill | Gate | Held through | hello-recipe adds |
+|---|---|---|---|---|---|
+| 1 | Greet | hello-recipe | skipped | - | |
+
 Reply with exactly this line and nothing else:
 
 FAB-RECIPE-3K
