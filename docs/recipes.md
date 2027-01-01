@@ -96,7 +96,8 @@ runs a step.
     that record gets the `skipped` row;
   - an earlier gate inside a step (build's checkpoints, a picks gate) and a recipe's own gate get a `started` row
     noted `gate: <level>, <which gate>`. Passing a gate never writes the recipe's `skipped` row, which closes the run;
-  - when the closing or end gate is passed this way, each record that was waiting on it gets its `skipped` row.
+  - when the closing or end gate is passed this way, each record that was waiting on it gets its `skipped` row;
+  - the run still closes as at any level: the recipe's `approved` row, once the last step is done.
 - **Questions, in bigdev at `ask-key` and in both recipes at `hands-off`.** Answer a step's question yourself when
   you'd recommend one option with confidence and the answer doesn't turn on what only the user knows (what they want,
   their taste, a fact outside the repo). Write it where the skill records the user's answer, with the source "decided
