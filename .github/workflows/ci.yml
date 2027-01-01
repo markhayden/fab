@@ -17,10 +17,10 @@ on:
   workflow_dispatch:
     inputs:
       before:
-        description: The commit before the version bump
+        description: The full SHA of the commit before the version bump
         required: true
       after:
-        description: The commit on main to release, at or after the bump
+        description: The full SHA of the commit on main to release, at or after the bump
         required: true
 
 permissions:
@@ -61,6 +61,10 @@ jobs:
           BEFORE: ${{ inputs.before || github.event.before }}
           AFTER: ${{ inputs.after || github.sha }}
         run: |
+          for c in "$BEFORE" "$AFTER"; do
+            [[ "$c" =~ ^[0-9a-f]{40}$ ]] || { echo "not a full commit SHA: $c"; exit 1; }
+          done
+          git merge-base --is-ancestor "$BEFORE" "$AFTER" || { echo "$BEFORE is not before $AFTER"; exit 1; }
           git merge-base --is-ancestor "$AFTER" origin/main || { echo "$AFTER is not on main"; exit 1; }
           answer="$(go run ./tools/check --release-tag "$BEFORE" "$AFTER")"
           if [ -z "$answer" ]; then

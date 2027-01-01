@@ -140,6 +140,10 @@ func TestRecipeWithTwoTablesOrNoRowsFails(t *testing.T) {
 	if got := recipeFindings(t, recipeTable+"\nAlso:\n\n"+header+"| 1 | Other | go | kept | ask-all | |\n"); len(got) != 1 || !strings.Contains(got[0].Msg, "one table") {
 		t.Fatalf("want one finding about the second table, got %v", got)
 	}
+	split := strings.Replace(recipeTable, "| 3 | Tidy", "\n| 3 | Tidy", 1)
+	if got := recipeFindings(t, split); len(got) == 0 || !strings.Contains(got[0].Msg+got[len(got)-1].Msg, "no blank line") {
+		t.Fatalf("want a finding about the blank line inside the table, got %v", got)
+	}
 	if got := recipeFindings(t, header); len(got) != 1 || !strings.Contains(got[0].Msg, "no rows") {
 		t.Fatalf("want one finding about the empty table, got %v", got)
 	}
@@ -153,6 +157,8 @@ func TestRecipeRejectsBrokenRouteLines(t *testing.T) {
 	cases := map[string]string{
 		"- **Route `bug`** (a bug report): rows 1, 4":                                        "route line",
 		"- **Route `Bug`** (a bug report): rows 1, 4.":                                       "route line",
+		"* **Route `bug`** (a bug report): rows 1, 4.":                                       "route line",
+		"- Route `bug` (a bug report): rows 1, 4.":                                           "route line",
 		"- **Route `bug`** (a bug report): rows 4-1.":                                        "runs backwards",
 		"- **Route `bug`** (a bug report): rows 1, 1-2.":                                     "names row 1 twice",
 		"- **Route `bug`** (a bug report): rows 1-99999999999999999999.":                     "the table doesn't have",

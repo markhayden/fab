@@ -54,7 +54,7 @@ those debug records, wait for approval.
 ## Rules
 
 - Personal override: if `~/.config/fab/skills/tinydev.md` exists, read it and apply it on top of this skill.
-- **Size check:** offer to hand the run to fab:bigdev, every approval kept, when the work needs stories (several kinds
+- **Size check:** offer to hand the run to fab:bigdev, at the run's level, when the work needs stories (several kinds
   of people notice it, or it crosses a trust boundary), has more than a screen or two to design, or the plan has more
   than about three tasks. Otherwise, or when the user declines, note "stays tiny" for that row in `tinydev.md` and go
   on.

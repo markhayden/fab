@@ -18,6 +18,9 @@ func newGitRepo(t *testing.T) *gitRepo {
 	t.Helper()
 	r := &gitRepo{t: t, dir: t.TempDir()}
 	r.git("init", "-q", "-b", "main")
+	origin := t.TempDir()
+	r.git("init", "-q", "--bare", origin)
+	r.git("remote", "add", "origin", "file://"+origin)
 	return r
 }
 
@@ -133,9 +136,18 @@ func TestAFullCloneFetchedWithoutTagsStillSeesAReleasedVersion(t *testing.T) {
 func TestAnOriginThatCannotBeReadIsAnError(t *testing.T) {
 	r := newGitRepo(t)
 	before, after := r.commit("1.2.14"), r.commit("1.3.0")
-	r.git("remote", "add", "origin", "file://"+filepath.Join(t.TempDir(), "gone"))
+	r.git("remote", "set-url", "origin", "file://"+filepath.Join(t.TempDir(), "gone"))
 	if got, err := releaseTag(r.dir, before, after); err == nil {
 		t.Fatalf("got %q with no error though origin's tags can't be read", got)
+	}
+}
+
+func TestARepoWithNoOriginIsAnError(t *testing.T) {
+	r := newGitRepo(t)
+	before, after := r.commit("1.2.14"), r.commit("1.3.0")
+	r.git("remote", "remove", "origin")
+	if got, err := releaseTag(r.dir, before, after); err == nil {
+		t.Fatalf("got %q with no error though nothing says what is released", got)
 	}
 }
 

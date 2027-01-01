@@ -42,8 +42,7 @@ Follow [Writing during a step](../../docs/runs.md#writing-during-a-step); update
      plan's message through the repo's hooks, never bypassing them, and record the SHA.
 3. **Before anything irreversible or outward-facing** (a data migration, a deletion outside the repo, a call to a live
    service), confirm the spec's Boundaries or the user already allow it; otherwise stop and ask. A later checkpoint is
-   not permission. In a recipe, the request naming it isn't that allowance either: only a spec or plan the user
-   approved at a gate is.
+   not permission. In a recipe run at `hands-off`, the request naming it isn't that allowance: ask right before.
 4. **Deviations.** Adapt to small ones (different files, an extra helper) and log them. Stop and ask when one changes a
    check, a criterion, a task boundary, a dependency, or the design; a changed artifact goes back to its gate.
 5. **Stuck:** after three attempts at the same failure without progress, stop and report what you tried and what you'd

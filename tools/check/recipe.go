@@ -169,14 +169,15 @@ func parseRecipe(s *skillFile) (*recipe, []Finding) {
 		}
 	}
 	for _, line := range lines[end:] {
-		if cells := tableCells(line); len(cells) > 0 && cells[0] == "#" {
-			add("## Steps holds one table; found a second")
+		if len(tableCells(line)) > 0 {
+			add("## Steps holds one table with no blank line inside it; found a table row after its end: %q", strings.TrimSpace(line))
+			break
 		}
 	}
 
 	routes := map[string]bool{}
 	for _, line := range lines {
-		if !strings.HasPrefix(line, "- **Route") {
+		if !strings.Contains(line, "Route `") || len(tableCells(line)) > 0 {
 			continue
 		}
 		m := routeLine.FindStringSubmatch(line)

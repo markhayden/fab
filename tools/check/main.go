@@ -36,9 +36,11 @@ func main() {
 		return
 	}
 
+	writeFailed := false
 	if *write {
 		if err := writeRecipes(*root); err != nil {
 			fmt.Fprintln(os.Stderr, "check:", err)
+			writeFailed = true
 		}
 	}
 
@@ -53,6 +55,9 @@ func main() {
 		if !f.Warn {
 			errors++
 		}
+	}
+	if writeFailed && errors == 0 {
+		os.Exit(2)
 	}
 	if errors > 0 {
 		fmt.Printf("check: %d error(s)\n", errors)

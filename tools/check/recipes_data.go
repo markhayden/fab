@@ -39,7 +39,12 @@ func buildRecipes(root string) (data *recipesData, broken []string, err error) {
 	data = &recipesData{Format: recipesFormat, Levels: levels, Recipes: map[string]*recipe{}}
 	for _, d := range dirs {
 		s, _ := readSkill(d)
-		if s == nil || s.front.Kind != "recipe" {
+		if s == nil {
+			// Unreadable, so it may be a recipe: don't publish without it.
+			broken = append(broken, filepath.Base(d))
+			continue
+		}
+		if s.front.Kind != "recipe" {
 			continue
 		}
 		r, findings := parseRecipe(s)
@@ -74,7 +79,7 @@ func writeRecipes(root string) error {
 		return err
 	}
 	if len(broken) > 0 {
-		return fmt.Errorf("%s not written: fix the Steps table of %s first", recipesFile, strings.Join(broken, ", "))
+		return fmt.Errorf("%s not written: fix %s first", recipesFile, strings.Join(broken, ", "))
 	}
 	raw, err := encodeRecipes(data)
 	if err != nil {

@@ -45,14 +45,12 @@ func releaseTag(root, before, after string) (string, error) {
 		return "", nil
 	}
 	// A clone fetched without tags doesn't know what is released: ask origin.
-	if _, err := git(root, "remote", "get-url", "origin"); err == nil {
-		found, err := git(root, "ls-remote", "--tags", "origin", "refs/tags/"+tag)
-		if err != nil {
-			return "", err
-		}
-		if found != "" {
-			return "", nil
-		}
+	found, err := git(root, "ls-remote", "--tags", "origin", "refs/tags/"+tag)
+	if err != nil {
+		return "", err
+	}
+	if found != "" {
+		return "", nil
 	}
 	return tag + " " + sha, nil
 }
