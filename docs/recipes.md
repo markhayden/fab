@@ -107,8 +107,9 @@ since the last
 - **Hard stops, at every level.** Stop and ask for:
   - a review dispute;
   - an action that can't be undone, or that reaches outside the run's own branch and pull request (deleting or
-    changing something outside the repo, posting, publishing, sending). Ask right before doing it, even when the
-    request or the plan calls for it: being asked for the work isn't a yes to the moment;
+    changing something outside the repo, posting, publishing, sending). Below `ask-all`, ask right before doing it
+    even when the request or the plan calls for it: nobody approved that plan, and asking for the work isn't a yes
+    to the moment;
   - being stuck: three attempts at one failure without progress, or a question only the user can answer;
   - a check only the user can run;
   - the verdict of a pitch the user asked for.
