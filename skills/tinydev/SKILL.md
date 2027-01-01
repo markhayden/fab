@@ -8,8 +8,9 @@ description: Run a small, clear change through a light fab flow - a short spec t
 
 Run this only when the user named tinydev; otherwise stop reading and handle the request with the skills it asks for.
 
-The light flow for a change whose scope is obvious: the user approves what "done" means, then the finished work. Begin
-your first reply with `[tinydev]` and the run's path.
+The light flow for a change whose scope is obvious: the user approves what "done" means, then the finished work. The
+first line of your first reply, before the outcome, is `[tinydev] <run path> · level: <name>`, with the run's
+[level](../../docs/recipes.md#levels).
 
 ## Steps
 

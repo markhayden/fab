@@ -9,7 +9,8 @@ description: Run a change through the full fab flow, from interview to an open p
 Run this only when the user named bigdev; otherwise stop reading and handle the request with the skills it asks for.
 
 The full flow for work worth doing carefully: each step's artifact is approved before the next starts, and you can
-resume at any point. Begin your first reply with `[bigdev]` and the run's path.
+resume at any point. The first line of your first reply, before the outcome, is
+`[bigdev] <run path> · level: <name>`, with the run's [level](../../docs/recipes.md#levels).
 
 ## Steps
 
