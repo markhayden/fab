@@ -1,7 +1,8 @@
 // Command check validates the fab plugin: skills, recipes, and manifests.
 // Rules are defined in docs/conventions.md. Run from the repo root:
 //
-//	go run ./tools/check
+//	go run ./tools/check          # validate
+//	go run ./tools/check --write  # rewrite recipes.json first
 package main
 
 import (
@@ -14,7 +15,15 @@ import (
 
 func main() {
 	root := flag.String("root", ".", "repo root")
+	write := flag.Bool("write", false, "rewrite "+recipesFile+" from the recipes' Steps tables, then check")
 	flag.Parse()
+
+	if *write {
+		if err := writeRecipes(*root); err != nil {
+			fmt.Fprintln(os.Stderr, "check:", err)
+			os.Exit(2)
+		}
+	}
 
 	findings, err := run(*root)
 	if err != nil {

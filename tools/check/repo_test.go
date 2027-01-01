@@ -59,6 +59,13 @@ func writeRepo(t *testing.T, files map[string]string) string {
 			t.Fatal(err)
 		}
 	}
+	// A fixture that doesn't bring its own recipes.json gets the one its
+	// tables produce, so only tests about that file see findings for it.
+	if _, own := files[recipesFile]; !own {
+		if err := writeRecipes(root); err != nil {
+			t.Fatal(err)
+		}
+	}
 	return root
 }
 

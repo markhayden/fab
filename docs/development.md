@@ -14,11 +14,13 @@ git config core.hooksPath .githooks   # pre-commit runs tools/check
 
 ```sh
 go run ./tools/check   # every rule marked (checked) in docs/conventions.md
+go run ./tools/check --write   # after editing a recipe's Steps table: rewrite recipes.json, then check
 go test ./...          # validator tests; fixtures are generated in temp dirs, plus tools/check/testdata
 agy plugin validate .  # Antigravity's own manifest check, without installing (one expected AGENTS.md warning)
 ```
 
-The check exits 1 on errors and 2 if it can't run. A skill over 150 lines warns but passes.
+The check exits 1 on errors and 2 if it can't run. It fails when `recipes.json` isn't what the recipes' Steps tables
+produce, naming each recipe and step that differs. A skill over 150 lines warns but passes.
 
 ## Local test loop
 

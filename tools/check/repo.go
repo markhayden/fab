@@ -48,6 +48,7 @@ func checkRepo(root string, dirs []string) []Finding {
 	}
 	out = append(out, checkForbidden(filepath.Join(root, "skills"))...)
 	out = append(out, checkManifests(root)...)
+	out = append(out, checkRecipesData(root)...)
 	return out
 }
 
