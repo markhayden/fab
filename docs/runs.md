@@ -18,7 +18,8 @@ Optional, private files outside the plugin, so updates never touch them:
 - A missing file is normal. Warn in one line about one you can't read, and go on with the defaults.
 - Ask before writing any of them. Word an entry as an outcome ("always include a rollback section"), not a step number,
   so it survives changes to fab.
-- A decision preferences settle isn't asked, unless the skill leaves it to the user (such as picks). Say so in one line
+- A decision preferences settle isn't asked, unless the skill leaves it to the user (such as picks; a default
+  [level](recipes.md#levels) of `hands-off` is the one exception). Say so in one line
   and mark it "from preferences" in the artifact, so the user can overrule it at the gate.
 
 ## Runs and handoff artifacts

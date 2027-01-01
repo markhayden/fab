@@ -110,6 +110,7 @@ A recipe's `## Steps` section holds one table, which agents follow and programs 
   - `final at <N>`, `final at <N>; others skipped`, or `picks kept; final at <N>`, where row `<N>` exists.
 - **Held through:** `ask-all`, `ask-key`, or `hands-off`: the last level, in that order, at which the gate is held. A
   `skipped` gate takes `-`, and only a skipped one.
+- No cell contains `|`, and the section holds no other table.
 - **`<recipe> adds`:** free text. A condition ("Skipped when there's no UI") goes here, for an agent to judge.
 - **Routes,** when a recipe has more than one way through its table, go under it, one line each:
   ``- **Route `<name>`** (<when>): rows 1, 9, 11–13.`` Every row named exists. A recipe with no such line has one
@@ -158,7 +159,8 @@ test fixtures may name them.
 - The version lives in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`,
   and they must match. **(checked)**
 - Bump on every shipped change: **patch** for wording and changes inside existing skills, **minor** for a new skill,
-  recipe, or host, **major** for a rename or removal.
+  recipe, or host, or a behavior a user can choose (a level), **major** for a rename or removal.
+- A merged bump is released: the workflow tags it `v<version>`. Never make or move a tag by hand.
 - Both catalogs (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`) point at the repo root and list
   the plugin `fab`. **(checked)**
 

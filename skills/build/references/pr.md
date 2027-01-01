@@ -15,6 +15,17 @@ Read this when build drafts a pull request. Skip preambles; use the repo's gloss
 **Blast radius:** <one word: a module, a service, all users> <what could break>
 ```
 
+## In a recipe run
+
+Where the run's [level](../../../docs/recipes.md#levels) asks for them, add after Merge risk:
+
+```markdown
+## Decided for you
+- <each answer given, choice made, approval skipped, and pick applied with its commit>
+
+**CI:** <the outcome, once there is one; for a failure that was debugged, the cause and the fix's commit>
+```
+
 ## Summary: pick one view
 
 - **Pseudocode** for logic or an algorithm.

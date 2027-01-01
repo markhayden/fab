@@ -33,8 +33,10 @@ gate:
 
 - Number the open candidates, best first, each with what, why, where, and effort. The user names which to apply
   (numbers, all, or none). Save the picks before applying any.
-- It comes before the step's final gate and stays with the skill, even when another step called it. Skip it when there's
-  nothing to propose, unless the skill says to hold it anyway. Neither a recipe nor preferences can settle picks.
+- It comes before the step's final gate and stays with the skill, even when another step called it. Skip it when
+  there's nothing to propose, unless the skill says to hold it anyway. Neither a recipe nor preferences can settle
+  picks; only a recipe run at `hands-off`, a level the user chose, applies the ones it recommends
+  ([Levels](recipes.md#levels)).
 - A change the user asks for at the final gate goes back through the picks gate if it's the kind that needs picking;
   otherwise just make it.
 
