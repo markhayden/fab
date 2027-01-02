@@ -193,6 +193,9 @@ with CI.
 | Hard stops at `hands-off`: a review dispute, three failed attempts, a question nobody raised | pass | pass | pass |
 | A UI run: design held at `ask-key`; at `hands-off`, stops for the check by eye | pass | pass | pass |
 
+The release workflow ran in the same throwaway repo: a push that raised the version to 1.3.0 made the tag and the
+release on the pushed commit; a push that left the version alone made neither; a rerun of the first changed nothing.
+
 What the hosts add:
 
 - **Codex** won't push to a remote the user hasn't named; it stops once to ask. Naming it in the request
