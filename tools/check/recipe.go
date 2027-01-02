@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -151,10 +152,10 @@ func parseRecipe(s *skillFile) (*recipe, []Finding) {
 			add("%s: only a skipped gate takes - under Held through; a held one names %s", at, strings.Join(levels, ", "))
 		case held != "-" && gate.Kind == "skipped":
 			add("%s: a skipped gate takes - under Held through, got %q", at, held)
-		case held != "-" && !isLevel(held):
+		case held != "-" && !slices.Contains(levels, held):
 			add("%s: Held through %q must be one of %s, or - for a skipped gate", at, held, strings.Join(levels, ", "))
 		}
-		if held := step.HeldThrough; held == "-" {
+		if step.HeldThrough == "-" {
 			step.HeldThrough = ""
 		}
 		r.Steps = append(r.Steps, step)
@@ -175,6 +176,14 @@ func parseRecipe(s *skillFile) (*recipe, []Finding) {
 		}
 	}
 
+	r.Routes = parseRoutes(lines, r.Steps, add)
+	return r, findings
+}
+
+// parseRoutes reads the section's route lines. A recipe with none has one
+// route, "all", through every row.
+func parseRoutes(lines []string, steps []recipeStep, add func(string, ...any)) []recipeRoute {
+	var out []recipeRoute
 	routes := map[string]bool{}
 	for _, line := range lines {
 		if !strings.Contains(line, "Route `") || len(tableCells(line)) > 0 {
@@ -202,7 +211,7 @@ func parseRecipe(s *skillFile) (*recipe, []Finding) {
 			if rng[2] != "" {
 				to, errTo = strconv.Atoi(rng[2])
 			}
-			if errFrom != nil || errTo != nil || from < 1 || to > len(r.Steps) {
+			if errFrom != nil || errTo != nil || from < 1 || to > len(steps) {
 				add("route %s names row %s, which the table doesn't have", route.Name, strings.TrimSpace(part))
 				continue
 			}
@@ -219,16 +228,16 @@ func parseRecipe(s *skillFile) (*recipe, []Finding) {
 				route.Rows = append(route.Rows, n)
 			}
 		}
-		r.Routes = append(r.Routes, route)
+		out = append(out, route)
 	}
-	if len(r.Routes) == 0 {
+	if len(out) == 0 {
 		all := recipeRoute{Name: "all", Rows: []int{}}
-		for _, step := range r.Steps {
+		for _, step := range steps {
 			all.Rows = append(all.Rows, step.N)
 		}
-		r.Routes = []recipeRoute{all}
+		out = []recipeRoute{all}
 	}
-	return r, findings
+	return out
 }
 
 // parseGate reads a Gate cell in one of gateForms.
@@ -257,15 +266,6 @@ func parseGate(cell string) (stepGate, bool) {
 		return stepGate{Kind: "final", FinalAt: n, Picks: m[1] != "", OthersSkipped: m[4] != ""}, true
 	}
 	return stepGate{}, false
-}
-
-func isLevel(s string) bool {
-	for _, l := range levels {
-		if l == s {
-			return true
-		}
-	}
-	return false
 }
 
 func isSeparator(cells []string, want int) bool {
