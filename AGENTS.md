@@ -21,6 +21,7 @@ Requires Go 1.24+ for development only. Installing fab as a plugin needs no Go.
 
 ```sh
 go run ./tools/check   # validate skills, recipes, manifests
+go run ./tools/check --write   # after changing a recipe's Steps table: rewrite recipes.json, then validate
 go test ./...          # validator tests
 agy plugin validate .  # when Antigravity is installed; one expected warning (AGENTS.md isn't a plugin rule)
 ```
@@ -30,6 +31,7 @@ agy plugin validate .  # when Antigravity is installed; one expected warning (AG
 - Every commit passes `go run ./tools/check`. Never bypass the hook with `--no-verify`.
 - Conventional Commits: `<type>(<scope>): <summary>`, types `feat`, `fix`, `docs`, `chore`, `test`.
 - No `Co-Authored-By` or any AI-attribution trailer on commits, and no attribution line in PR descriptions.
-- Bump the version in all three `plugin.json` files on every shipped change (see conventions: Versioning).
+- Bump the version in all three `plugin.json` files on every shipped change (see conventions: Versioning). The merged
+  bump is the release: CI tags it. Never make or move a tag by hand.
 - Never put personal data (voice profile, preferences) in this repo. It belongs in `~/.config/fab/`.
 - Skill bodies stay host-neutral: no host-specific tool names (see conventions: Forbidden strings).

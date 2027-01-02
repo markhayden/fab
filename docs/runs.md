@@ -18,7 +18,8 @@ Optional, private files outside the plugin, so updates never touch them:
 - A missing file is normal. Warn in one line about one you can't read, and go on with the defaults.
 - Ask before writing any of them. Word an entry as an outcome ("always include a rollback section"), not a step number,
   so it survives changes to fab.
-- A decision preferences settle isn't asked, unless the skill leaves it to the user (such as picks). Say so in one line
+- A decision preferences settle isn't asked, unless the skill leaves it to the user (such as picks; a default
+  [level](recipes.md#levels) of `hands-off` is the one exception). Say so in one line
   and mark it "from preferences" in the artifact, so the user can overrule it at the gate.
 
 ## Runs and handoff artifacts
@@ -45,6 +46,8 @@ Skills hand work to each other through files in the project, not through the cha
   - **Status** is `started`, `draft`, `approved`, or `skipped`.
   - A `skipped` note starts with `gate` (the work was done, approval skipped) or `step` (the work wasn't needed).
   - An `approved` note has the artifact's full-resolution mtime (`stat -f %Fm` on macOS, `stat -c %.9Y` on Linux).
+  - A recipe's `started` row notes the run's [level](recipes.md#levels): `level: ask-key`. A gate the level
+    doesn't hold is noted `gate: <level>`.
 
 - **Resume:** an unfinished pitch comes first. Otherwise the next action is the first chain step with no `approved` or
   `skipped` row; a recipe follows its own Steps table instead. Present a `draft` again at its gate; don't redo it. When

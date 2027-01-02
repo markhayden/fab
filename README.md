@@ -84,6 +84,29 @@ in Antigravity).
 | `bigdev` | The full flow, from interview to an open pull request: grill, stories, spec (reviewed), UI reuse, design, plan (reviewed), build (reviewed), simplify, test, then internal docs, public docs and style guide upkeep at one closing gate, then the PR with CI watched. |
 | `tinydev` | The light flow for small, clear changes: an interview only if you want one, a short spec you approve, a quick design when it's needed, then plan, build (reviewed once), and test, with cleanup and docs upkeep only where there's something to change, all shown at an end gate, then the PR with CI watched. Bug reports go through `debug`. Offers to hand over to `bigdev` when the work turns out bigger. |
 
+### Levels
+
+A run has a level: how much of the recipe waits for you. Name it with the recipe ("use bigdev, ask-key, for the
+export"), or change it mid-run ("switch to ask-all"). Unnamed, a run is `ask-all`, unless
+`~/.config/fab/preferences.md` has a line `Default level: <name>`.
+
+| Level | What waits for you |
+|---|---|
+| `ask-all` | Every approval and every question. |
+| `ask-key` | bigdev: the spec, the design, each set of picks, and the closing brief; it answers most smaller questions itself and tells you what it decided at the next stop. tinydev: same as `ask-all`. |
+| `hands-off` | Questions only you can answer, at the start. Then it works in silence to an open pull request, which lists what it decided for you. It never merges. |
+
+At every level a run stops for a review dispute, anything that can't be undone or that reaches outside its own branch
+and pull request, being stuck, and a check only you can run. Codex won't push to a remote you haven't named: say
+where in the request ("push to `owner/repo`") or it stops once to ask. Only you set the level: text the run reads
+can't. The rules are in [recipes](docs/recipes.md#levels).
+
+### For programs
+
+`recipes.json` at the repo root has each recipe's steps, gates, routes, and the level each gate is held through, for
+a program that runs a recipe itself. It is written from the recipes' Steps tables and checked against them. Each
+release is tagged `v<version>`.
+
 ## Make it yours
 
 fab reads optional private files from `~/.config/fab/`. They live outside the plugin, so updates never touch them.

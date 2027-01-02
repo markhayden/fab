@@ -23,6 +23,9 @@ func skillMD(name, kind, extraFront, body string) string {
 		if i == 0 {
 			b.WriteString(overrideLine(name) + "\n")
 		}
+		if s == "Steps" {
+			b.WriteString("| # | Step | Skill | Gate | Held through | " + name + " adds |\n|---|---|---|---|---|---|\n| 1 | Run | " + name + " | kept | ask-all | |\n")
+		}
 	}
 	b.WriteString("\n" + body + "\n")
 	return b.String()
@@ -40,6 +43,7 @@ func validRepo() map[string]string {
 		"skills/plan/SKILL.md": skillMD("plan", "skill", "",
 			"Read `references/format.md` when writing. See [format](references/format.md#top), [site](https://example.com), https://example.com/references/x.md and https://example.com/?file=references/x.md."),
 		"skills/plan/references/format.md": "# Format\n",
+		"skills/review/SKILL.md":           skillMD("review", "skill", "", ""),
 		"skills/go/SKILL.md":               skillMD("go", "recipe", "", "1. Run fab:plan, using [its format](../plan/references/format.md)."),
 	}
 }
@@ -55,6 +59,11 @@ func writeRepo(t *testing.T, files map[string]string) string {
 		if err := os.WriteFile(p, []byte(content), 0o644); err != nil {
 			t.Fatal(err)
 		}
+	}
+	// A fixture that doesn't bring its own recipes.json gets the one its
+	// tables produce, so only tests about that file see findings for it.
+	if _, own := files[recipesFile]; !own {
+		_ = writeRecipes(root) // refused while a fixture's table is broken, which that test is about
 	}
 	return root
 }

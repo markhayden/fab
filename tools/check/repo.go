@@ -48,21 +48,24 @@ func checkRepo(root string, dirs []string) []Finding {
 	}
 	out = append(out, checkForbidden(filepath.Join(root, "skills"))...)
 	out = append(out, checkManifests(root)...)
+	out = append(out, checkRecipesData(root)...)
 	return out
 }
 
-// checkRecipe requires a recipe's body to say it runs only when named
-// (docs/conventions.md: Kinds).
+// checkRecipe requires a recipe's Steps table to be in the fixed vocabulary
+// (docs/conventions.md: Recipe steps) and its body to say it runs only when
+// named (docs/conventions.md: Kinds).
 func checkRecipe(dir string) []Finding {
 	s, _ := readSkill(dir)
 	if s == nil || s.front.Kind != "recipe" {
 		return nil
 	}
+	_, out := parseRecipe(s)
 	want := "Run this only when the user named " + s.front.Name
 	if rest, ok := strings.CutPrefix(firstProse(s.body), want); ok && !nameChar.MatchString(rest) {
-		return nil
+		return out
 	}
-	return []Finding{{Path: s.path, Rule: "recipe-named", Msg: "the first line under the title must start: " + want}}
+	return append(out, Finding{Path: s.path, Rule: "recipe-named", Msg: "the first line under the title must start: " + want})
 }
 
 // nameChar matches text that would make a longer skill name.

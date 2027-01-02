@@ -1,0 +1,75 @@
+name: ci
+
+# Checks every pull request and every push to main. A push to main that
+# raises the plugin version is tagged v<version> and released, after the
+# checks pass. tools/check makes that decision (--release-tag), so it is
+# tested without GitHub.
+#
+# To recover a release this workflow failed to make, rerun the failed run: it
+# carries the same two commits. When the workflow itself was at fault and the
+# fix didn't change the version, start it by hand, on main, with the two
+# commits: it checks and releases the second one.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      before:
+        description: The full SHA of the commit before the version bump
+        required: true
+      after:
+        description: The full SHA of the commit on main to release, at or after the bump
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.after || github.sha }}
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go run ./tools/check
+      - run: go test ./...
+
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Tag and release a version bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ inputs.before || github.event.before }}
+          AFTER: ${{ inputs.after || github.sha }}
+        run: |
+          for c in "$BEFORE" "$AFTER"; do
+            [[ "$c" =~ ^[0-9a-f]{40}$ ]] || { echo "not a full commit SHA: $c"; exit 1; }
+          done
+          git merge-base --is-ancestor "$BEFORE" "$AFTER" || { echo "$BEFORE is not before $AFTER"; exit 1; }
+          git merge-base --is-ancestor "$AFTER" origin/main || { echo "$AFTER is not on main"; exit 1; }
+          answer="$(go run ./tools/check --release-tag "$BEFORE" "$AFTER")"
+          if [ -z "$answer" ]; then
+            echo "Nothing to release."
+            exit 0
+          fi
+          read -r tag commit <<<"$answer"
+          gh release create "$tag" --target "$commit" --generate-notes

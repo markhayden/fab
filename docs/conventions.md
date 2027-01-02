@@ -91,8 +91,44 @@ A gate is a point where the agent stops for approval. Always written exactly as:
 **GATE:** <what to present>, wait for approval.
 ```
 
-Every gate decision goes in the run's `ledger.md`. A recipe's Steps table says, for each gate, whether it's
-kept or skipped.
+Every gate decision goes in the run's `ledger.md`. A recipe's Steps table says, for each gate, whether it's kept or
+skipped, and under **Held through** the last level that holds it.
+
+## Recipe steps
+
+A recipe's `## Steps` section holds one table, which agents follow and programs read, so its cells use fixed forms.
+**(checked)**
+
+- **Columns,** exactly: `#`, `Step`, `Skill`, `Gate`, `Held through`, `<recipe> adds`. Rows are numbered 1, 2, 3, …
+- **Step:** a name, not empty and not repeated in the recipe.
+- **Skill:** the recipe's own name, for a step the recipe does itself, or one or more `fab:<skill>` separated by commas,
+  each with an optional mode in parentheses: `fab:ui-kit (reuse)`.
+- **Gate:** one of
+  - `kept`, `kept, after fab:review`, or `kept, when <text>`;
+  - `skipped`;
+  - `a question` or `a question, when <text>`;
+  - `final at <N>`, `final at <N>; others skipped`, or `picks kept; final at <N>`, where row `<N>` exists.
+- **Held through:** `ask-all`, `ask-key`, or `hands-off`: the last level, in that order, at which the gate is held. A
+  `skipped` gate takes `-`, and only a skipped one.
+- No cell contains `|`, and the section holds no other table.
+- **`<recipe> adds`:** free text. A condition ("Skipped when there's no UI") goes here, for an agent to judge.
+- **Routes,** when a recipe has more than one way through its table, go under it, one line each:
+  ``- **Route `<name>`** (<when>): rows 1, 9, 11–13.`` Every row named exists. A recipe with no such line has one
+  route, every row.
+
+## Recipe data
+
+`recipes.json` at the repo root publishes every recipe's Steps table and routes for programs that run recipes. The
+tables are the source: write the file with `go run ./tools/check --write`, never by hand. It must match the tables.
+**(checked)**
+
+- Each step has its number, name, skills (with modes), whether the recipe does it itself, its gate, the level it's
+  held through (empty for a skipped gate), and the recipe's text for it. A gate's `kind` is `kept`, `skipped`,
+  `question`, or `final` (its approval waits for step `finalAt`).
+- The file opens with `format` and the level names in order. Raise `format` with any change a reader of the old
+  format would misread: a field renamed, removed, or given a new meaning, or a new gate kind. A new field that an old
+  reader can ignore doesn't raise it.
+- The file doesn't carry fab's version, which lives in the plugin files.
 
 ## The override line
 
@@ -123,7 +159,8 @@ test fixtures may name them.
 - The version lives in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`,
   and they must match. **(checked)**
 - Bump on every shipped change: **patch** for wording and changes inside existing skills, **minor** for a new skill,
-  recipe, or host, **major** for a rename or removal.
+  recipe, or host, or a behavior a user can choose (a level), **major** for a rename or removal.
+- A merged bump is released: the workflow tags it `v<version>`. Never make or move a tag by hand.
 - Both catalogs (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`) point at the repo root and list
   the plugin `fab`. **(checked)**
 

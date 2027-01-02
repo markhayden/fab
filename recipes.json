@@ -1,0 +1,665 @@
+{
+  "format": 1,
+  "levels": [
+    "ask-all",
+    "ask-key",
+    "hands-off"
+  ],
+  "recipes": {
+    "bigdev": {
+      "routes": [
+        {
+          "name": "all",
+          "when": "",
+          "rows": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "name": "Pitch",
+          "skills": [
+            {
+              "name": "pitch",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "hands-off",
+          "adds": "Only when asked, or the run already has one. Killed or parked ends the run with bigdev's `skipped` row (`step: pitch <verdict>`)."
+        },
+        {
+          "n": 2,
+          "name": "Interview",
+          "skills": [
+            {
+              "name": "grill",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-all",
+          "adds": ""
+        },
+        {
+          "n": 3,
+          "name": "Fit check",
+          "skills": [],
+          "own": true,
+          "gate": {
+            "kind": "question",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "See Rules."
+        },
+        {
+          "n": 4,
+          "name": "Stories",
+          "skills": [
+            {
+              "name": "stories",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-all",
+          "adds": ""
+        },
+        {
+          "n": 5,
+          "name": "Spec",
+          "skills": [
+            {
+              "name": "spec",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": true,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "The review is of `spec.md`."
+        },
+        {
+          "n": 6,
+          "name": "Reuse",
+          "skills": [
+            {
+              "name": "ui-kit",
+              "mode": "reuse"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-all",
+          "adds": "Skipped when there's no UI."
+        },
+        {
+          "n": 7,
+          "name": "Design",
+          "skills": [
+            {
+              "name": "design",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": ""
+        },
+        {
+          "n": 8,
+          "name": "Plan",
+          "skills": [
+            {
+              "name": "plan",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": true,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-all",
+          "adds": "The review is of `plan.md`."
+        },
+        {
+          "n": 9,
+          "name": "Build",
+          "skills": [
+            {
+              "name": "build",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-all",
+          "adds": "Its push and PR offer waits for step 16."
+        },
+        {
+          "n": 10,
+          "name": "Simplify",
+          "skills": [
+            {
+              "name": "simplify",
+              "mode": "build's diff"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 15,
+            "picks": true,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": ""
+        },
+        {
+          "n": 11,
+          "name": "Test",
+          "skills": [
+            {
+              "name": "test",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-all",
+          "adds": ""
+        },
+        {
+          "n": 12,
+          "name": "Internal docs",
+          "skills": [
+            {
+              "name": "knowledge",
+              "mode": "this run"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 15,
+            "picks": true,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": ""
+        },
+        {
+          "n": 13,
+          "name": "Public docs",
+          "skills": [
+            {
+              "name": "docs",
+              "mode": "this run"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 15,
+            "picks": true,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": ""
+        },
+        {
+          "n": 14,
+          "name": "Style guide",
+          "skills": [
+            {
+              "name": "ui-kit",
+              "mode": "sync"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 15,
+            "picks": true,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Skipped when there's no UI."
+        },
+        {
+          "n": 15,
+          "name": "Closing",
+          "skills": [],
+          "own": true,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Below."
+        },
+        {
+          "n": 16,
+          "name": "Ship",
+          "skills": [
+            {
+              "name": "build",
+              "mode": "push and PR offer"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "CI needed debug",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-all",
+          "adds": "Below."
+        }
+      ]
+    },
+    "tinydev": {
+      "routes": [
+        {
+          "name": "bug",
+          "when": "a bug report: something broken, or a failing check",
+          "rows": [
+            1,
+            9,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "name": "change",
+          "when": "anything else",
+          "rows": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "name": "Fix",
+          "skills": [
+            {
+              "name": "debug",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 12,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "First switch to a new branch, and record it and the starting SHA in `tinydev.md`; when resuming, reuse both."
+        },
+        {
+          "n": 2,
+          "name": "Interview",
+          "skills": [
+            {
+              "name": "grill",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Only if the user wants one. Ask once, recommending it only when what \"done\" means is unclear."
+        },
+        {
+          "n": 3,
+          "name": "Spec",
+          "skills": [
+            {
+              "name": "spec",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Works from the request and answers in `tinydev.md`, the conversation, and `grill.md` if there is one. With more gaps than spec may ask about, ask the rest yourself first, the way grill asks, and record the answers there."
+        },
+        {
+          "n": 4,
+          "name": "Size check",
+          "skills": [],
+          "own": true,
+          "gate": {
+            "kind": "question",
+            "review": false,
+            "when": "too big",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "See Rules."
+        },
+        {
+          "n": 5,
+          "name": "Design",
+          "skills": [
+            {
+              "name": "design",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Only when the user asks for one, or the spec leaves how the UI looks or behaves unsettled. That part is the whole job: design's depth, coverage, and done-when apply to it alone. Visual work outside it is built and tested as if there were no design. With nothing to design with, the spec walks through the interaction instead."
+        },
+        {
+          "n": 6,
+          "name": "Plan",
+          "skills": [
+            {
+              "name": "plan",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "skipped",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "",
+          "adds": "Usually one task and a final checkpoint."
+        },
+        {
+          "n": 7,
+          "name": "Size check, on the plan",
+          "skills": [],
+          "own": true,
+          "gate": {
+            "kind": "question",
+            "review": false,
+            "when": "too big",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "See Rules, now against the plan."
+        },
+        {
+          "n": 8,
+          "name": "Build",
+          "skills": [
+            {
+              "name": "build",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 12,
+            "picks": false,
+            "othersSkipped": true
+          },
+          "heldThrough": "ask-key",
+          "adds": "Its review stops after round 1: fix, make the call, then test. It runs through its checkpoints."
+        },
+        {
+          "n": 9,
+          "name": "Simplify",
+          "skills": [
+            {
+              "name": "simplify",
+              "mode": "the run's diff"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 12,
+            "picks": true,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Only when you can name something it would change."
+        },
+        {
+          "n": 10,
+          "name": "Test",
+          "skills": [
+            {
+              "name": "test",
+              "mode": ""
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 12,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": ""
+        },
+        {
+          "n": 11,
+          "name": "Upkeep",
+          "skills": [
+            {
+              "name": "knowledge",
+              "mode": "this run"
+            },
+            {
+              "name": "docs",
+              "mode": "this run"
+            },
+            {
+              "name": "ui-kit",
+              "mode": "sync"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "final",
+            "review": false,
+            "when": "",
+            "finalAt": 12,
+            "picks": true,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Call only the ones with something to change."
+        },
+        {
+          "n": 12,
+          "name": "End",
+          "skills": [],
+          "own": true,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Below."
+        },
+        {
+          "n": 13,
+          "name": "Ship",
+          "skills": [
+            {
+              "name": "build",
+              "mode": "push and PR offer"
+            }
+          ],
+          "own": false,
+          "gate": {
+            "kind": "kept",
+            "review": false,
+            "when": "CI needed debug",
+            "finalAt": 0,
+            "picks": false,
+            "othersSkipped": false
+          },
+          "heldThrough": "ask-key",
+          "adds": "Below."
+        }
+      ]
+    }
+  }
+}
